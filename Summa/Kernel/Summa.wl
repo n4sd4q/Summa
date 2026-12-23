@@ -904,9 +904,10 @@ renderNetwork[tl_List, out_List, names_List, dims_, tnames_List, tcols_List, tpo
     Style[names[[l]], 11, col]];
   tip[l_, what_String] := StringJoin[labelStr[names[[l]]],
     If[dims === None, "", " (dim " <> ToString[dims[[l]]] <> ")"], ": ", what];
-  addBadge[l_, p_] := If[!mini && KeyExistsQ[badges, l],
-    AppendTo[badgeP, {$accentColor, Disk[p + {0.17, 0.13}, 0.075],
-      Text[Style[ToString[badges[l]], 8, Bold, White], p + {0.17, 0.13}]}]];
+  (* the number of the step, above the label of the index: at its right, or at its left when another wire runs there *)
+  addBadge[l_, p_, side_: 1] := If[!mini && KeyExistsQ[badges, l],
+    With[{at = p + {0.17 side, 0.13}},
+      AppendTo[badgeP, {$accentColor, Disk[at, 0.075], Text[Style[ToString[badges[l]], 8, Bold, White], at]}]]];
 
   (* edges between nodes and dangling items attached to a single node *)
   Do[
@@ -941,7 +942,7 @@ renderNetwork[tl_List, out_List, names_List, dims_, tnames_List, tcols_List, tpo
           AppendTo[bbox, mid];
           If[e[[4]] === "Bond" && !mini,
             AppendTo[labP, Text[lab[e[[3]], $bondColor], mid, Background -> White]];
-            addBadge[e[[3]], mid]]],
+            addBadge[e[[3]], mid, If[ng > 1 && First[mid] < First[p + q]/2 - 0.01, -1, 1]]]],
         {j, ng}]],
     {gi, Length[groups]}];
 

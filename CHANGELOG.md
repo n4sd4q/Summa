@@ -11,6 +11,8 @@ previous one, a minor version only adds, a patch fixes. Changes to the documents
   constants of the cost model are measured again. The results are the same.
 - Beyond eight tensors the default order is the cheaper of the greedy one and of the one in which the tensors are written
   (`"Sequential"`), which the greedy search can miss: it never costs more than contracting from left to right.
+- `EinsumDiagram` with `"ShowPath" -> True`: when two tensors share several indices, the number of a step no longer covers the
+  wire next to its own.
 - The showcase and the manual have the look of the website: a page as a notebook on paper, without bands and boxes.
 - The website has a page of the functions, with a field to find one: what each does, as `?` prints it. The names in the code of
   the examples link to it.
