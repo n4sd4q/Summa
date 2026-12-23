@@ -152,9 +152,9 @@ first step, a summed index in the last.
 $$\\{a c e+b d f,a c e+b d f\\}$$
 
 but it builds the whole outer product first: for `"ai,bi,ci->abc"` with three 40×8 matrices that is
-$40\cdot8\cdot40\cdot8\cdot40\cdot8\approx3.3\cdot10^7$ numbers, 262 MB, and it took 0.37 s against 1.6 ms for `Einsum`
-(Mathematica 15, one machine). It cannot keep a shared index in the result, as a batch index. The resource function
-`EinsteinSummation` refuses an index that appears three times (`{{i}, {i}, {i}} -> {}`) and a batch index kept in the
+$40\cdot8\cdot40\cdot8\cdot40\cdot8\approx3.3\cdot10^7$ numbers, 262 MB. (For indices in pairs
+`Activate[TensorContract[Inactive[TensorProduct][...], ...]]` avoids it.) It cannot keep a shared index in the result, as a
+batch index. The resource function `EinsteinSummation` refuses an index that appears three times (`{{i}, {i}, {i}} -> {}`) and a batch index kept in the
 result (`{{k, a, b}, {k, b, c}} -> {k, a, c}`).
 
 An index cannot appear twice in the result (`"i->ii"` gives `Einsum::outrep`, as in numpy): to put a vector on a

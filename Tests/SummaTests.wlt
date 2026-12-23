@@ -673,6 +673,9 @@ With[{m = {{1, 2}, {3, 4}}, n = {{0, 1}, {1, 1}}},
   VerificationTest[Einsum[{{"i", "j"}, {"j", "k"}} -> {"i", "k"}, m, n], m . n, TestID -> "list-strings"];
   VerificationTest[Einsum[{{1, 2}, {2, 3}} -> {3, 1}, m, n], Transpose[m . n], TestID -> "list-integers"];
   VerificationTest[Einsum[{{"bond1", "x"}, {"x", "bond2"}}, m, n], m . n, TestID -> "list-implicit"];
+  (* labels that are lists: the coordinates of sites *)
+  VerificationTest[{Einsum[{{{1, 1}, {1, 2}}, {{1, 2}, {2, 2}}} -> {{1, 1}, {2, 2}}, m, n], Einsum[{{{1, 1}, {1, 2}}, {{1, 2}, {1, 1}}} -> {}, m, n]},
+    {m . n, Tr[m . n]}, TestID -> "list-coordinates"];
   VerificationTest[Einsum["\[Alpha]\[Beta],\[Beta]\[Gamma]->\[Alpha]\[Gamma]", m, n], m . n, TestID -> "greek"];
   VerificationTest[Einsum["ij,jk\[RightArrow]ik", m, n], m . n, TestID -> "arrow"];
   VerificationTest[Einsum[" i j , j k -> i k ", m, n], m . n, TestID -> "spaces"];

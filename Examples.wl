@@ -134,8 +134,9 @@ Lookup[EinsumPath[mps, dims, "Path" -> #], "Flops"] & /@ {"Optimal", "Greedy", "
 (*Each pairwise step runs on BLAS Dot, on a batched kernel or on broadcasting, after as few transposes as possible. The reconstruction of a 40 x 40 x 40 tensor from its CP decomposition, against the same sum written out:*)
 
 SeedRandom[3]; {u, v, w} = RandomReal[1, {3, 40, 8}];
-{First[RepeatedTiming[Einsum["ai,bi,ci->abc", u, v, w]]], First[AbsoluteTiming[Table[Sum[u[[p, i]] v[[q, i]] w[[r, i]], {i, 8}], {p, 40}, {q, 40}, {r, 40}]]]}
-(* the times in seconds: Einsum one or two orders of magnitude faster than the explicit sum *)
+cp = Einsum["ai,bi,ci->abc", u, v, w];
+{Dimensions[cp], Max[Abs[cp - Table[Sum[u[[p, i]] v[[q, i]] w[[r, i]], {i, 8}], {p, 40}, {q, 40}, {r, 40}]]] < 10^-12}
+(* {{40, 40, 40}, True} *)
 
 (* ::Text:: *)
 (*A second call with the same shapes reuses the plan from a cache; EinsumFunction plans once for fixed shapes, for loops.*)

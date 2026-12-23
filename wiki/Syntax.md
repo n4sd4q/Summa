@@ -146,7 +146,7 @@ True
 ## Labels of any kind
 
 `Einsum[{labels1, labels2, ...} -> labels, t1, t2, ...]` gives the indices of each tensor as a list. A label can be any
-expression but a list: a string, a number, a symbol, `p[1]`.
+expression: a string, a number, a symbol, `p[1]`, the coordinates `{x, y}` of a site.
 
 ```mathematica
 Einsum[{{"left", "bond"}, {"bond", "right"}} -> {"right", "left"}, m, m]

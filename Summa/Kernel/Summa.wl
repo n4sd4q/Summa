@@ -124,8 +124,8 @@ parseSpec[s_String] := Module[{str, pos, lhs, rhs},
 ];
 
 listTerm[t_String, spec_] := tokenizeTerm[t, spec];
+(* a label can be any expression, a list too: the coordinates {x, y} of a site *)
 listTerm[t_List, spec_] := Module[{r},
-  If[AnyTrue[t, ListQ], fail[Einsum::spec, spec]];
   r = Replace[t, ("..." | $ellipsisChar) -> ellipsisMark, {1}];
   If[Count[r, ellipsisMark] > 1, fail[Einsum::ell]];
   r

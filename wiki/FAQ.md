@@ -102,10 +102,13 @@ and the options. It also keeps the order, its cost and its drawings at hand (`ef
 
 ## Why not TensorContract or EinsteinSummation?
 
-Because of the indices repeated more than twice. `TensorContract` can sum over three slots and more
-(`TensorContract[TensorProduct[x, y, z], {{1, 2, 3}}]` is $\sum_i x_iy_iz_i$), but it builds the whole outer product
-first: for `"ai,bi,ci->abc"` with three 40×8 matrices, 262 MB and 0.37 s, against 1.6 ms for `Einsum` (Mathematica 15,
-one machine). It cannot keep a shared index in the result. The resource function `EinsteinSummation` refuses an index
+Because of the indices repeated more than twice, and of the names. When every index joins two tensors, `TensorContract` does
+the job, and as fast: write the product as `Inactive[TensorProduct][...]` and `Activate` the whole, so that it does not build
+the outer product; you give the positions of the slots, and the order of the tensors is yours to choose. An index in three
+tensors is another matter: `TensorContract` can sum over three slots and more
+(`TensorContract[TensorProduct[x, y, z], {{1, 2, 3}}]` is $\sum_i x_iy_iz_i$), but in every form it builds the whole outer
+product first: for `"ai,bi,ci->abc"` with three 40×8 matrices, 262 MB for a result of half a megabyte.
+And it cannot keep a shared index in the result, as a batch index. The resource function `EinsteinSummation` refuses an index
 that appears three times (`{{i}, {i}, {i}} -> {}`) and a batch index kept in the result
 (`{{k, a, b}, {k, b, c}} -> {k, a, c}`). See [Repeated indices](Repeated-Indices#without-summa).
 
