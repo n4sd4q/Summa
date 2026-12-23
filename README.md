@@ -1,4 +1,4 @@
-<img src="Logo/Summa_logo.svg" align="right" width="88" alt="Summa logo: the sigma of a sum drawn as a tensor network, the bond being contracted in the tint">
+<img src="Logo/Summa_logo.svg" align="right" width="88" alt="Summa logo: a matrix and its diagonal, the repeated index of a trace, in the tint">
 
 # Summa
 
@@ -38,7 +38,7 @@ The [website](https://n4sd4q.github.io/Summa/) shows the package on one page. Th
 
 <a href="https://n4sd4q.github.io/Summa/Media/demo.mp4"><img src="Media/demo_preview.webp" width="760" alt="Preview of the
 demo video: indices as on paper, an index in any number of tensors, a Kubo formula as one einsum, a tensor network and the
-order of its contractions, compiled einsums"></a>
+order of its contractions, a matrix-product state of forty spins, the Ising model on a torus"></a>
 
 ## What it does
 

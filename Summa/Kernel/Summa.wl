@@ -1213,24 +1213,20 @@ EinsumFunction /: MakeBoxes[ef : EinsumFunction[a_Association], fmt_] /; KeyExis
 (* ========================================================================================== *)
 
 (* the banner shown when the package is loaded in a notebook (as FunctionalDiagrams and FermiWick do): the logo (the small
-   badge of Logo/Summa_logo_small.svg, on the gradient of the package, y upwards), the attribution
+   one, Logo/Summa_logo_small.svg, y upwards), the attribution
    "Summa, by Nazzareno Africani" word for word (term (b) of NOTICE), the version, license, how to cite, with links to
    the repository and the website; printed by the end of this file only when $Notebooks *)
-$suStart = RGBColor[91/255, 24/255, 70/255]; $suEnd = RGBColor[194/255, 71/255, 30/255];
 $suAccent = RGBColor[142/255, 48/255, 50/255]; $suTint = RGBColor[255/255, 203/255, 164/255];
 (* a colour for light notebooks and one for dark notebooks (LightDarkSwitched, Mathematica 14.3 or later) *)
 lightDarkColor[light_, dark_] := If[Names["System`LightDarkSwitched"] =!= {}, Symbol["LightDarkSwitched"][light, dark], light];
-badgePoints[] := With[{r = 28.}, Join @@ MapThread[Function[{c, a0}, Table[c + r {Cos[a], Sin[a]}, {a, a0, a0 + Pi/2, Pi/16}]],
-     {{{128 - r, r}, {128 - r, 128 - r}, {r, 128 - r}, {r, r}}, {-Pi/2, 0, Pi/2, Pi}}]];
-(* the sigma of a sum as a tensor network: five tensors joined by bonds, the bond being contracted in the tint *)
-packageLogo[size_: 30] := Module[{pts = badgePoints[], v = {{94, 98}, {36, 98}, {66, 64}, {36, 30}, {94, 30}}},
-   Graphics[{
-     Polygon[pts, VertexColors -> (Blend[{$suStart, $suEnd}, (#[[1]] + 128 - #[[2]])/256] & /@ pts)],
-     {EdgeForm[{White, Opacity[0.16], Thickness[2/128]}], FaceForm[None], Polygon[badgePoints[]]},
-     CapForm["Round"], Thickness[10/128], White, Line[{v[[1]], v[[2]]}], Line[{v[[3]], v[[4]], v[[5]]}],
-     $suTint, Line[{v[[2]], v[[3]]}], White, Disk[#, 10] & /@ v},
-    PlotRange -> {{0, 128}, {0, 128}}, PlotRangePadding -> None, ImagePadding -> None, ImageSize -> size,
-    BaselinePosition -> Scaled[0.2]]];
+(* a matrix and its diagonal, the repeated index of a trace, in the tint *)
+packageLogo[size_: 30] := Graphics[{
+    $suAccent, Rectangle[{0, 0}, {128, 128}, RoundingRadius -> 16],
+    White, CapForm["Round"], Thickness[10/128],
+    BezierCurve[{{38, 108}, {14, 82}, {14, 46}, {38, 20}}], BezierCurve[{{90, 108}, {114, 82}, {114, 46}, {90, 20}}],
+    $suTint, Disk[{46, 82}, 9.5], Disk[{64, 64}, 9.5], Disk[{82, 46}, 9.5]},
+   PlotRange -> {{0, 128}, {0, 128}}, PlotRangePadding -> None, ImagePadding -> None, ImageSize -> size,
+   BaselinePosition -> Scaled[0.2]];
 $repositoryURL = "https://github.com/n4sd4q/Summa";
 $websiteURL = "https://n4sd4q.github.io/Summa/";
 (* the name in the accent of the logo (its tint in a dark notebook), the rest in grey; U+2010 (a hyphen, not a minus

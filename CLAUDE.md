@@ -20,12 +20,12 @@ Africani (SISSA). Code, comments and documents in English. Personal notes of a d
   (`Documentation/readme_*.svg`) are the results of its own code, run by `python3 Development/readme_pictures.py [NAME ...]`,
   which sets the type and the colour of the plots: the code of the README stays as short as one writes it. Lines of code of
   at most 96 characters: the page shows 100.
-- `Media/` — the demo video `demo.mp4` (1920×1080, 60 fps, H.264, about 50 s), its looping preview `demo_preview.webp`
-  (960×540, at the top of the README, linking the video) and its poster `demo_poster.png` (the title card, which is also the
-  end card, so that the video loops without a seam), made by `python3 Development/make_demo_video.py` (about ten minutes,
-  most of it the WebP; `--frames` writes frames to `build/video/frames`, `--poster` only the poster). Its cards are one
-  notebook session: cells of the README and computed examples of the showcase (`Showcase/examples`), code and outputs,
-  never typed by hand. Run it again when those change, and look at the frames.
+- `Media/` — the demo video `demo.mp4` (1920×1080, 60 fps, H.264, under a minute), its looping preview `demo_preview.webp`
+  (960×540, at the top of the README, linking the video) and its poster `demo_poster.png`, made by
+  `python3 Development/make_demo_video.py`: the session of the README, whose code, outputs and pictures it reads, as a
+  notebook that writes itself. The scenes are listed in the script; how they are filmed is in `Development/family_video.py`,
+  a copy of the hub's. Run it again when the examples of the README change, and look at the frames (`--frames` writes the end
+  of each scene to `build/video`). The website shows the video under its hero.
 - `wiki/` — the GitHub wiki, mirrored by `.github/workflows/wiki.yml` on every push to main that touches it (edit the pages
   here, never on GitHub); every page is checked by `Development/check_markdown.wl wiki/Page.md` (`--fill` writes the
   outputs where a page has `?`). Wiki and README math: no `\,` (`\thinspace`), no `<` or `>` (`\lt`, `\gt`), no `)_`,
