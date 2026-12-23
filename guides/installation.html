@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summa: Installation</title>
+<meta name="description" content="Installation">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjE2IiBmaWxsPSIjOEUzMDMyIi8+PHBhdGggZD0iTSA4NyAzNyBDIDgzIDIxLCA2NyAyMiwgNjUuNSA0MSBMIDYyLjUgODcgQyA2MSAxMDYsIDQ1IDEwNywgNDEgOTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4NyIgY3k9IjM4IiByPSIxMC41IiBmaWxsPSIjRkZDQkE0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSI5MCIgcj0iMTAuNSIgZmlsbD0iI0ZGQ0JBNCIvPjwvc3ZnPg==">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<div class="bar"><nav aria-label="Main"><a class="name" href="../index.html"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="16" fill="#8E3032"/><path d="M 87 37 C 83 21, 67 22, 65.5 41 L 62.5 87 C 61 106, 45 107, 41 91" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/><circle cx="87" cy="38" r="10.5" fill="#FFCBA4"/><circle cx="41" cy="90" r="10.5" fill="#FFCBA4"/></svg>Summa</a><a href="index.html" aria-current="page">Guides</a><a href="functions.html">Functions</a><a href="https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf">Manual (PDF)</a><a href="https://github.com/n4sd4q/Summa">GitHub</a></nav></div>
+<div class="frame">
+<aside><div class="search" hidden><input type="search" id="query" placeholder="Search" aria-label="Search the guides and the functions" autocomplete="off" spellcheck="false"><ul id="results" aria-live="polite"></ul></div>
+<nav aria-label="Guides"><h2>Start</h2><ul><li><a href="installation.html" aria-current="page">Installation</a><ul><li><a href="#installing">Installing</a></li><li><a href="#loading">Loading</a></li><li><a href="#from-a-clone-of-the-repository">From a clone of the repository</a></li><li><a href="#updating">Updating</a></li><li><a href="#when-loading-fails">When loading fails</a></li></ul></li><li><a href="syntax.html">The syntax</a></li><li><a href="faq.html">FAQ</a></li></ul><h2>Recipes</h2><ul><li><a href="repeated-indices.html">Repeated indices</a></li><li><a href="orders-and-costs.html">Orders and costs</a></li><li><a href="speed.html">Speed</a></li><li><a href="diagrams.html">Diagrams</a></li><li><a href="physics-examples.html">Physics examples</a></li></ul><h2>Reference</h2><ul><li><a href="how-it-works.html">How it works</a></li></ul></nav></aside>
+<main id="text">
+<h1>Installation</h1>
+<h2 id="installing"><a href="#installing">Installing</a></h2>
+<p>Summa needs Mathematica 12.1 or later and nothing else. Install the paclet of the latest <a href="https://github.com/n4sd4q/Summa/releases">release</a> once:</p>
+<div class="code"><pre><code>PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.0.0/Summa-1.0.0.paclet"]</code></pre><button type="button" data-copy>Copy</button></div>
+<p>Without a connection, download the <code>.paclet</code> file from the release page and give <code>PacletInstall</code> its path.</p>
+<h2 id="loading"><a href="#loading">Loading</a></h2>
+<p>In every session:</p>
+<div class="code"><pre><code>Needs["Summa`"];
+$SummaVersion</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out"><code>1.0.0</code></pre>
+<p>In a notebook, loading prints a banner with the version, the license and the links; a script loads the package silently. <code>?Summa`*</code> lists the functions and <code>?Einsum</code> explains one.</p>
+<p>The guided tour, a notebook to run cell by cell, comes with the paclet:</p>
+<div class="code"><pre><code>NotebookOpen[PacletObject["Summa"]["AssetLocation", "Examples"]]</code></pre><button type="button" data-copy>Copy</button></div>
+<h2 id="from-a-clone-of-the-repository"><a href="#from-a-clone-of-the-repository">From a clone of the repository</a></h2>
+<p>To use a clone instead of the installed paclet (to try the latest changes, or to change the package), load the inner folder <code>Summa/</code>, which holds <code>PacletInfo.wl</code>:</p>
+<div class="code"><pre><code>PacletDirectoryLoad["/path/to/Summa/Summa"];
+Needs["Summa`"]</code></pre><button type="button" data-copy>Copy</button></div>
+<p>The guided tour is <code>Examples.wl</code> at the top of the clone; it loads the paclet next to it, and runs as a script too: <code>wolfram -script Examples.wl</code>.</p>
+<h2 id="updating"><a href="#updating">Updating</a></h2>
+<p>In a notebook the package looks for a newer release on GitHub at most once a day, in the background, and the banner then shows the line that installs it; any failure is silent, and scripts never look. <code>SummaUpdateCheck[]</code> asks by hand:</p>
+<div class="code"><pre><code>SummaUpdateCheck[]</code></pre><button type="button" data-copy>Copy</button></div>
+<p>It gives the version loaded, the latest release and the line that installs it (the keys <code>"InstalledVersion"</code>, <code>"LatestVersion"</code> and <code>"InstallLine"</code>), and prints that line when the release is newer; without an answer from GitHub it gives <code>$Failed</code> and the message <code>SummaUpdateCheck::latest</code>. To load without the check, set the variable before <code>Needs</code> (in <code>init.m</code>, to turn it off for good):</p>
+<div class="code"><pre><code>$SummaUpdateCheck = False;
+Needs["Summa`"]</code></pre><button type="button" data-copy>Copy</button></div>
+<p><a href="https://github.com/n4sd4q/Summa/blob/main/SECURITY.md"><code>SECURITY.md</code></a> says what the check sends. Installing a newer release replaces the older one; <code>PacletUninstall["Summa"]</code> removes the package.</p>
+<h2 id="when-loading-fails"><a href="#when-loading-fails">When loading fails</a></h2>
+<ul><li><code>Needs::nocont</code> or “cannot open”: the paclet is not installed, or not found. <code>PacletFind["Summa"]</code> lists what Mathematica sees; install again, or load the clone with <code>PacletDirectoryLoad</code> (the inner folder <code>Summa/</code>).</li><li>An older version loads: <code>PacletFind["Summa"]</code> lists more than one; <code>PacletUninstall</code> the older ones.</li><li>Shadowing messages (<code>Einsum::shdw</code>): a function of the package was used before loading it, and a symbol of the same name was made in <code>Global` </code>. Restart the kernel, then load the package first.</li></ul>
+<nav class="near" aria-label="Previous and next guide"><a class="back" href="index.html"><span>Previous</span>Overview</a><a class="on" href="syntax.html"><span>Next</span>The syntax</a></nav>
+</main>
+</div>
+<script src="search.js"></script>
+<script>
+// a button copies the code beside it; where the clipboard is not allowed (a page opened from a file) it selects the code
+document.querySelectorAll('[data-copy]').forEach(function (button) {
+  var word = button.textContent, code = button.parentElement.querySelector('code');
+  button.addEventListener('click', function () {
+    var say = function (t) { button.textContent = t; setTimeout(function () { button.textContent = word; }, 2000); };
+    var select = function () { getSelection().selectAllChildren(code); say(document.execCommand('copy') ? 'Copied' : 'Selected'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { say('Copied'); }, select); else select();
+  });
+});
+// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words
+(function () {
+  var field = document.getElementById('query'), list = document.getElementById('results');
+  if (!field || !window.PAGES) return;
+  field.parentNode.hidden = false;
+  function show() {
+    var words = field.value.toLowerCase().split(/\s+/).filter(Boolean);
+    list.textContent = '';
+    if (!words.length) return;
+    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.k.indexOf(w) >= 0; }); });
+    // those with the first word in the title come first
+    found.sort(function (a, b) { return (b.t.toLowerCase().indexOf(words[0]) >= 0) - (a.t.toLowerCase().indexOf(words[0]) >= 0); });
+    found.slice(0, 12).forEach(function (e) {
+      var item = list.appendChild(document.createElement('li')), link = item.appendChild(document.createElement('a'));
+      link.href = e.u; link.textContent = e.t;
+      item.appendChild(document.createElement('span')).textContent = e.p;
+    });
+    if (!found.length) list.appendChild(document.createElement('li')).textContent = 'Nothing found';
+    if (found.length > 12) list.appendChild(document.createElement('li')).textContent = 'and ' + (found.length - 12) + ' more';
+  }
+  field.addEventListener('input', show);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); field.focus(); }
+    if (e.key === 'Escape' && document.activeElement === field) { field.value = ''; show(); }
+  });
+  show();
+})();
+</script>
+</body>
+</html>
