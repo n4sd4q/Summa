@@ -1,5 +1,4 @@
-mpsSpec = "pa,aqb,brc,cs,pA,AqB,BrC,Cs->";
-mpsDims = {{2, 64}, {64, 2, 64}, {64, 2, 64}, {64, 2},
-   {2, 64}, {64, 2, 64}, {64, 2, 64}, {64, 2}};
+mpsSpec = "xpa,aqb,brc,csy,xpA,AqB,BrC,Csy->";
+mpsDims = ConstantArray[{64, 2, 64}, 8];
 EinsumPath[mpsSpec, mpsDims][[{"Contractions", "Flops", "NaiveFlops", "Speedup",
    "LargestIntermediate"}]]

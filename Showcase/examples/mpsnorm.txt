@@ -1,4 +1,4 @@
-<|"Contractions" -> {"pa,aqb->pqb", "brc,cs->brs", "pqb,brs->pqrs", 
-   "pA,AqB->pqB", "BrC,Cs->Brs", "pqB,Brs->pqrs", "pqrs,pqrs->"}, 
- "Flops" -> 67600., "NaiveFlops" -> 7.69658*^12, "Speedup" -> 1.13855*^8, 
- "LargestIntermediate" -> 256.|>
+<|"Contractions" -> {"xpa,xpA->aA", "aA,AqB->aqB", "aqB,aqb->Bb", 
+   "Bb,BrC->brC", "brC,brc->Cc", "csy,Csy->cC", "Cc,cC->"}, 
+ "Flops" -> 3.14982*^6, "NaiveFlops" -> 3.15252*^16, "Speedup" -> 1.00086*^10, 
+ "LargestIntermediate" -> 8192.|>
