@@ -134,13 +134,13 @@ EinsumDiagram["kab,kbc,kca->k", "TensorNames" -> {"P", "v", "P"}]
 
 ## The norm of a matrix-product state
 
-A state of four sites, $\psi_{pqrs}=\sum A_{a}^{p}B_{ab}^{q}C_{bc}^{r}D_{c}^{s}$, with bonds of dimension 32; its norm
-joins the state (indices `a`, `b`, `c`) and its conjugate (indices `A`, `B`, `C`) along the physical indices `p`, `q`,
-`r`, `s`:
+A state of four spins ½, $\psi_{pqrs}=\sum A_{a}^{p}B_{ab}^{q}C_{bc}^{r}D_{c}^{s}$: bonds of dimension 2, 4 and 2 are enough
+for any of them. Its norm joins the state (indices `a`, `b`, `c`) and its conjugate (indices `A`, `B`, `C`) along the
+physical indices `p`, `q`, `r`, `s`:
 
 ```mathematica
 mps = "pa,aqb,brc,cs,pA,AqB,BrC,Cs->";
-SeedRandom[4]; psi = {RandomReal[1, {2, 32}], RandomReal[1, {32, 2, 32}], RandomReal[1, {32, 2, 32}], RandomReal[1, {32, 2}]};
+SeedRandom[4]; psi = {RandomReal[1, {2, 2}], RandomReal[1, {2, 2, 4}], RandomReal[1, {4, 2, 2}], RandomReal[1, {2, 2}]};
 norm = Einsum[mps, Sequence @@ psi, Sequence @@ psi];
 ```
 
@@ -155,20 +155,20 @@ Abs[norm - amplitudes . amplitudes] < 10^-12 norm
 True
 ```
 
-Summa contracts each half of the network from its two ends, and joins the halves at the end:
+Summa closes the state and its conjugate together, from one end of the chain to the other, as one does by hand:
 
 ```mathematica
 EinsumPath[mps, Sequence @@ psi, Sequence @@ psi]["Contractions"] // Column
 ```
 
 ```text
-pa,aqb->pqb
-brc,cs->brs
-pqb,brs->pqrs
-pA,AqB->pqB
-BrC,Cs->Brs
-pqB,Brs->pqrs
-pqrs,pqrs->
+pa,pA->aA
+aA,AqB->aqB
+aqB,BrC->aqrC
+aqrC,aqb->rCb
+rCb,brc->Cc
+Cc,Cs->cs
+cs,cs->
 ```
 
 The overlap $\langle\phi|\psi\rangle$ of two states is the same einsum, with the conjugate tensors of $\phi$ in place

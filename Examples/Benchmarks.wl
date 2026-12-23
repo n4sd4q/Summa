@@ -50,10 +50,10 @@ results = {
 Print[Grid[Prepend[results, Style[#, Bold] & /@ {"case", "spec", "Einsum", "EinsumFunction", "reference", "speed-up", "ok"}],
   Frame -> All, Alignment -> Left, Background -> {None, {LightGray}}]];
 
-(* MPS norm with 8 tensors: only feasible with a good contraction order *)
+(* the norm of a matrix-product state on four sites in the middle of a chain: only feasible with a good contraction order *)
 Module[{d = 2, chi = 64, A1, A2, A3, A4, spec, t},
-  A1 = RandomReal[1, {d, chi}]; A2 = RandomReal[1, {chi, d, chi}]; A3 = RandomReal[1, {chi, d, chi}]; A4 = RandomReal[1, {chi, d}];
-  spec = "pa,aqb,brc,cs,pA,AqB,BrC,Cs->";
+  {A1, A2, A3, A4} = Table[RandomReal[1, {chi, d, chi}], 4];
+  spec = "xpa,aqb,brc,csy,xpA,AqB,BrC,Csy->";
   t = time[Einsum[spec, A1, A2, A3, A4, A1, A2, A3, A4]];
-  Print["MPS norm (4 sites, chi = 64): ", fmt[t], "   ", EinsumPath[spec, A1, A2, A3, A4, A1, A2, A3, A4][[{"Flops", "NaiveFlops", "Speedup"}]]];
+  Print["MPS norm (4 sites of a chain, chi = 64): ", fmt[t], "   ", EinsumPath[spec, A1, A2, A3, A4, A1, A2, A3, A4][[{"Flops", "NaiveFlops", "Speedup"}]]];
 ];

@@ -95,11 +95,11 @@ EinsumDiagram["ai,bi,ci->abc"]
 (* three tensors with an open leg each, joined by the hyperedge i *)
 
 (* ::Text:: *)
-(*The norm of a matrix-product state of four sites: the state in the top row, its conjugate in the bottom one.*)
+(*The norm of a matrix-product state, on four sites in the middle of a long chain: the state in the top row, its conjugate in the bottom one. In the canonical form the parts of the chain on the left and on the right are orthonormal, so that their bonds x and y join the two rows.*)
 
-mps = "pa,aqb,brc,cs,pA,AqB,BrC,Cs->";
+mps = "xpa,aqb,brc,csy,xpA,AqB,BrC,Csy->";
 EinsumDiagram[mps]
-(* two rows of four tensors: the bonds a, b, c and A, B, C along the rows, the physical indices p, q, r, s between them *)
+(* two rows of four tensors: the bonds a, b, c and A, B, C along the rows, the physical indices p, q, r, s between them, x and y at the ends *)
 
 (* ::Section:: *)
 (*5. The order of the contractions*)
@@ -107,25 +107,25 @@ EinsumDiagram[mps]
 (* ::Text:: *)
 (*An einsum of many tensors is done one pair at a time, and the order decides the cost. EinsumPath gives the order that Summa chooses, from the shapes alone, with its cost in flops, the cost of the naive sum and the speed-up:*)
 
-dims = {{2, 32}, {32, 2, 32}, {32, 2, 32}, {32, 2}, {2, 32}, {32, 2, 32}, {32, 2, 32}, {32, 2}};
+dims = ConstantArray[{32, 2, 32}, 8];
 path = EinsumPath[mps, dims];
 Lookup[path, {"Flops", "NaiveFlops", "Speedup"}]
-(* {17424., 1.20259*10^11, 6.90192*10^6}: the naive sum is seven million times slower *)
+(* {394240., 1.23145*10^14, 3.12361*10^8}: the naive sum runs over all the indices at once *)
 
 path["Contractions"]
-(* the pairwise steps, as einsums: each half of the network closed site by site, then the two halves joined *)
+(* the pairwise steps, as einsums: the two rows closed together, one site after the other, as one does by hand *)
 
 (* ::Text:: *)
 (*EinsumTree draws the same order, with the cost of every step:*)
 
 EinsumTree[mps, dims]
-(* a tree with 4096 flops for the first steps and a scalar at the root *)
+(* a tree with 65536 flops for most of the steps and a scalar at the root *)
 
 (* ::Text:: *)
 (*The order can be chosen: "Optimal" (an exact search, up to eight tensors by default), "Greedy", "Sequential" (left to right), or a list of pairs.*)
 
 Lookup[EinsumPath[mps, dims, "Path" -> #], "Flops"] & /@ {"Optimal", "Greedy", "Sequential"}
-(* {17424., 17424., 25664.}: here the greedy order is optimal, and left to right costs half as much again *)
+(* {394240., 394240., 1.83706*10^6}: here the greedy order is optimal, and left to right costs almost five times as much *)
 
 (* ::Section:: *)
 (*6. Fast kernels*)
@@ -184,12 +184,12 @@ Max[Abs[sigma[[{1, 100, 300}]] - Table[I/400 Sum[current[[q, n, m]] current[[q, 
 (*9. A tensor network, checked by hand*)
 
 (* ::Text:: *)
-(*The norm of a random matrix-product state of four sites, by Einsum, against the same contraction written out with TensorContract and Dot, one step at a time.*)
+(*The same norm with random tensors, by Einsum, against the state on the four sites written out with TensorContract, one tensor at a time.*)
 
 SeedRandom[5];
-{t1, t2, t3, t4} = {RandomReal[1, {2, 8}], RandomReal[1, {8, 2, 8}], RandomReal[1, {8, 2, 8}], RandomReal[1, {8, 2}]};
+{t1, t2, t3, t4} = Table[RandomReal[1, {8, 2, 8}], 4];
 norm = Einsum[mps, t1, t2, t3, t4, t1, t2, t3, t4];
-state = Flatten[TensorContract[TensorProduct[TensorContract[TensorProduct[TensorContract[TensorProduct[t1, t2], {{2, 3}}], t3], {{3, 4}}], t4], {{4, 5}}]];
+state = Flatten[TensorContract[TensorProduct[TensorContract[TensorProduct[TensorContract[TensorProduct[t1, t2], {{3, 4}}], t3], {{4, 5}}], t4], {{5, 6}}]];
 Abs[norm - state . state] < 10^-9 norm
 (* True: Einsum gives the squared norm of the state *)
 

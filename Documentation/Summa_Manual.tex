@@ -90,7 +90,7 @@ string form written as a rule. The order of the contractions is chosen, each pai
 \keeplines{12}Options:
 
 {\small\begin{tabularx}{\linewidth}{llX}\toprule option & default & values \\ \midrule
-\opt{Path} & \texttt{Automatic} & \texttt{Automatic}: \opt{Optimal} up to 8 tensors, \opt{Greedy} beyond; \opt{Optimal}: the
+\opt{Path} & \texttt{Automatic} & \texttt{Automatic}: \opt{Optimal} up to 8 tensors, beyond the cheaper of \opt{Greedy} and \opt{Sequential}; \opt{Optimal}: the
  cheapest path, by dynamic programming over the subsets of the tensors (up to 14 tensors); \opt{Greedy}: at each step the
  pair that least increases the size (opt\_einsum); \opt{Sequential}: from left to right; \texttt{\{\{i, j\}, \dots\}}: a
  complete path of your own (linear format, 1-based) \\
@@ -265,7 +265,7 @@ computation goes on.
 \begin{itemize}
 \item \textbf{Loops.} In a loop, use \fn{EinsumFunction}, or call \fn{Einsum} always with the same shapes, so that the plan
   comes from the cache.
-\item \textbf{Large networks.} Beyond 8 tensors the default path is \opt{Greedy}. When the planning time is negligible
+\item \textbf{Large networks.} Beyond 8 tensors the default path is the cheaper of \opt{Greedy} and \opt{Sequential}, not always the best one. When the planning time is negligible
   against the contraction, try \texttt{"Path" -> "Optimal"} (up to 14 tensors), and compare the two with \fn{EinsumPath}.
 \item \textbf{Batched contractions.} The cost model of \opt{BatchMethod} uses estimates, not timings of your machine; a kernel
   can be forced with \texttt{"BatchMethod" -> "Dot"} or \opt{Vectorized}.
@@ -278,8 +278,8 @@ computation goes on.
 \section{Limitations}
 \begin{itemize}
 \item An index cannot repeat in the output (\texttt{"i->ii"} is not allowed, as in numpy).
-\item The exact search of the path is exponential in the number of tensors: the default is \opt{Greedy} beyond 8 tensors, and
-  \opt{Optimal} is accepted up to 14.
+\item The exact search of the path is exponential in the number of tensors: beyond 8 tensors the default is the cheaper of
+  \opt{Greedy} and \opt{Sequential}, and \opt{Optimal} is accepted up to 14.
 \item A \texttt{SparseArray} stays sparse only in the steps that are matrix products.
 \item The constants of the cost model of the batched contractions are estimates, not calibrated on your machine.
 \end{itemize}

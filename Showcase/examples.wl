@@ -81,9 +81,8 @@ AssociationMap[EinsumPath[spec5, dims5, "Path" -> #]["Flops"] &,
  {"Optimal", "Greedy", "Sequential", {{1, 5}, {1, 2}, {1, 2}, {1, 2}}}]
 
 (* ::Example:: mpsnorm *)
-mpsSpec = "pa,aqb,brc,cs,pA,AqB,BrC,Cs->";
-mpsDims = {{2, 64}, {64, 2, 64}, {64, 2, 64}, {64, 2},
-   {2, 64}, {64, 2, 64}, {64, 2, 64}, {64, 2}};
+mpsSpec = "xpa,aqb,brc,csy,xpA,AqB,BrC,Csy->";
+mpsDims = ConstantArray[{64, 2, 64}, 8];
 EinsumPath[mpsSpec, mpsDims][[{"Contractions", "Flops", "NaiveFlops", "Speedup",
    "LargestIntermediate"}]]
 
@@ -91,8 +90,9 @@ EinsumPath[mpsSpec, mpsDims][[{"Contractions", "Flops", "NaiveFlops", "Speedup",
 mps[L_] := Module[{ket = Table[{\[Alpha][k - 1], \[Sigma][k], \[Alpha][k]}, {k, L}]},
   ket[[1]] = Rest[ket[[1]]]; ket[[L]] = Most[ket[[L]]];
   Join[ket, ket /. \[Alpha] -> \[Beta]] -> {}];
-mpsShapes[L_, d_, \[Chi]_] := Join[#, #] &[Table[Which[k == 1, {d, \[Chi]}, k == L, {\[Chi], d},
-     True, {\[Chi], d, \[Chi]}], {k, L}]];
+mpsShapes[L_, d_, \[Chi]_] := With[{bond = Min[d^Min[#, L - #], \[Chi]] &},
+   Join[#, #] &[Table[Which[k == 1, {d, bond[1]}, k == L, {bond[L - 1], d},
+      True, {bond[k - 1], d, bond[k]}], {k, L}]]];
 mps[3]
 
 (* ::Example:: mpstable *)

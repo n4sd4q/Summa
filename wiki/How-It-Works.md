@@ -58,8 +58,8 @@ $$C(S)=\min_{S_1\cup S_2=S}\Big[C(S_1)+C(S_2)+\prod_{l\in K(S_1)\cup K(S_2)}d_l\
 over the disjoint $S_1$, $S_2$, with $C=0$ for a single tensor and $d_l$ the dimension of the index $l$: $3^n$ terms for
 $n$ tensors. The greedy search, as in opt_einsum, contracts at each step the pair that shares an index and whose result
 is smallest compared to the two tensors, the flops breaking ties, and takes an outer product only when no pair shares an
-index. `Automatic` is the exact search up to eight tensors and the greedy one beyond; `"Optimal"` is accepted up to
-fourteen.
+index. `Automatic` is the exact search up to eight tensors and, beyond, the cheaper of the greedy order and of the one in which
+the tensors are written; `"Optimal"` is accepted up to fourteen.
 
 ## Lowering
 
@@ -105,7 +105,7 @@ only computes; the cache keeps up to 2000 plans, starts again when full, and `Ei
 
 ## How it is checked
 
-The tests (`wolfram -script Tests/RunTests.wls`, 735 of them) compare `Einsum` with `numpy.einsum` on 213 contractions
+The tests (`wolfram -script Tests/RunTests.wls`, 736 of them) compare `Einsum` with `numpy.einsum` on 213 contractions
 computed in exact integer arithmetic, each with every order and every kernel, and with an explicit sum in machine
 precision, real and complex; on 40 networks the exact search must cost as little as an exhaustive search over all
 orders, and the greedy one no less.

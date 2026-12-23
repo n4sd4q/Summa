@@ -111,8 +111,8 @@ that appears three times (`{{i}, {i}, {i}} -> {}`) and a batch index kept in the
 
 ## How large can a network be?
 
-Any number of tensors: the exact search of the order goes up to eight tensors by default and fourteen on request, the
-greedy search beyond. The limit is the memory of the largest intermediate tensor, which `EinsumPath` gives before
+Any number of tensors: the exact search of the order goes up to eight tensors by default and fourteen on request;
+beyond, the order is the cheaper of a greedy one and of the one in which the tensors are written. The limit is the memory of the largest intermediate tensor, which `EinsumPath` gives before
 computing (`"LargestIntermediate"`, in entries). See [Orders and costs](Orders-and-Costs#large-networks).
 
 ## How do I cite Summa?

@@ -9,6 +9,10 @@ previous one, a minor version only adds, a patch fixes. Changes to the documents
   each of its products is one of two contiguous vectors as long as the batch, and sums over a last level run on BLAS. A trace
   or a change of basis of 2×2 matrices at every momentum of a grid now beats `MapThread[Dot, ...]` by more than ten times; the
   constants of the cost model are measured again. The results are the same.
+- Beyond eight tensors the default order is the cheaper of the greedy one and of the one in which the tensors are written
+  (`"Sequential"`), which the greedy search can miss: it never costs more than contracting from left to right.
+- Documents: the norm of a matrix-product state is that of four sites in the middle of a chain, where a large bond has a meaning,
+  or of a chain whose bonds grow from its ends.
 
 ## 1.0.0 (2026-11-10)
 

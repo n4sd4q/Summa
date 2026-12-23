@@ -63,7 +63,7 @@ Lookup[path, {"StepFlops", "LargestIntermediate"}]
 
 The option `"Path"`, of `Einsum` and of `EinsumPath`, `EinsumFunction`, `EinsumDiagram` and `EinsumTree`, takes
 
-- `Automatic` (the default): `"Optimal"` up to eight tensors, `"Greedy"` beyond;
+- `Automatic` (the default): `"Optimal"` up to eight tensors, beyond the cheaper of `"Greedy"` and `"Sequential"`;
 - `"Optimal"`: an exact search, the order of least flops; up to fourteen tensors (beyond, it gives `Einsum::optbig` and
   uses `"Greedy"`);
 - `"Greedy"`: at each step, among the pairs that share an index, the one whose result is smallest compared to the two
@@ -129,8 +129,8 @@ flops. `EinsumFunction[...]["Tree"]` is the tree of a compiled einsum.
 
 ## Large networks
 
-The exact search grows as $3^n$ with the number $n$ of tensors, which is why `Automatic` turns to the greedy search
-beyond eight. `"Optimal"` pays when the contraction takes much longer than the search, or is done many times
+The exact search grows as $3^n$ with the number $n$ of tensors, which is why beyond eight `Automatic`
+compares only two orders, the greedy one and the one in which the tensors are written, and takes the cheaper. `"Optimal"` pays when the contraction takes much longer than the search, or is done many times
 (`EinsumFunction` plans once: [Speed](Speed#einsumfunction-in-loops)). The norm of a matrix-product state of six sites,
 twelve tensors, with labels made by code:
 
@@ -142,19 +142,20 @@ EinsumDiagram[norm6]
 
 <p align="center"><img src="images/mps_norm6.png" width="720" alt="The network of the norm of a matrix-product state of six sites: the ket in one row joined by the bonds ket(1) to ket(5), the bra in the other by bra(1) to bra(5), and the physical indices phys(1) to phys(6) between the rows"></p>
 
-With bonds of dimension 32, the greedy order costs $5\cdot10^4$ flops, $10^{13}$ times less than the naive sum:
+The bonds of six spins ½ grow from the two ends, 2, 4, 8, 4, 2. Here the cheaper of the two is the order as written:
 
 ```mathematica
-dims6 = Map[If[Head[#] === phys, 2, 32] &, First[norm6], {2}];
+dims6 = Map[If[Head[#] === phys, 2, 2^Min[First[#], 6 - First[#]]] &, First[norm6], {2}];
 Lookup[EinsumPath[norm6, dims6], {"Method", "Flops", "Speedup"}]
 ```
 
-$$\\{\text{Greedy},53312.,1.48678\times 10^{13}\\}$$
+$$\\{\text{Sequential},2372.,77803.3\\}$$
 
-and the exact search, over all the subsets of the twelve tensors, finds no better order:
+and the exact search, over all the subsets of the twelve tensors, finds one that costs a quarter less, by closing the state
+and its conjugate together from one end to the other:
 
 ```mathematica
 EinsumPath[norm6, dims6, "Path" -> "Optimal"]["Flops"]
 ```
 
-$$53312.$$
+$$1748.$$

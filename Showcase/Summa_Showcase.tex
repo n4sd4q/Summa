@@ -126,24 +126,27 @@ $B$ first costs a hundred times more, and builds a $1000\times1000$ intermediate
 \texttt{"Path" -> "Optimal"} finds the cheapest order exactly, by dynamic programming over the subsets of the tensors. The
 result of a subset keeps the indices still needed outside it or in the output, which is how an index shared by three
 tensors becomes a batch index of the intermediates. It is the default up to 8 tensors and is accepted up to 14; beyond 8
-the default is \opt{Greedy}, the search of opt\_einsum, which contracts at each step the pair that least increases the size.
-\opt{Sequential} contracts from left to right, and a list of pairs is a path of your own. On a network of five tensors:
+the default is the cheaper of \opt{Greedy}, the search of opt\_einsum, which contracts at each step the pair that least
+increases the size, and \opt{Sequential}, from left to right. A list of pairs is a path of your own. On a network of five tensors:
 \example{strategies}
 
 \subsection{The norm of a matrix product state}\label{sec:mps}
 A matrix product state (MPS) of $L$ sites has a tensor $A^{(k)}_{\alpha_{k-1}\sigma_k\alpha_k}$ on each site, with a
 physical index $\sigma_k$ of dimension $d$ and bonds $\alpha_k$ of dimension $\chi$. Its norm
-$\langle\psi|\psi\rangle$ joins it to its conjugate over the physical indices. For four sites with $d=2$ and $\chi=64$ the
-sum over all the indices at once has $2^4\cdot64^6\approx7\times10^{10}$ terms of eight factors; the order chosen by the
-package costs $7\times10^4$ multiplications, a speed-up of $10^8$:
+$\langle\psi|\psi\rangle$ joins it to its conjugate over the physical indices. Take four sites in the
+middle of a long chain, with $d=2$ and $\chi=64$. In the canonical form the parts of the chain on the left and on the right
+are orthonormal, and their bonds, $x$ and $y$, join the state to its conjugate. The sum over all the indices at once has
+$2^4\cdot64^8\approx5\times10^{15}$ terms of eight factors; the order chosen by the package closes the two rows together, one
+site after the other, as one does by hand, at a cost that grows as $\chi^3$:
 \example{mpsnorm}
 The order matters also among the reasonable ones. The function \texttt{mps} writes the norm of an MPS of any length in the
 list syntax, with the indices \texttt{α[k]} (bonds of the ket), \texttt{β[k]} (bonds of the bra) and \texttt{σ[k]}; the
-tensors at the ends have one bond. \texttt{mpsShapes} gives their dimensions:
+tensors at the ends have one bond. \texttt{mpsShapes} gives their dimensions; from the ends the bonds grow as $d$, $d^2$,
+\dots, up to $\chi$:
 \example{mpsgeneral}
 Contracting the ket first, in the order in which the tensors are written (\opt{Sequential}), builds the whole state, $d^L$
 amplitudes: the cost grows exponentially with $L$. The order of the package keeps every intermediate small, as zipping
-ket and bra together site by site does, and its cost grows linearly; at twenty sites it is more than two thousand times
+ket and bra together site by site does, and its cost grows linearly; at twenty sites it is more than five hundred times
 cheaper:
 \example{mpstable}
 
@@ -167,8 +170,8 @@ majorization~\cite{GKN04}: chains come out straight, rings round and grids squar
 \keepfor[10]{diagrampath}\subsection{Dimensions and the path}
 Given the dimensions, the diagram writes them next to the indices and draws thicker bonds for larger dimensions (on a
 logarithmic scale); \texttt{"ShowPath" -> True} marks each bond with the step at which it is contracted. The norm of the
-MPS of section~\ref{sec:mps}: the ket is contracted from its two ends into its 16 amplitudes (steps 1 to 3), so is the bra
-(4 to 6), and the last step joins them over the physical indices; for four sites this is the cheapest order:
+MPS of section~\ref{sec:mps}: the first site of the ket is joined to that of the bra (step 1), the next two are added one
+tensor at a time (2 to 5), the last site is closed as the first (6), and the last step joins the two parts:
 \example{diagrampath}
 \keepfor[6]{diagramsteps}\texttt{"Steps" -> True} gives one picture per step, with the pair contracted next highlighted, all with the same plot
 range, so that \texttt{ListAnimate} shows the contraction. A ring of three tensors:
@@ -295,7 +298,7 @@ against \texttt{Dot}, \texttt{MapThread}, \texttt{TensorContract} and \texttt{To
 
 % =====================================================================================================================
 \section{How it is checked}
-The test suite (\texttt{wolfram -script Tests/RunTests.wls}, 735 tests) checks 213 einsums against \texttt{numpy.einsum},
+The test suite (\texttt{wolfram -script Tests/RunTests.wls}, 736 tests) checks 213 einsums against \texttt{numpy.einsum},
 computed in exact integer arithmetic: 63 chosen to cover every kernel, repeated with every path strategy and both batch
 methods, and 150 random ones. On 40 networks it checks that the cost of the \opt{Optimal} path equals that of an exhaustive
 search over all the orders, and that \opt{Greedy} is never cheaper. It compares results in machine precision, real and

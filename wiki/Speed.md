@@ -8,15 +8,17 @@ Needs["Summa`"]
 
 ## The order first
 
-The largest gains come from the order. The norm of a matrix-product state of four sites, with bonds of dimension 64:
+The largest gains come from the order. The norm of a matrix-product state with bonds of dimension 64, on four sites in the
+middle of a chain (the bonds `x` and `y` join the state to its conjugate, as in the canonical form), costs $\chi^3$ if the two
+are closed together site by site, and much more in the order in which the tensors are written:
 
 ```mathematica
-mps = "pa,aqb,brc,cs,pA,AqB,BrC,Cs->";
-dims64 = {{2, 64}, {64, 2, 64}, {64, 2, 64}, {64, 2}, {2, 64}, {64, 2, 64}, {64, 2, 64}, {64, 2}};
-Lookup[EinsumPath[mps, dims64], {"Flops", "NaiveFlops", "Speedup"}]
+mps = "xpa,aqb,brc,csy,xpA,AqB,BrC,Csy->";
+dims64 = ConstantArray[{64, 2, 64}, 8];
+{EinsumPath[mps, dims64]["Flops"], EinsumPath[mps, dims64, "Path" -> "Sequential"]["Flops"]}
 ```
 
-$$\\{67600.,7.69658\times 10^{12},1.13855\times 10^8\\}$$
+$$\\{3.14982\times 10^6,1.46883\times 10^7\\}$$
 
 ## The kernels
 
