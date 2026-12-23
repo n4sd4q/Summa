@@ -22,13 +22,11 @@
 \newcommand{\excodeafter}{\tcb@parfillskip@check\par\ifvmode\nobreak\@nobreaktrue\nointerlineskip\addvspace{\glueexpr2pt-\parskip}\fi}
 \makeatother
 \newcommand{\excode}[1]{\ifhmode{\widowpenalty=10000\par}\nobreak\fi\IfFileExists{examples/#1.wl}{\tcbinputlisting{listing only,
-  colback=codebg, colframe=codeframe, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=3pt, bottom=3pt, before skip=4pt,
+  family input, before skip=4pt,
   after=\excodeafter, listing file={examples/#1.wl}, listing options={language=WL}}}{\exmissing{#1}}}
 \newcommand{\exformula}[1]{\begin{exoutput}\raggedright\IfFileExists{examples/#1.tex}{$\displaystyle\input{examples/#1.tex}$}{\exmissing{#1}}\end{exoutput}}
-\newcommand{\extext}[1]{\IfFileExists{examples/#1.txt}{\tcbinputlisting{listing only, colback=white, colframe=codeframe,
-  boxrule=0.5pt, arc=2pt, left=24pt, right=6pt, top=2pt, bottom=2pt, before skip=2pt, after skip=8pt,
-  listing file={examples/#1.txt}, listing options={style=plainoutput}, overlay unbroken and first={\node[anchor=north west,
-  font=\scriptsize\sffamily\color{comment}] at ([xshift=4pt, yshift=-5pt]frame.north west) {out};}}}{\exmissing{#1}}}
+\newcommand{\extext}[1]{\IfFileExists{examples/#1.txt}{\tcbinputlisting{listing only, family output,
+  listing file={examples/#1.txt}, listing options={style=plainoutput}}}{\exmissing{#1}}}
 % a picture, centred in the box of the output, on white: at the size of its PDF (the front end exports it at 72/100 of
 % its size on the screen), or as wide as the box if it is wider (\exprepare{width}{NAME} sets the width instead). The code
 % and the picture stay on the same page

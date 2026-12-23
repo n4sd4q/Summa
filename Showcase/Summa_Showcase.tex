@@ -6,8 +6,8 @@
 \familytitle{Tensor contractions written as on paper: the package finds the order and the kernels}{Everything the package
 does, step by step: every output is computed by the code printed above it}{version 1.0.0 \textperiodcentered{} November 2026}
 
-\begin{tcolorbox}[colback=accentpale, colframe=accentpale, arc=2pt, left=8pt, right=8pt]
-\small Summa is a Wolfram Language package for tensor contractions, written with the syntax of \texttt{numpy.einsum}. A
+\begin{familyabstract}
+Summa is a Wolfram Language package for tensor contractions, written with the syntax of \texttt{numpy.einsum}. A
 contraction is written as on paper, by the indices of every factor: \texttt{"ij,jk->ik"} is $\sum_ja_{ij}b_{jk}$. How to
 compute it is left to the package: it chooses the order of the pairwise contractions, which in a network of tensors can
 change the cost by orders of magnitude, and the kernel of each, BLAS or a vectorised one, with no transposes, reshapes or
@@ -16,7 +16,7 @@ through all the package does, from a matrix product to tensor networks and a Kub
 will; the order of the contractions and the pictures of a network; compiled einsums for loops; symbolic, exact, complex
 and sparse arrays; computations of physics; how a contraction runs and how the package is checked. The code of each
 section uses only what the previous ones introduced.
-\end{tcolorbox}
+\end{familyabstract}
 
 {\small\tableofcontents}
 
