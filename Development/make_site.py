@@ -13,5 +13,5 @@ import family_site
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 if __name__ == "__main__":
-    page = family_site.package_page(ROOT, "Summa", kernels=["Summa.wl"])
+    page = family_site.package_page(ROOT, "Summa", info="Summa/PacletInfo.wl", kernels=["Summa/Kernel/Summa.wl"])
     family_site.write(page, os.path.join(ROOT, "index.html"))
