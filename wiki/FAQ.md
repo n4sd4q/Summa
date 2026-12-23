@@ -103,7 +103,7 @@ and the options. It also keeps the order, its cost and its drawings at hand (`ef
 ## Why not TensorContract or EinsteinSummation?
 
 Because of the indices repeated more than twice, and of the names. When every index joins two tensors, `TensorContract` does
-the job, and as fast: write the product as `Inactive[TensorProduct][...]` and `Activate` the whole, so that it does not build
+the job: write the product as `Inactive[TensorProduct][...]` and `Activate` the whole, so that it does not build
 the outer product; you give the positions of the slots, and the order of the tensors is yours to choose. An index in three
 tensors is another matter: `TensorContract` can sum over three slots and more
 (`TensorContract[TensorProduct[x, y, z], {{1, 2, 3}}]` is $\sum_i x_iy_iz_i$), but in every form it builds the whole outer

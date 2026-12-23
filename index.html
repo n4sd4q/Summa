@@ -5,13 +5,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Summa: Fast Einstein summation for the Wolfram Language</title>
-<meta name="description" content="Summa: Fast Einstein summation for the Wolfram Language. The syntax of numpy.einsum, indices repeated at will, optimal contraction orders, tensor-network diagrams.">
+<title>Summa: Einstein summation for the Wolfram Language</title>
+<meta name="description" content="Summa: Einstein summation for the Wolfram Language. The syntax of numpy.einsum, indices repeated at will, optimal contraction orders, tensor-network diagrams.">
 <link rel="canonical" href="https://n4sd4q.github.io/Summa/">
 <link rel="icon" href="Logo/Summa_logo_small.svg?v=d8de5976" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
-<meta property="og:type" content="website"><meta property="og:title" content="Summa: Fast Einstein summation for the Wolfram Language">
-<meta property="og:description" content="Summa: Fast Einstein summation for the Wolfram Language. The syntax of numpy.einsum, indices repeated at will, optimal contraction orders, tensor-network diagrams."><meta property="og:url" content="https://n4sd4q.github.io/Summa/">
+<meta property="og:type" content="website"><meta property="og:title" content="Summa: Einstein summation for the Wolfram Language">
+<meta property="og:description" content="Summa: Einstein summation for the Wolfram Language. The syntax of numpy.einsum, indices repeated at will, optimal contraction orders, tensor-network diagrams."><meta property="og:url" content="https://n4sd4q.github.io/Summa/">
 <script>try { var t = localStorage.getItem('n4sd4q.theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <style>
 /* fonts.css -- written by design/make_fonts.py: do not edit. Subsets of TeX Gyre Pagella (GUST Font License) and of
@@ -272,7 +272,7 @@ figure { margin: 0; }
 <main id="main">
 <div class="cover"><div class="page">
 <h1><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="16" fill="#8E3032"/><g fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"><path d="M 42 24 C 22 48, 22 80, 42 104"/><path d="M 86 24 C 106 48, 106 80, 86 104"/></g><g fill="#FFCBA4"><circle cx="46" cy="46" r="8.5"/><circle cx="64" cy="64" r="8.5"/><circle cx="82" cy="82" r="8.5"/></g></svg>Summa</h1>
-<p class="tagline">Fast Einstein summation for the Wolfram Language</p>
+<p class="tagline">Einstein summation for the Wolfram Language</p>
 <p class="about">The syntax of <code>numpy.einsum</code>, indices repeated at will, optimal contraction orders, tensor-network diagrams</p>
 </div></div>
 <div class="page">
@@ -483,7 +483,7 @@ ListLinePlot[heat /@ {6, 5, 4, 3}, AxesLabel -&gt; {<span class="string">&quot;T
 <use xlink:href="#Documentation-readme_ising-svg-glyph-0-12" x="15.216641" y="7"/>
 </g>
 </svg></div></div></div></div>
-<p class="note">The specific heat of the Ising model on a torus, exact, for 3×3 to 6×6 spins (from light to dark), and the critical temperature of the infinite lattice (dashed). The partition function is one einsum: a spin is an index of the four bonds around it, the temperature an index of all seventy-two, and the <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1.510em" height="1.088em" role="img" aria-label="2^{36}" style="vertical-align: -0.106em; margin: 0 -0.10em" viewBox="0 0 15.044 10.84">
+<p class="note">The specific heat of the Ising model on a torus, exact, for 3×3 to 6×6 spins (from light to dark), and the critical temperature of the infinite lattice (dashed). The partition function is one einsum: a spin is an index of the four bonds around it, the temperature an index of all seventy-two, and the sum over the <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1.510em" height="1.088em" role="img" aria-label="2^{36}" style="vertical-align: -0.106em; margin: 0 -0.10em" viewBox="0 0 15.044 10.84">
 <defs>
 <g>
 <g id="m9ce6467b-glyph-0-0">
@@ -504,7 +504,7 @@ ListLinePlot[heat /@ {6, 5, 4, 3}, AxesLabel -&gt; {<span class="string">&quot;T
 <use xlink:href="#m9ce6467b-glyph-1-0" x="5.620814" y="6.048087"/>
 <use xlink:href="#m9ce6467b-glyph-1-1" x="9.180413" y="6.048087"/>
 </g>
-</svg></span> configurations are summed in less than a second.</p>
+</svg></span> configurations is exact.</p>
 <div class="get"><div class="copyable"><pre class="address"><code id="copy-4">PacletInstall[<span class="string">&quot;https://github.com/<wbr>n4sd4q/<wbr>Summa/<wbr>releases/<wbr>download/<wbr>v1.0.0/<wbr>Summa-1.0.0.paclet&quot;</span>]</code></pre><button class="copy" type="button" data-copy="copy-4" aria-label="Copy the line that installs the package">Copy</button></div></div>
 <ul class="links"><li><a href="Showcase/Summa_Showcase.pdf">Showcase</a> (PDF, 16 pages)</li><li><a href="Documentation/Summa_Manual.pdf">Manual</a> (PDF, 15 pages)</li><li><a href="https://github.com/n4sd4q/Summa">Source on GitHub</a></li></ul>
 <p class="facts">Version 1.0.0, 10 November 2026. Mathematica 12.1 or later. <a href="https://github.com/n4sd4q/Summa/tree/main/Tests">738 tests</a> pass. License GPL-3.0-or-later.</p>
@@ -1981,7 +1981,7 @@ shapes = Join[#, #] &amp;[Table[{dim[<span class="local">k</span> - 1], 2, dim[<
 <section id="checks"><h2>Checks</h2>
 <div class="text"><p>The tests (<code>wolfram -script Tests/RunTests.wls</code>, 738 tests) compare <code>Einsum</code> with <code>numpy.einsum</code> on 213 contractions computed in exact integer arithmetic, every one with every order and every kernel, and with an explicit sum in machine precision, real and complex; the optimal order must cost as little as an exhaustive search of all orders on 40 networks. <code>sh Development/check_docs.sh</code> runs the code of the showcase, the manual, the guided tour, the README and the wiki again, in fresh kernels, and compares it with what they print.</p></div></section>
 <section id="related"><h2>Related software</h2>
-<div class="text"><p><a href="https://numpy.org/doc/stable/reference/generated/numpy.einsum.html"><code>numpy.einsum</code></a> defines the syntax, and <a href="https://github.com/dgasmith/opt_einsum">opt_einsum</a> the search of the contraction order; <a href="https://github.com/Jutho/TensorOperations.jl">TensorOperations.jl</a> (Julia) and <a href="https://github.com/jcmgray/cotengra">cotengra</a> (Python, large networks) do the same in other languages. In Mathematica, <code>TensorContract</code> sums over slots given by their positions, and is as fast when every index joins two tensors; <code>ResourceFunction[&quot;EinsteinSummation&quot;]</code> takes names, for pairs of indices. Summa brings the syntax of numpy to the Wolfram Language, with indices shared by any number of tensors, summed or kept, the search of the order, and the drawing of the network.</p></div></section>
+<div class="text"><p><a href="https://numpy.org/doc/stable/reference/generated/numpy.einsum.html"><code>numpy.einsum</code></a> defines the syntax, and <a href="https://github.com/dgasmith/opt_einsum">opt_einsum</a> the search of the contraction order; <a href="https://github.com/Jutho/TensorOperations.jl">TensorOperations.jl</a> (Julia) and <a href="https://github.com/jcmgray/cotengra">cotengra</a> (Python, large networks) do the same in other languages. In Mathematica, <code>TensorContract</code> sums over slots given by their positions, and does the job when every index joins two tensors; <code>ResourceFunction[&quot;EinsteinSummation&quot;]</code> takes names, for pairs of indices. Summa brings the syntax of numpy to the Wolfram Language, with indices shared by any number of tensors, summed or kept, the search of the order, and the drawing of the network.</p></div></section>
 <section id="cite"><h2>How to cite</h2>
 <div class="text"><p>If you use Summa in published work, please cite it (<a href="https://github.com/n4sd4q/Summa/blob/main/CITATION.cff">CITATION.cff</a>):</p></div>
 <div class="copyable"><pre><code id="copy-5">@<span class="symbol">software</span>{<span class="pattern">africani</span>_<span class="symbol">summa</span>,

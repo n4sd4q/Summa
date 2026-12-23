@@ -2,7 +2,7 @@
 
 # Summa
 
-Fast Einstein summation for the Wolfram Language: the syntax of `numpy.einsum`, indices repeated at will, optimal
+Einstein summation for the Wolfram Language: the syntax of `numpy.einsum`, indices repeated at will, optimal
 contraction orders, tensor-network diagrams.
 
 ```mathematica
@@ -23,7 +23,7 @@ the infinite lattice, a dashed line at 2.27">
 
 The specific heat of the Ising model on a torus, exact, for 3×3 to 6×6 spins (from light to dark), and the critical
 temperature of the infinite lattice (dashed). The partition function is one einsum: a spin is an index of the four bonds
-around it, the temperature an index of all seventy-two, and the $2^{36}$ configurations are summed in less than a second.
+around it, the temperature an index of all seventy-two, and the sum over the $2^{36}$ configurations is exact.
 
 You write a contraction as on paper, by the indices of every factor, `"ij,jk->ik"`, and Summa works out how to compute it:
 the cheapest order of the pairwise contractions and the kernel of each, BLAS or vectorised, with no transposes, reshapes
@@ -227,7 +227,7 @@ in fresh kernels, and compares it with what they print.
 [opt_einsum](https://github.com/dgasmith/opt_einsum) the search of the contraction order;
 [TensorOperations.jl](https://github.com/Jutho/TensorOperations.jl) (Julia) and
 [cotengra](https://github.com/jcmgray/cotengra) (Python, large networks) do the same in other languages. In Mathematica,
-`TensorContract` sums over slots given by their positions, and is as fast when every index joins two tensors;
+`TensorContract` sums over slots given by their positions, and does the job when every index joins two tensors;
 `ResourceFunction["EinsteinSummation"]` takes names, for pairs of indices. Summa brings the syntax of numpy to the Wolfram
 Language, with indices shared by any number of tensors, summed or kept, the search of the order, and the drawing of the network.
 
