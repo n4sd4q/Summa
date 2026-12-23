@@ -734,6 +734,14 @@ VerificationTest[Head[EinsumDiagram["ijk,ijk,ijk->"]], Graphics, TestID -> "diag
 VerificationTest[Head[EinsumDiagram["iij,jk,k->i", {{3, 3, 4}, {4, 5}, {5}}, "ShowPath" -> True]], Graphics, TestID -> "diagram-path"]
 VerificationTest[Head[EinsumDiagram["ab,bc,ca->", "Layout" -> "Circle", "TensorNames" -> {"X", "Y", "Z"}]], Graphics, TestID -> "diagram-circle"]
 VerificationTest[Head[EinsumDiagram["ij,kl->ijkl", "Layout" -> "Line"]], Graphics, TestID -> "diagram-line"]
+(* "Colors" -> "Indices": a wire and its label in the colour of the index, in the order of the string (i red, j blue, k green), the three
+   spokes of a hyperedge in one colour, the tensors white; the default colours the tensors *)
+VerificationTest[
+  With[{colours = Function[g, Union[Cases[g, c_RGBColor :> ColorConvert[c, "RGB"], Infinity]]], own = RGBColor /@ {"#c0392b", "#1f6fb2", "#2e7d32"}},
+    {Complement[colours[EinsumDiagram["ij,jk->ik", "Colors" -> "Indices"]], ColorConvert[#, "RGB"] & /@ own],
+     Count[EinsumDiagram["ai,bi,ci->abc", "Colors" -> "Indices"], {own[[2]], __, _Line | _BezierCurve}, Infinity],
+     EinsumDiagram["ij,jk->ik", "Colors" -> "Tensors"] === EinsumDiagram["ij,jk->ik"]}],
+  {{}, 3, True}, TestID -> "diagram-colours-of-indices"]
 VerificationTest[Length[EinsumDiagram["ij,jk,kl,lm->im", {{2, 3}, {3, 4}, {4, 5}, {5, 6}}, "Steps" -> True]], 4, TestID -> "diagram-steps"]
 VerificationTest[Head[EinsumTree["ai,bi,ci->abc", {{3, 4}, {5, 4}, {6, 4}}]], Graphics, TestID -> "tree"]
 VerificationTest[With[{psi = RandomReal[1, {2, 3}]}, Head[EinsumDiagram["ai,bi->ab", psi, psi]]], Graphics, TestID -> "diagram-symbol-names"]

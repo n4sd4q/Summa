@@ -76,6 +76,17 @@ EinsumDiagram[mps, "TensorNames" -> {"A", "B", "B", "C", "A*", "B*", "B*", "C*"}
 
 <p align="center"><img src="images/tensor_names.png" width="511" alt="The network of the norm of a matrix-product state with the tensors named A, B, B, C in the top row and their conjugates in the bottom row: the two B have the same colour, and so have their two conjugates"></p>
 
+## Colours
+
+`"Colors" -> "Indices"` gives a colour to every index instead of every tensor, so that one follows it through the network; the
+website writes the letters of the strings in the same colours:
+
+```mathematica
+EinsumDiagram["awc,asb,wstv,bvd->ctd", "TensorNames" -> {"L", "A", "W", "R"}, "Colors" -> "Indices"]
+```
+
+<p align="center"><img src="images/index_colours.png" width="380" alt="The network of the effective Hamiltonian of DMRG with its nine indices in different colours and the tensors L, A, W, R in white"></p>
+
 ## Layout
 
 The automatic layout (classical multidimensional scaling of the distances in the network, refined by stress

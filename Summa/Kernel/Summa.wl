@@ -56,7 +56,7 @@ Summa`EinsumFunction::usage =
 (* ------------------------------------------------------------------ pictures *)
 Summa`EinsumDiagram::usage =
 "EinsumDiagram[spec] draws the tensor network of an einsum: tensors are nodes, contracted indices are bonds, output indices are open legs, indices shared by three or more tensors are drawn as hyperedges (COPY-tensor dots), traces as loops and summed-out indices as legs ending in a small circle.
-EinsumDiagram[spec, t1, \[Ellipsis]] or EinsumDiagram[spec, {dims1, \[Ellipsis]}] also shows dimensions. Options: \"ShowPath\" -> True numbers the bonds in contraction order, \"Steps\" -> True returns one frame per pairwise contraction, \"Layout\", \"TensorNames\", \"Highlight\", \"ShowDimensions\".";
+EinsumDiagram[spec, t1, \[Ellipsis]] or EinsumDiagram[spec, {dims1, \[Ellipsis]}] also shows dimensions. Options: \"ShowPath\" -> True numbers the bonds in contraction order, \"Steps\" -> True returns one frame per pairwise contraction, \"Colors\" -> \"Indices\" gives every index its own colour instead of every tensor, \"Layout\", \"TensorNames\", \"Highlight\", \"ShowDimensions\".";
 
 Summa`EinsumTree::usage =
 "EinsumTree[spec, t1, \[Ellipsis]] or EinsumTree[spec, {dims1, \[Ellipsis]}] draws the contraction tree chosen by the optimiser, with the indices and the cost of every intermediate.";
@@ -724,6 +724,10 @@ $hyperColor = RGBColor[0.47, 0.22, 0.62];
 $sumColor = GrayLevel[0.5];
 $accentColor = RGBColor[0.85, 0.32, 0.10];
 $tensorRadius = 0.2;
+(* the colours of the indices ("Colors" -> "Indices"), in the order in which they appear in the string: all dark enough for thin
+   lines and small letters on white, and told apart by lightness too *)
+$indexPalette = RGBColor /@ {"#c0392b", "#1f6fb2", "#2e7d32", "#a35a00", "#7b3fa0", "#00796b", "#ad1457", "#455a64"};
+indexColor[k_Integer] := $indexPalette[[Mod[k - 1, Length[$indexPalette]] + 1]];
 
 tensorColor[k_Integer] := $tensorPalette[[Mod[k - 1, Length[$tensorPalette]] + 1]];
 nameColors[tnames_List] := With[{u = DeleteDuplicates[tnames]},
@@ -884,8 +888,11 @@ layoutGraph[info_List, nt_Integer] := Module[{hyper, edges = {}},
 renderNetwork[tl_List, out_List, names_List, dims_, tnames_List, tcols_List, tpos_List, hposA_, opt_Association] := Module[
   {nt = Length[tl], m = Length[names], info, hyper, hnode, nodePos, edges = {}, dang = {}, nbrAng, groups,
    edgeP = {}, dangP = {}, nodeP = {}, labP = {}, badgeP = {}, bbox = {}, mini, showDims, badges, highlight,
-   present, dmin, dmax, lw, lab, tip, addBadge, drawDangling, r = $tensorRadius, xs, ys, xr, yr, isz},
+   present, dmin, dmax, lw, lab, tip, addBadge, drawDangling, r = $tensorRadius, xs, ys, xr, yr, isz, byIndex, wire},
   mini = TrueQ[opt["Mini"]];
+  (* the colour of the wire and of the label of an index: its own, or that of its kind (bond, open, hyperedge, sum) *)
+  byIndex = opt["Colors"] === "Indices";
+  wire[l_, kind_] := If[byIndex, indexColor[l], kind];
   showDims = TrueQ[opt["ShowDims"]] && dims =!= None;
   badges = opt["Badges"];
   highlight = opt["Highlight"];
@@ -907,7 +914,7 @@ renderNetwork[tl_List, out_List, names_List, dims_, tnames_List, tcols_List, tpo
   (* the number of the step, above the label of the index: at its right, or at its left when another wire runs there *)
   addBadge[l_, p_, side_: 1] := If[!mini && KeyExistsQ[badges, l],
     With[{at = p + {0.17 side, 0.13}},
-      AppendTo[badgeP, {$accentColor, Disk[at, 0.075], Text[Style[ToString[badges[l]], 8, Bold, White], at]}]]];
+      AppendTo[badgeP, {If[byIndex, GrayLevel[0.15], $accentColor], Disk[at, 0.075], Text[Style[ToString[badges[l]], 8, Bold, White], at]}]]];
 
   (* edges between nodes and dangling items attached to a single node *)
   Do[
@@ -931,7 +938,7 @@ renderNetwork[tl_List, out_List, names_List, dims_, tnames_List, tcols_List, tpo
           {u, v} = Sort[e[[1 ;; 2]]];
           p = nodePos[[u]]; q = nodePos[[v]];
           off = If[ng > 1, (j - (ng + 1)/2) Min[0.45, 1.2/ng], collisionOffset[p, q, Delete[nodePos, {{u}, {v}}]]];
-          col = If[e[[4]] === "Spoke", $hyperColor, $bondColor];
+          col = wire[e[[3]], If[e[[4]] === "Spoke", $hyperColor, $bondColor]];
           AppendTo[edgeP, Tooltip[
             {col, AbsoluteThickness[lw[e[[3]]]], If[off == 0, Line[{p, q}], BezierCurve[arcPts[p, q, off]]]},
             tip[e[[3]], If[e[[4]] === "Spoke",
@@ -941,7 +948,7 @@ renderNetwork[tl_List, out_List, names_List, dims_, tnames_List, tcols_List, tpo
           mid = arcMid[p, q, off];
           AppendTo[bbox, mid];
           If[e[[4]] === "Bond" && !mini,
-            AppendTo[labP, Text[lab[e[[3]], $bondColor], mid, Background -> White]];
+            AppendTo[labP, Text[lab[e[[3]], col], mid, Background -> White]];
             addBadge[e[[3]], mid, If[ng > 1 && First[mid] < First[p + q]/2 - 0.01, -1, 1]]]],
         {j, ng}]],
     {gi, Length[groups]}];
@@ -958,25 +965,25 @@ renderNetwork[tl_List, out_List, names_List, dims_, tnames_List, tcols_List, tpo
     Switch[kind,
       "Open",
         len = If[isT, 0.62, 0.5]; e = p + len d; lp = p + (len + 0.15) d;
-        AppendTo[dangP, Tooltip[{$openColor, AbsoluteThickness[lw[l]], Line[{p, e}]}, tip[l, "open index (output)"]]];
-        If[!mini, AppendTo[labP, Text[lab[l, $openColor], lp, Background -> White]]];
+        AppendTo[dangP, Tooltip[{wire[l, $openColor], AbsoluteThickness[lw[l]], Line[{p, e}]}, tip[l, "open index (output)"]]];
+        If[!mini, AppendTo[labP, Text[lab[l, wire[l, $openColor]], lp, Background -> White]]];
         AppendTo[bbox, lp],
       "Sum",
         e = p + 0.48 d; lp = p + 0.64 d;
-        AppendTo[dangP, Tooltip[{$sumColor, AbsoluteThickness[lw[l]], Dashing[{0.012, 0.008}], Line[{p, e}],
-          Dashing[{}], AbsoluteThickness[1], White, Disk[e, 0.045], $sumColor, Circle[e, 0.045]},
+        AppendTo[dangP, Tooltip[{wire[l, $sumColor], AbsoluteThickness[lw[l]], Dashing[{0.012, 0.008}], Line[{p, e}],
+          Dashing[{}], AbsoluteThickness[1], White, Disk[e, 0.045], wire[l, $sumColor], Circle[e, 0.045]},
           tip[l, "summed out (contracted with a vector of ones)"]]];
-        If[!mini, AppendTo[labP, Text[lab[l, $sumColor], lp, Background -> White]]];
+        If[!mini, AppendTo[labP, Text[lab[l, wire[l, $sumColor]], lp, Background -> White]]];
         AppendTo[bbox, lp],
       "Trace",
         lp = p + 0.7 d;
-        AppendTo[dangP, Tooltip[{$bondColor, AbsoluteThickness[lw[l]],
+        AppendTo[dangP, Tooltip[{wire[l, $bondColor], AbsoluteThickness[lw[l]],
           BezierCurve[{p, p + 0.85 dirV[th - 0.5], p + 0.85 dirV[th + 0.5], p}]}, tip[l, "trace"]]];
-        If[!mini, AppendTo[labP, Text[lab[l, $bondColor], lp, Background -> White]]; addBadge[l, lp]];
+        If[!mini, AppendTo[labP, Text[lab[l, wire[l, $bondColor]], lp, Background -> White]]; addBadge[l, lp]];
         AppendTo[bbox, lp],
       "HLabel",
         lp = p + 0.2 d;
-        If[!mini, AppendTo[labP, Text[lab[l, $hyperColor], lp, Background -> White]]; addBadge[l, lp]];
+        If[!mini, AppendTo[labP, Text[lab[l, wire[l, $hyperColor]], lp, Background -> White]]; addBadge[l, lp]];
         AppendTo[bbox, lp],
       _, Null]];
 
@@ -988,13 +995,13 @@ renderNetwork[tl_List, out_List, names_List, dims_, tnames_List, tcols_List, tpo
     {node, Length[nodePos]}];
 
   (* nodes *)
-  Do[AppendTo[nodeP, Tooltip[{$hyperColor, Disk[nodePos[[nt + h]], If[mini, 0.07, 0.06]]},
+  Do[AppendTo[nodeP, Tooltip[{wire[hyper[[h]], $hyperColor], Disk[nodePos[[nt + h]], If[mini, 0.07, 0.06]]},
       tip[hyper[[h]], "hyperedge (COPY tensor)"]]], {h, Length[hyper]}];
   Do[
     With[{p = nodePos[[t]], hl = MemberQ[highlight, t]},
       AppendTo[nodeP, Tooltip[
         {EdgeForm[Directive[If[hl, $accentColor, GrayLevel[0.25]], AbsoluteThickness[If[hl, 3.5, 1.2]]]],
-         FaceForm[tcols[[t]]], Disk[p, r]},
+         FaceForm[If[byIndex, White, tcols[[t]]]], Disk[p, r]},
         labelStr[tnames[[t]]] <> "[" <> StringRiffle[labelStr /@ names[[tl[[t]]]], ","] <> "]"]];
       If[!mini, AppendTo[nodeP, Text[Style[tnames[[t]], If[StringLength[labelStr[tnames[[t]]]] > 3, 9, 12], Bold,
         GrayLevel[0.1]], p]]]],
@@ -1044,7 +1051,7 @@ mergedName[x_, y_, j_] := With[{sx = labelStr[x], sy = labelStr[y]},
 
 Options[EinsumDiagram] = {"TensorNames" -> Automatic, "ShowDimensions" -> Automatic, "ShowPath" -> False,
   "Path" -> Automatic, "Layout" -> Automatic, "Highlight" -> {}, "Steps" -> False, "DefaultDimension" -> 8,
-  ImageSize -> Automatic, Background -> White};
+  "Colors" -> "Tensors", ImageSize -> Automatic, Background -> White};
 SetAttributes[EinsumDiagram, HoldRest];
 
 EinsumDiagram[spec_, args___] := Catch[
@@ -1075,15 +1082,15 @@ diagramMain[spec_, vals_List, symNames_List, opts_List] := Module[
   hposA = If[hyper === {}, <||>, AssociationThread[hyper -> Drop[pos, nop]]];
   showDims = dims =!= None && o["ShowDimensions"] =!= False;
   If[TrueQ[o["Steps"]],
-    stepFrames[plan, ids, out, names, dims, tnames, tcols, tpos, hposA, showDims, o[ImageSize], o[Background]],
+    stepFrames[plan, ids, out, names, dims, tnames, tcols, tpos, hposA, showDims, o[ImageSize], o[Background], o["Colors"]],
     renderNetwork[ids, out, names, dims, tnames, tcols, tpos, hposA,
       <|"ShowDims" -> showDims, "Badges" -> If[TrueQ[o["ShowPath"]], badges, <||>], "Highlight" -> o["Highlight"],
-        "ImageSize" -> o[ImageSize], "Background" -> o[Background], "Mini" -> False, "Title" -> None|>]]
+        "ImageSize" -> o[ImageSize], "Background" -> o[Background], "Colors" -> o["Colors"], "Mini" -> False, "Title" -> None|>]]
 ];
 
 (* One frame per pairwise contraction (the pair contracted next is highlighted). Intermediate tensors sit
    at the centroid of their constituents; all frames share the same plot range so they can be animated. *)
-stepFrames[plan_, ids_, out_, names_, dims_, tnames_, tcols_, tpos_, hposA_, showDims_, isz_, bg_] := Module[
+stepFrames[plan_, ids_, out_, names_, dims_, tnames_, tcols_, tpos_, hposA_, showDims_, isz_, bg_, colors_] := Module[
   {n = Length[ids], steps = plan["Steps"], s, lab, nm, col, mem, alive, specs = {}, title, frames, rngs, xr, yr},
   s = Length[steps];
   Do[lab[k] = ids[[k]]; nm[k] = tnames[[k]]; col[k] = tcols[[k]]; mem[k] = {k}, {k, n}];
@@ -1106,7 +1113,7 @@ stepFrames[plan_, ids_, out_, names_, dims_, tnames_, tcols_, tpos_, hposA_, sho
     {j, s + 1}];
   frames[pr_] := Function[sp, renderNetwork[sp[[1]], out, names, dims, sp[[2]], sp[[3]], sp[[4]], hposA,
       <|"ShowDims" -> showDims, "Badges" -> <||>, "Highlight" -> sp[[5]], "ImageSize" -> isz,
-        "Background" -> bg, "Mini" -> False, "Title" -> sp[[6]], "PlotRange" -> pr|>]] /@ specs;
+        "Background" -> bg, "Colors" -> colors, "Mini" -> False, "Title" -> sp[[6]], "PlotRange" -> pr|>]] /@ specs;
   rngs = Cases[#, HoldPattern[PlotRange -> r_] :> r, {1}][[1]] & /@ frames[Automatic];
   xr = {Min[rngs[[All, 1, 1]]], Max[rngs[[All, 1, 2]]]};
   yr = {Min[rngs[[All, 2, 1]]], Max[rngs[[All, 2, 2]]]};

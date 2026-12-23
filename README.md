@@ -215,7 +215,7 @@ Every output printed in the documents is computed by the code shown before it.
 
 ## Checks
 
-The tests (`wolfram -script Tests/RunTests.wls`, 736 tests) compare `Einsum` with `numpy.einsum` on 213 contractions
+The tests (`wolfram -script Tests/RunTests.wls`, 737 tests) compare `Einsum` with `numpy.einsum` on 213 contractions
 computed in exact integer arithmetic, every one with every order and every kernel, and with an explicit sum in machine
 precision, real and complex; the optimal order must cost as little as an exhaustive search of all orders on 40 networks.
 `sh Development/check_docs.sh` runs the code of the showcase, the manual, the guided tour, the README and the wiki again,

@@ -298,7 +298,7 @@ against \texttt{Dot}, \texttt{MapThread}, \texttt{TensorContract} and \texttt{To
 
 % =====================================================================================================================
 \section{How it is checked}
-The test suite (\texttt{wolfram -script Tests/RunTests.wls}, 736 tests) checks 213 einsums against \texttt{numpy.einsum},
+The test suite (\texttt{wolfram -script Tests/RunTests.wls}, 737 tests) checks 213 einsums against \texttt{numpy.einsum},
 computed in exact integer arithmetic: 63 chosen to cover every kernel, repeated with every path strategy and both batch
 methods, and 150 random ones. On 40 networks it checks that the cost of the \opt{Optimal} path equals that of an exhaustive
 search over all the orders, and that \opt{Greedy} is never cheaper. It compares results in machine precision, real and
