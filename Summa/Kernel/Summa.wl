@@ -214,7 +214,7 @@ prepInstr[lab_List, shape_List, sqPos_List, keepQ_] := Module[{l2, s2, u, diag, 
 (* A path is given in SSA form: a list of pairs {a, b}; tensors 1..n are the inputs and step s
    creates tensor n+s. User paths use the numpy/opt_einsum "linear" convention instead. *)
 
-$optimalLimit = 8;   (* Automatic: exact DP up to this many tensors, greedy beyond *)
+$optimalLimit = 8;   (* Automatic: exact DP up to this many tensors; beyond, greedy or left to right, whichever is cheaper *)
 $optimalMax = 14;    (* "Optimal" is O(3^n) in top-level code: fall back to greedy beyond this *)
 
 lowBit[s_Integer] := 2^IntegerExponent[s, 2];
@@ -293,6 +293,21 @@ greedyPath[sets_List, dims_List, out_List] := Module[
 
 sequentialPath[n_Integer] := Table[{If[k == 1, 1, n + k - 1], k + 1}, {k, n - 1}];
 
+(* The flops of a path: at every step the size of all the indices of the pair. The output counts as one more tensor, so that
+   its indices are always kept. *)
+pathFlops[steps_List, sets_List, dims_List, out_List] := Module[{lab = sets, cnt, pair, all, keep, total = 0.},
+  cnt = ConstantArray[0, Max[1, Length[dims]]];
+  Scan[(cnt[[#]] += 1) &, Join[Join @@ sets, out]];
+  Do[
+    pair = Join @@ lab[[s]]; all = Union[pair];
+    total += N[Times @@ dims[[all]]];
+    Scan[(cnt[[#]] -= 1) &, pair];
+    keep = Select[all, cnt[[#]] > 0 &];
+    Scan[(cnt[[#]] += 1) &, keep]; AppendTo[lab, keep],
+    {s, steps}];
+  total
+];
+
 linearToSSA[path_List, n_Integer] := Module[{cur = Range[n], next = n, steps = {}, p, q},
   Do[
     {p, q} = pr;
@@ -322,8 +337,10 @@ choosePath[sets_List, dims_List, out_List, spec_] := With[{n = Length[sets]},
     spec === {} && n == 1, {{}, "User"},
     n <= 1, {{}, "Trivial"},
     n == 2, {{{1, 2}}, "Trivial"},
-    spec === Automatic, If[n <= $optimalLimit,
-      {optimalPath[sets, dims, out], "Optimal"}, {greedyPath[sets, dims, out], "Greedy"}],
+    spec === Automatic && n <= $optimalLimit, {optimalPath[sets, dims, out], "Optimal"},
+    spec === Automatic,   (* a greedy search can miss an order as good as the one in which the tensors are written *)
+      With[{greedy = greedyPath[sets, dims, out], written = sequentialPath[n]},
+        If[pathFlops[written, sets, dims, out] < pathFlops[greedy, sets, dims, out], {written, "Sequential"}, {greedy, "Greedy"}]],
     spec === "Optimal" && n > $optimalMax, Message[Einsum::optbig, n, $optimalMax]; {greedyPath[sets, dims, out], "Greedy"},
     spec === "Optimal", {optimalPath[sets, dims, out], "Optimal"},
     spec === "Greedy", {greedyPath[sets, dims, out], "Greedy"},

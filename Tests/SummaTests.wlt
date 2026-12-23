@@ -710,6 +710,12 @@ With[{m = {{1, 2}, {3, 4}}},
 (* 6. EinsumPath, EinsumFunction, cache *)
 
 VerificationTest[EinsumPath["ij,jk,kl->il", {{2, 30}, {30, 40}, {40, 3}}]["Path"], {{1, 2}, {1, 2}}, TestID -> "einsumpath-path"]
+(* beyond eight tensors: the norm of an open chain of eight sites (left to right is cheaper than greedy) and of a ring of ten matrices *)
+VerificationTest[Module[{flops = Function[{spec, dims}, EinsumPath[spec, dims, "Path" -> #]["Flops"] & /@ {Automatic, "Greedy", "Sequential"}],
+    row = {{2, 2}, {2, 2, 4}, {4, 2, 8}, {8, 2, 16}, {16, 2, 8}, {8, 2, 4}, {4, 2, 2}, {2, 2}}, chain, ring},
+   chain = flops["ia,ajb,bkc,cld,dme,enf,fog,gp,iA,AjB,BkC,ClD,DmE,EnF,FoG,Gp->", Join[row, row]];
+   ring = flops["ab,bc,cd,de,ef,fg,gh,hi,ij,ja->", Partition[{2, 9, 3, 8, 2, 7, 5, 9, 2, 6, 2}, 2, 1]];
+   {chain[[1]] == chain[[3]] < chain[[2]], ring[[1]] == Min[ring]}], {True, True}, TestID -> "einsumpath-automatic beyond eight tensors"]
 VerificationTest[EinsumPath["ij,jk,kl->il", {{2, 30}, {30, 40}, {40, 3}}]["Flops"], 2640., TestID -> "einsumpath-flops"]
 (* B.C first costs 2*40*30 + 30*2*30 = 4200 flops, A.B first would cost 30*2*40 + 30*40*30 = 38400 *)
 VerificationTest[EinsumPath["ij,jk,kl->il", {{30, 2}, {2, 40}, {40, 30}}]["Contractions"], {"jk,kl->jl", "ij,jl->il"}, TestID -> "einsumpath-contractions"]
