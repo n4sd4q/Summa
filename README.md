@@ -216,20 +216,23 @@ Every output printed in the documents is computed by the code shown before it.
 ## Checks
 
 The tests (`wolfram -script Tests/RunTests.wls`, 738 tests) compare `Einsum` with `numpy.einsum` on 213 contractions
-computed in exact integer arithmetic, every one with every order and every kernel, and with an explicit sum in machine
-precision, real and complex; the optimal order must cost as little as an exhaustive search of all orders on 40 networks.
+computed in exact integer arithmetic: 63 chosen to cover every kernel, each with the optimal, the greedy and the written
+order and with both methods for batches, and 150 random ones. Another 21 are compared with the sum written out, in machine
+precision, real and complex, and on 40 networks the cost of the optimal order equals the lowest one found by an exhaustive
+search of all the orders.
 `sh Development/check_docs.sh` runs the code of the showcase, the manual, the guided tour, the README and the wiki again,
 in fresh kernels, and compares it with what they print.
 
 ## Related software
 
 [`numpy.einsum`](https://numpy.org/doc/stable/reference/generated/numpy.einsum.html) defines the syntax, and
-[opt_einsum](https://github.com/dgasmith/opt_einsum) the search of the contraction order;
-[TensorOperations.jl](https://github.com/Jutho/TensorOperations.jl) (Julia) and
-[cotengra](https://github.com/jcmgray/cotengra) (Python, large networks) do the same in other languages. In Mathematica,
-`TensorContract` sums over slots given by their positions, and does the job when every index joins two tensors;
-`ResourceFunction["EinsteinSummation"]` takes names, for pairs of indices. Summa brings the syntax of numpy to the Wolfram
-Language, with indices shared by any number of tensors, summed or kept, the search of the order, and the drawing of the network.
+[opt_einsum](https://github.com/dgasmith/opt_einsum) the search for the contraction order, which
+[cotengra](https://github.com/jcmgray/cotengra) extends to large networks (all in Python). In Julia,
+[TensorOperations.jl](https://github.com/QuantumKitHub/TensorOperations.jl) contracts indices that appear once or twice.
+In Mathematica, the paclet [Wolfram/TensorNetworks](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/TensorNetworks/)
+(14.3 or later) reads the same strings and searches for the order of a network; `TensorContract` sums over slots given by
+their positions, and does the job when every index joins two tensors; `ResourceFunction["EinsteinSummation"]` takes names,
+for pairs of indices.
 
 ## Citing
 

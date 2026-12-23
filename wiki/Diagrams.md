@@ -78,8 +78,7 @@ EinsumDiagram[mps, "TensorNames" -> {"A", "B", "B", "C", "A*", "B*", "B*", "C*"}
 
 ## Colours
 
-`"Colors" -> "Indices"` gives a colour to every index instead of every tensor, so that one follows it through the network; the
-website writes the letters of the strings in the same colours:
+`"Colors" -> "Indices"` gives a colour to every index instead of every tensor, so that one follows it through the network:
 
 ```mathematica
 EinsumDiagram["awc,asb,wstv,bvd->ctd", "TensorNames" -> {"L", "A", "W", "R"}, "Colors" -> "Indices"]

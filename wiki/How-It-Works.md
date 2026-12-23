@@ -106,6 +106,7 @@ only computes; the cache keeps up to 2000 plans, starts again when full, and `Ei
 ## How it is checked
 
 The tests (`wolfram -script Tests/RunTests.wls`, 738 of them) compare `Einsum` with `numpy.einsum` on 213 contractions
-computed in exact integer arithmetic, each with every order and every kernel, and with an explicit sum in machine
-precision, real and complex; on 40 networks the exact search must cost as little as an exhaustive search over all
-orders, and the greedy one no less.
+computed in exact integer arithmetic: 63 chosen to cover every kernel, each with the optimal, the greedy and the written
+order and with both methods for batches, and 150 random ones. Another 21 are compared with the sum written out, in machine
+precision, real and complex. On 40 networks the cost of the optimal order equals the lowest one found by an exhaustive
+search of all the orders, and the greedy one is never cheaper.
