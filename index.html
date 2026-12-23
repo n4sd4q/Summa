@@ -120,6 +120,8 @@ h1 { position: relative; margin: 0; font-size: 64px; line-height: 68px; font-wei
 .result { min-height: 24px; overflow-x: auto; overflow-y: hidden; }
 .result > svg { display: block; max-width: none; margin-right: 0 !important; }
 .fn { color: var(--accent); }
+a.fn { text-decoration: none; }
+a.fn:hover { text-decoration: underline; }
 .comment { color: var(--ink-3); }
 .string { color: var(--ink-2); }
 
@@ -178,6 +180,24 @@ figure { margin: 0; }
 .rows .what { max-width: 640px; color: var(--ink-2); }
 .rows .kind { color: var(--ink-3); font-size: 16px; }
 .rows.documents > li { grid-template-columns: 224px minmax(0, 1fr) 140px; }
+
+/* the functions of a package: a field to find one, the list by groups, what each does */
+.find { display: flex; align-items: baseline; gap: 16px; margin: 28px 0 0; }
+.find[hidden], .reference [hidden] { display: none; }
+.find input { width: 100%; max-width: 384px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--rule-strong); border-radius: 0;
+  background: none; color: var(--ink); font: 17px/24px var(--text); }
+.find input::placeholder { color: var(--ink-3); opacity: 1; }
+.find input:focus { outline: none; border-color: var(--accent); }
+.find span { color: var(--ink-3); font-size: 16px; }
+.rows.index .what { max-width: none; line-height: 26px; }
+.rows.index .what a { display: inline-block; margin-right: 12px; text-decoration: none; }
+.rows.index a:hover { text-decoration: underline; }
+.rows.index a.off { color: var(--rule-strong); }
+.entry { max-width: 720px; margin: 0 0 28px; }
+.entry h3 { margin: 0 0 4px; font: 16px/28px var(--code); }
+.entry h3 a { text-decoration: none; }
+.entry h3 a:hover, .entry:target h3 a { text-decoration: underline; }
+.entry p { margin: 0 0 8px; }
 .after { margin-top: 24px; }
 
 /* the foot of the page */
@@ -185,6 +205,11 @@ figure { margin: 0; }
 .foot p { max-width: 672px; margin: 0 0 8px; }
 
 /* narrow windows: the labels go over the cells, the names of the rows over their text */
+/* on a wide screen the top of the page stays in sight */
+@media (min-width: 1001px) {
+  html { scroll-padding-top: 80px; }
+  .top { position: sticky; top: 0; z-index: 2; padding: 20px 0 12px; background: var(--paper); }
+}
 @media (max-width: 1000px) {
   .page { padding: 0 24px; }
   .mark { position: static; display: block; margin: 0 0 12px -4px; }
@@ -218,7 +243,7 @@ figure { margin: 0; }
 <body id="top">
 <a class="skip" href="#main">Skip to the content</a>
 <div class="page">
-<header class="top"><nav aria-label="Sections"><ul><li><a href="#what">What it does</a></li><li><a href="#example">Example</a></li><li><a href="#install">Install</a></li><li><a href="#docs">Documentation</a></li><li><a href="#cite">Cite</a></li></ul></nav><ul class="away"><li><a href="https://n4sd4q.github.io/">All packages</a></li><li><a href="https://github.com/n4sd4q/Summa">GitHub</a></li></ul><button class="theme" id="theme" type="button" aria-label="Switch between the light and the dark page"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button></header>
+<header class="top"><nav aria-label="Sections"><ul><li><a href="#what">What it does</a></li><li><a href="#example">Example</a></li><li><a href="functions.html">Functions</a></li><li><a href="#install">Install</a></li><li><a href="#docs">Documentation</a></li><li><a href="#cite">Cite</a></li></ul></nav><ul class="away"><li><a href="https://n4sd4q.github.io/">All packages</a></li><li><a href="https://github.com/n4sd4q/Summa">GitHub</a></li></ul><button class="theme" id="theme" type="button" aria-label="Switch between the light and the dark page"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button></header>
 <main id="main">
 <div class="opening">
 <h1><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"><path d="M 42 24 C 22 48, 22 80, 42 104"/><path d="M 86 24 C 106 48, 106 80, 86 104"/></g><g fill="#FFCBA4"><circle cx="46" cy="46" r="8.5"/><circle cx="64" cy="64" r="8.5"/><circle cx="82" cy="82" r="8.5"/></g></svg>Summa</h1>
@@ -228,7 +253,7 @@ figure { margin: 0; }
 bond = Table[Exp[β {{1, -1}, {-1, 1}}], {β, βs}];     <span class="comment">(* two neighbouring Ising spins *)</span>
 torus[L_] := Flatten[Table[{{β, s[x, y], s[Mod[x + 1, L], y]}, {β, s[x, y], s[x, Mod[y + 1, L]]}},
     {x, 0, L - 1}, {y, 0, L - 1}], 2];
-Z[L_] := Einsum[torus[L] -&gt; {β}, Sequence @@ ConstantArray[bond, 2 L^2]];
+Z[L_] := <a class="fn" href="functions.html#Einsum">Einsum</a>[torus[L] -&gt; {β}, Sequence @@ ConstantArray[bond, 2 L^2]];
 
 heat[L_] := Transpose[{1/βs[[2 ;; -2]], βs[[2 ;; -2]]^2 Differences[Log[Z[L]], 2]/(0.005 L)^2}];
 ListLinePlot[heat /@ {6, 5, 4, 3}, AxesLabel -&gt; {<span class="string">&quot;T/J&quot;</span>, <span class="string">&quot;C/N&quot;</span>},
@@ -466,7 +491,7 @@ ListLinePlot[heat /@ {6, 5, 4, 3}, AxesLabel -&gt; {<span class="string">&quot;T
 <div class="cell"><div class="in"><span class="label">In[1]:=</span><pre><code>Needs[<span class="string">&quot;Summa`&quot;</span>]</code></pre></div></div>
 <p>A repeated index is summed. The trace of a matrix, and its square:</p>
 <div class="cell evaluated"><div class="in"><span class="label">In[2]:=</span><pre><code>m = {{a, b}, {c, d}};
-{Einsum[<span class="string">&quot;ii&quot;</span>, m], Einsum[<span class="string">&quot;ij,jk-&gt;ik&quot;</span>, m, m]}</code></pre></div><div class="out" style="--axis: 27px"><span class="label">Out[3]=</span><div class="result"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="15.650em" height="2.953em" role="img" aria-label="\left\{a+d,\left( \begin{array}{cc} a^2+b c &amp; a b+b d \\ a c+c d &amp; b c+d^2 \\ \end{array} \right)\right\}" style="vertical-align: -1.201em; margin: 0 -0.11em" viewBox="0 0 141.74 26.741">
+{<a class="fn" href="functions.html#Einsum">Einsum</a>[<span class="string">&quot;ii&quot;</span>, m], <a class="fn" href="functions.html#Einsum">Einsum</a>[<span class="string">&quot;ij,jk-&gt;ik&quot;</span>, m, m]}</code></pre></div><div class="out" style="--axis: 27px"><span class="label">Out[3]=</span><div class="result"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="15.650em" height="2.953em" role="img" aria-label="\left\{a+d,\left( \begin{array}{cc} a^2+b c &amp; a b+b d \\ a c+c d &amp; b c+d^2 \\ \end{array} \right)\right\}" style="vertical-align: -1.201em; margin: 0 -0.11em" viewBox="0 0 141.74 26.741">
 <defs>
 <g>
 <g id="m39db58f0-glyph-0-0">
@@ -639,7 +664,7 @@ ListLinePlot[heat /@ {6, 5, 4, 3}, AxesLabel -&gt; {<span class="string">&quot;T
 <use xlink:href="#m5a9ddaff-glyph-1-0" x="33.402513" y="9.691242"/>
 </g>
 </svg>:</span></p>
-<div class="cell evaluated"><div class="in"><span class="label">In[4]:=</span><pre><code>Einsum[<span class="string">&quot;i,i,i-&gt;&quot;</span>, {a, b}, {c, d}, {e, f}]</code></pre></div><div class="out" style="--axis: 11px"><span class="label">Out[4]=</span><div class="result"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4.768em" height="1.325em" role="img" aria-label="a c e+b d f" style="vertical-align: -0.414em; margin: 0 -0.11em" viewBox="0 0 43.186 12">
+<div class="cell evaluated"><div class="in"><span class="label">In[4]:=</span><pre><code><a class="fn" href="functions.html#Einsum">Einsum</a>[<span class="string">&quot;i,i,i-&gt;&quot;</span>, {a, b}, {c, d}, {e, f}]</code></pre></div><div class="out" style="--axis: 11px"><span class="label">Out[4]=</span><div class="result"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4.768em" height="1.325em" role="img" aria-label="a c e+b d f" style="vertical-align: -0.414em; margin: 0 -0.11em" viewBox="0 0 43.186 12">
 <defs>
 <g>
 <g id="m5fa4b5df-glyph-0-0">
@@ -688,7 +713,7 @@ ListLinePlot[heat /@ {6, 5, 4, 3}, AxesLabel -&gt; {<span class="string">&quot;T
 </g>
 </svg></div></div></div>
 <p>and in <code>&quot;ai,bi,ci-&gt;abc&quot;</code> by three matrices, the reconstruction of a tensor from its canonical decomposition. <code>EinsumDiagram</code> draws such an index as a hyperedge:</p>
-<div class="cell evaluated"><div class="in"><span class="label">In[5]:=</span><pre><code>EinsumDiagram[<span class="string">&quot;ai,bi,ci-&gt;abc&quot;</span>]</code></pre></div><div class="out"><span class="label">Out[5]=</span><div class="result"><svg class="card" role="img" aria-label="" style="display: block; width: 360px; max-width: 100%; height: auto;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 280 277">
+<div class="cell evaluated"><div class="in"><span class="label">In[5]:=</span><pre><code><a class="fn" href="functions.html#EinsumDiagram">EinsumDiagram</a>[<span class="string">&quot;ai,bi,ci-&gt;abc&quot;</span>]</code></pre></div><div class="out"><span class="label">Out[5]=</span><div class="result"><svg class="card" role="img" aria-label="" style="display: block; width: 360px; max-width: 100%; height: auto;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 280 277">
 <defs>
 <g>
 <g id="Documentation-readme_hyperedge-svg-glyph-0-0">
@@ -906,7 +931,7 @@ current = MapThread[Conjugate[#1] . (D[h[q], q] /. q -&gt; #2) . Transpose[#1] &
 f = UnitStep[-e];
 weight = Table[If[n == m, 0, With[{gap = e[[q, m]] - e[[q, n]]},
     (f[[q, n]] - f[[q, m]])/gap/(w - gap + 0.05 I)]], {q, 400}, {n, 2}, {m, 2}, {w, ws}];
-sigma = I/400 Einsum[<span class="string">&quot;knm,kmn,knmw-&gt;w&quot;</span>, current, current, weight];
+sigma = I/400 <a class="fn" href="functions.html#Einsum">Einsum</a>[<span class="string">&quot;knm,kmn,knmw-&gt;w&quot;</span>, current, current, weight];
 ListLinePlot[Transpose[{ws, Re[sigma]}], AxesLabel -&gt; {<span class="string">&quot;ω&quot;</span>, <span class="string">&quot;Re σ&quot;</span>}]</code></pre></div><div class="out"><span class="label">Out[13]=</span><div class="result"><svg role="img" aria-label="The real part of the optical conductivity of the Rice-Mele chain against the frequency: two peaks at the edges of the interband transitions, near 1.2 and 3.3" style="display: block; width: 680px; max-width: 100%; height: auto;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 404 200">
 <defs>
 <g>
@@ -1089,7 +1114,7 @@ ListLinePlot[Transpose[{ws, Re[sigma]}], AxesLabel -&gt; {<span class="string">&
 </g>
 </svg></span> the matrix-product operator.</p>
 <div class="cell evaluated"><div class="in"><span class="label">In[14]:=</span><pre><code>heff = <span class="string">&quot;awc,asb,wstv,bvd-&gt;ctd&quot;</span>;
-EinsumDiagram[heff, <span class="string">&quot;TensorNames&quot;</span> -&gt; {<span class="string">&quot;L&quot;</span>, <span class="string">&quot;A&quot;</span>, <span class="string">&quot;W&quot;</span>, <span class="string">&quot;R&quot;</span>},
+<a class="fn" href="functions.html#EinsumDiagram">EinsumDiagram</a>[heff, <span class="string">&quot;TensorNames&quot;</span> -&gt; {<span class="string">&quot;L&quot;</span>, <span class="string">&quot;A&quot;</span>, <span class="string">&quot;W&quot;</span>, <span class="string">&quot;R&quot;</span>},
   <span class="string">&quot;Layout&quot;</span> -&gt; {{0, 0}, {1.4, 1.2}, {1.4, 0}, {2.8, 0}}]</code></pre></div><div class="out"><span class="label">Out[15]=</span><div class="result"><svg class="card" role="img" aria-label="The tensor network of the effective Hamiltonian of DMRG: the tensors L, W and R in a row, joined to A by the bonds a and b and the physical index s, with the open legs c, t and d" style="display: block; width: 540px; max-width: 100%; height: auto;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 371 197">
 <defs>
 <g>
@@ -1233,7 +1258,7 @@ EinsumDiagram[heff, <span class="string">&quot;TensorNames&quot;</span> -&gt; {<
 <use xlink:href="#m5e3f230d-glyph-0-0" x="1.199352" y="7.54002"/>
 </g>
 </svg>.</span></p>
-<div class="cell evaluated"><div class="in"><span class="label">In[16]:=</span><pre><code>EinsumTree[heff, {{64, 5, 64}, {64, 2, 64}, {5, 2, 2, 5}, {64, 5, 64}},
+<div class="cell evaluated"><div class="in"><span class="label">In[16]:=</span><pre><code><a class="fn" href="functions.html#EinsumTree">EinsumTree</a>[heff, {{64, 5, 64}, {64, 2, 64}, {5, 2, 2, 5}, {64, 5, 64}},
   <span class="string">&quot;TensorNames&quot;</span> -&gt; {<span class="string">&quot;L&quot;</span>, <span class="string">&quot;A&quot;</span>, <span class="string">&quot;W&quot;</span>, <span class="string">&quot;R&quot;</span>}]</code></pre></div><div class="out"><span class="label">Out[16]=</span><div class="result"><svg class="card" role="img" aria-label="The contraction tree of the effective Hamiltonian: L with A, then W, then R, with the cost of each step" style="display: block; width: 600px; max-width: 100%; height: auto;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 375 384">
 <defs>
 <g>
@@ -1809,7 +1834,7 @@ EinsumDiagram[heff, <span class="string">&quot;TensorNames&quot;</span> -&gt; {<
 row[l_] := Table[{l[k - 1], p[k], l[k]}, {k, n}];
 norm = Join[row[a], row[b]] -&gt; {};
 shapes = Join[#, #] &amp;[Table[{dim[k - 1], 2, dim[k]}, {k, n}]];
-EinsumPath[norm, shapes, <span class="string">&quot;Path&quot;</span> -&gt; #][<span class="string">&quot;Flops&quot;</span>] &amp; /@ {<span class="string">&quot;Sequential&quot;</span>, Automatic}</code></pre></div><div class="out" style="--axis: 16px"><span class="label">Out[21]=</span><div class="result"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="15.286em" height="1.538em" role="img" aria-label="\{5.58552\times 10^{14},3.24076\times 10^7\}" style="vertical-align: -0.390em; margin: 0 -0.11em" viewBox="0 0 138.445 13.933">
+<a class="fn" href="functions.html#EinsumPath">EinsumPath</a>[norm, shapes, <span class="string">&quot;Path&quot;</span> -&gt; #][<span class="string">&quot;Flops&quot;</span>] &amp; /@ {<span class="string">&quot;Sequential&quot;</span>, Automatic}</code></pre></div><div class="out" style="--axis: 16px"><span class="label">Out[21]=</span><div class="result"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="15.286em" height="1.538em" role="img" aria-label="\{5.58552\times 10^{14},3.24076\times 10^7\}" style="vertical-align: -0.390em; margin: 0 -0.11em" viewBox="0 0 138.445 13.933">
 <defs>
 <g>
 <g id="m20e58a68-glyph-0-0">
@@ -1924,7 +1949,7 @@ EinsumPath[norm, shapes, <span class="string">&quot;Path&quot;</span> -&gt; #][<
 <div class="copyable"><pre><code id="copy-3">NotebookOpen[PacletObject[<span class="string">&quot;Summa&quot;</span>][<span class="string">&quot;AssetLocation&quot;</span>, <span class="string">&quot;Examples&quot;</span>]]</code></pre><button class="copy" type="button" data-copy="copy-3" aria-label="Copy this line">Copy</button></div>
 <p>In a notebook the package looks for a newer release on GitHub once a day; <code>$SummaUpdateCheck = False</code> before <code>Needs</code> turns this off (<a href="https://github.com/n4sd4q/Summa/blob/main/SECURITY.md"><code>SECURITY.md</code></a> says more). Other ways to install, and updating: the wiki’s <a href="https://github.com/n4sd4q/Summa/wiki/Installation">Installation</a> page.</p></div></section>
 <section id="docs"><h2>Documentation</h2>
-<ul class="rows documents"><li><span class="term"><a href="https://github.com/n4sd4q/Summa/blob/main/Examples.wl">Guided tour</a></span><span class="what">A notebook to run cell by cell, from a trace to tensor networks (<code>Summa/Examples.nb</code> in the paclet)</span><span class="kind">Notebook</span></li><li><span class="term"><a href="https://github.com/n4sd4q/Summa/wiki">Wiki</a></span><span class="what">Practical guides: the syntax, repeated indices, orders and costs, speed, the diagrams; a FAQ</span><span class="kind">On GitHub</span></li><li><span class="term"><a href="Showcase/Summa_Showcase.pdf">Showcase</a></span><span class="what">The package step by step, from the syntax to tensor networks, with the cost of every order</span><span class="kind">PDF, 20 pages</span></li><li><span class="term"><a href="Documentation/Summa_Manual.pdf">Manual</a></span><span class="what">Every function, option and message, the conventions and the limits</span><span class="kind">PDF, 18 pages</span></li><li><span class="term"><a href="https://github.com/n4sd4q/Summa/blob/main/CHANGELOG.md">Changelog</a></span><span class="what">What changed in each version</span><span class="kind">On GitHub</span></li></ul></section>
+<ul class="rows documents"><li><span class="term"><a href="https://github.com/n4sd4q/Summa/blob/main/Examples.wl">Guided tour</a></span><span class="what">A notebook to run cell by cell, from a trace to tensor networks (<code>Summa/Examples.nb</code> in the paclet)</span><span class="kind">Notebook</span></li><li><span class="term"><a href="https://github.com/n4sd4q/Summa/wiki">Wiki</a></span><span class="what">Practical guides: the syntax, repeated indices, orders and costs, speed, the diagrams; a FAQ</span><span class="kind">On GitHub</span></li><li><span class="term"><a href="Showcase/Summa_Showcase.pdf">Showcase</a></span><span class="what">The package step by step, from the syntax to tensor networks, with the cost of every order</span><span class="kind">PDF, 20 pages</span></li><li><span class="term"><a href="Documentation/Summa_Manual.pdf">Manual</a></span><span class="what">Every function, option and message, the conventions and the limits</span><span class="kind">PDF, 18 pages</span></li><li><span class="term"><a href="functions.html">Functions</a></span><span class="what">What each function does, in groups, with a field to find one</span><span class="kind">Interactive page</span></li><li><span class="term"><a href="https://github.com/n4sd4q/Summa/blob/main/CHANGELOG.md">Changelog</a></span><span class="what">What changed in each version</span><span class="kind">On GitHub</span></li></ul></section>
 <section id="checks"><h2>Checks</h2>
 <div class="text"><p>The tests (<code>wolfram -script Tests/RunTests.wls</code>, 736 tests) compare <code>Einsum</code> with <code>numpy.einsum</code> on 213 contractions computed in exact integer arithmetic, every one with every order and every kernel, and with an explicit sum in machine precision, real and complex; the optimal order must cost as little as an exhaustive search of all orders on 40 networks. <code>sh Development/check_docs.sh</code> runs the code of the showcase, the manual, the guided tour, the README and the wiki again, in fresh kernels, and compares it with what they print.</p></div></section>
 <section id="related"><h2>Related software</h2>

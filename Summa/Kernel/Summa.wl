@@ -29,6 +29,7 @@ With[{Summa`Private`others = Select[Names["*`$SummaUpdateCheck"], StringContains
    If[Summa`Private`setting =!= {} && ! ToExpression["Summa`$SummaUpdateCheck", InputForm, ValueQ],
     ToExpression["Summa`$SummaUpdateCheck = " <> ToString[Last[Summa`Private`setting], InputForm]]]]];
 
+(* --------------------------------------------------------------- the package *)
 $SummaVersion::usage = "$SummaVersion is the version of Summa.";
 SummaUpdateCheck::usage = "SummaUpdateCheck[] asks GitHub (api.github.com) for the latest release of Summa and gives \
 <|\"InstalledVersion\" -> ..., \"LatestVersion\" -> ..., \"InstallLine\" -> ...|>, the version loaded, the latest release and the \
@@ -40,6 +41,7 @@ $SummaVersion, adds to the banner the PacletInstall line of that release; any fa
 $SummaUpdateCheck = False before Needs[\"Summa`\"] (in init.m to turn it off for good) to load without it. \
 SummaUpdateCheck[] checks by hand.";
 
+(* -------------------------------------------------------------- contractions *)
 Summa`Einsum::usage =
 "Einsum[\"spec\", t1, t2, \[Ellipsis]] evaluates the Einstein summation described by the numpy-style string spec, e.g. \"ij,jk->ik\", \"bij,bjk->bik\", \"ijk,ijk,ijk->\", \"ii->i\", \"...ij,...jk->...ik\". Without \"->\" the output contains the indices appearing exactly once, in alphabetical order.
 Einsum[{{i,j},{j,k}} -> {i,k}, t1, t2] uses arbitrary expressions as index labels.
@@ -51,6 +53,7 @@ Summa`EinsumPath::usage =
 Summa`EinsumFunction::usage =
 "EinsumFunction[spec, {dims1, dims2, \[Ellipsis]}] precompiles the einsum for tensors of the given dimensions. Apply it as ef[t1, t2, \[Ellipsis]]. Properties: ef[\"Path\"], ef[\"Flops\"], ef[\"Speedup\"], ef[\"Diagram\"], ef[\"Tree\"], ef[\"Properties\"].";
 
+(* ------------------------------------------------------------------ pictures *)
 Summa`EinsumDiagram::usage =
 "EinsumDiagram[spec] draws the tensor network of an einsum: tensors are nodes, contracted indices are bonds, output indices are open legs, indices shared by three or more tensors are drawn as hyperedges (COPY-tensor dots), traces as loops and summed-out indices as legs ending in a small circle.
 EinsumDiagram[spec, t1, \[Ellipsis]] or EinsumDiagram[spec, {dims1, \[Ellipsis]}] also shows dimensions. Options: \"ShowPath\" -> True numbers the bonds in contraction order, \"Steps\" -> True returns one frame per pairwise contraction, \"Layout\", \"TensorNames\", \"Highlight\", \"ShowDimensions\".";
@@ -58,6 +61,7 @@ EinsumDiagram[spec, t1, \[Ellipsis]] or EinsumDiagram[spec, {dims1, \[Ellipsis]}
 Summa`EinsumTree::usage =
 "EinsumTree[spec, t1, \[Ellipsis]] or EinsumTree[spec, {dims1, \[Ellipsis]}] draws the contraction tree chosen by the optimiser, with the indices and the cost of every intermediate.";
 
+(* ----------------------------------------------------------------- the cache *)
 Summa`EinsumClearCache::usage =
 "EinsumClearCache[] empties the cache of contraction plans used by Einsum.";
 

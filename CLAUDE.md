@@ -30,6 +30,9 @@ Africani (SISSA). Code, comments and documents in English. Personal notes of a d
   here, never on GitHub); every page is checked by `Development/check_markdown.wl wiki/Page.md` (`--fill` writes the
   outputs where a page has `?`). Wiki and README math: no `\,` (`\thinspace`), no `<` or `>` (`\lt`, `\gt`), no `)_`,
   `]_`, `}_` or `+_` (GitHub reads them as emphasis), braces as `\\{ \\}`; formulas on several lines in ```` ```math ````.
+- `functions.html` — what each function does, on the website: the usage messages of the kernel in the groups of its comments
+  (`(* ------------ title *)` before the first message of a group), written by `make_site.py`; the names in the code of the
+  examples link to it.
 - `index.html` — the website (GitHub Pages serves main: https://n4sd4q.github.io/Summa/), **generated** by
   `python3 Development/make_site.py` from the README, `Summa/PacletInfo.wl`, `CITATION.cff` and the PDFs; never edit it.
   `.nojekyll` lets Pages serve the files as they are.

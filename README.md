@@ -208,6 +208,7 @@ this off ([`SECURITY.md`](SECURITY.md) says more). Other ways to install, and up
 | [Wiki](https://github.com/n4sd4q/Summa/wiki) | practical guides: the syntax, repeated indices, orders and costs, speed, the diagrams; a FAQ |
 | [Showcase](https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf) (PDF) | the package step by step, from the syntax to tensor networks, with the cost of every order |
 | [Manual](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf) (PDF) | every function, option and message, the conventions and the limits |
+| [Functions](https://n4sd4q.github.io/Summa/functions.html) | what each function does, in groups, with a field to find one |
 | [Changelog](CHANGELOG.md) | what changed in each version |
 
 Every output printed in the documents is computed by the code shown before it.

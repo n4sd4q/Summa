@@ -11,6 +11,8 @@ previous one, a minor version only adds, a patch fixes. Changes to the documents
   constants of the cost model are measured again. The results are the same.
 - Beyond eight tensors the default order is the cheaper of the greedy one and of the one in which the tensors are written
   (`"Sequential"`), which the greedy search can miss: it never costs more than contracting from left to right.
+- The website has a page of the functions, with a field to find one: what each does, as `?` prints it. The names in the code of
+  the examples link to it.
 - A new logo, a matrix and its diagonal: the repeated index of a trace. The demo video is the session of the README, as a
   notebook that writes itself.
 - Documents: the norm of a matrix-product state is that of four sites in the middle of a chain, where a large bond has a meaning,
