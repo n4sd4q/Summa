@@ -18,4 +18,4 @@ SCENES = [("Indices, as on paper", 1.6, 2, 3),
 
 if __name__ == "__main__":
     family_video.make(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Summa", scenes=SCENES, first=-1, kernels=["Summa/Kernel/Summa.wl"],
-                      style="#scene4 .result { zoom: 0.6; } #scene6 .result { zoom: 0.68; }")
+                      style="#scene4 .result { zoom: 0.6; } #scene6 .result { zoom: 0.57; }")
