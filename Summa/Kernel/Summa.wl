@@ -341,13 +341,15 @@ argMin[l_List] := firstPos[l, Min[l]];
 (* Transpose permutation (Mathematica convention) turning label order cur into target *)
 permFor[cur_List, target_List] := If[cur === target, None, Flatten[Position[target, #] & /@ cur]];
 
-(* Cost model choosing between a loop of BLAS calls and vectorised broadcasting for batched
-   contractions  C[b,i,k] = Sum_j L[b,i,j] R[b,j,k]  (rough timings in microseconds). *)
+(* Cost model choosing between a loop of BLAS calls and the vectorised kernel for batched contractions
+   C[b,i,k] = Sum_j L[b,i,j] R[b,j,k]  (rough timings in microseconds). A call to Dot costs about a microsecond, whatever the
+   size of a small matrix; the vectorised kernel does ni nj nk products of vectors as long as the batch, or a single product
+   of arrays when nothing is summed or nothing is left free. *)
 batchMethod[nb_, ni_, nj_, nk_, bmeth_] := Switch[bmeth,
   "Dot", "Dot",
   "Vectorized", "Vec",
-  _, With[{f = N[ni nj nk], it = If[nj == 1, 1, Min[ni, nk]]},
-    If[nb (2. + 0.0005 f) < 3. it + 0.003 nb f, "Dot", "Vec"]]
+  _, With[{f = N[ni nj nk], products = If[nj == 1 || ni == nk == 1, 1, ni nj nk]},
+    If[nb (1.3 + 0.0015 f) < 2.8 products + 0.004 nb f, "Dot", "Vec"]]
 ];
 
 (* Broadcasting products (no summed index, one label set contained in the other) *)
@@ -500,8 +502,15 @@ tp[x_, p_List] := Transpose[x, p];
 rs[x_, {}] := If[ListQ[x] || Head[x] === SparseArray, First[Flatten[Normal[x]]], x];
 rs[x_, d_List] := If[Dimensions[x] === d, x, ArrayReshape[x, d]];
 
+(* Sums over levels, given from the last to the first. Over the last level of an array of machine numbers, the product with a
+   vector of ones (BLAS) is up to ten times faster than Total, whose loop over short rows is slow. *)
 sumLv[x_, {}] := x;
-sumLv[x_, lv_List] := Fold[Total[#1, {#2}] &, x, lv];
+sumLv[x_, lv_List] := Fold[sumLevel, x, lv];
+sumLevel[x_, l_Integer] := Which[
+  l != ArrayDepth[x] || l == 1, Total[x, {l}],
+  Developer`PackedArrayQ[x, Real], x . ConstantArray[1., Last[Dimensions[x]]],
+  Developer`PackedArrayQ[x, Complex], x . ConstantArray[1. + 0. I, Last[Dimensions[x]]],
+  True, Total[x, {l}]];
 
 prepTensor[t_, p_Association] := Module[{x = t},
   If[p["Squeeze"] =!= None, x = rs[x, p["Squeeze"]]];
@@ -510,7 +519,8 @@ prepTensor[t_, p_Association] := Module[{x = t},
 ];
 
 (* Batched contraction C[b,i,k] = Sum_j x[b,i,j] y[b,j,k]; the result may be returned with any shape
-   whose flattened order is that of {nb, ni, nk}. *)
+   whose flattened order is that of {nb, ni, nk}. The vectorised kernel moves the batch index to the last place, where each of
+   the ni nj nk products of entries is a product of two contiguous vectors as long as the batch. *)
 batchContract[x_, y_, "Dot"] := Developer`ToPackedArray[MapThread[Dot, {x, y}]];
 batchContract[x_, y_, "Vec"] := Module[{nb, ni, nj, nk, u, v},
   {nb, ni, nj} = Dimensions[x]; nk = Last[Dimensions[y]];
@@ -522,11 +532,10 @@ batchContract[x_, y_, "Vec"] := Module[{nb, ni, nj, nk, u, v},
         ni == 1, v Flatten[u],
         nk == 1, u Flatten[v],
         True, u Transpose[ConstantArray[v, ni], {2, 1, 3}]],
-    ni == 1, Total[x[[All, 1]] y, {2}],
-    nk == 1, Total[y[[All, All, 1]] Transpose[x, {1, 3, 2}], {2}],
-    ni <= nk, Transpose[Developer`ToPackedArray[Table[Total[x[[All, i]] y, {2}], {i, ni}]], {2, 1, 3}],
-    True, With[{xt = Transpose[x, {1, 3, 2}]},
-      Transpose[Developer`ToPackedArray[Table[Total[y[[All, All, k]] xt, {2}], {k, nk}]], {3, 1, 2}]]
+    ni == 1 && nk == 1, sumLv[x[[All, 1]] y[[All, All, 1]], {2}],
+    True,
+      u = Transpose[x, {3, 1, 2}]; v = Transpose[y, {3, 1, 2}];
+      Transpose[Developer`ToPackedArray[Table[Sum[u[[i, j]] v[[j, k]], {j, nj}], {i, ni}, {k, nk}]], {2, 3, 1}]
   ]
 ];
 

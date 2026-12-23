@@ -25,7 +25,7 @@ Each pairwise step runs on one kernel, chosen by what the step does with the ind
 | The step | The kernel |
 |---|---|
 | sums the indices the two tensors share | `Dot` (BLAS) on two matrices, after at most one `Transpose` and one `ArrayReshape` of each tensor |
-| sums some shared indices, keeps others (a batch) | a batch of matrix products: `MapThread[Dot, ...]` for large matrices, products of whole arrays and `Total` for many small ones |
+| sums some shared indices, keeps others (a batch) | a batch of matrix products: `MapThread[Dot, ...]` for large matrices, products of vectors as long as the batch for many small ones |
 | the same indices in both tensors, some summed, some kept | the product in place, and `Total` over the summed levels |
 | sums nothing | a product element by element, broadcast when one tensor has fewer indices |
 | one tensor is a scalar | a multiplication |

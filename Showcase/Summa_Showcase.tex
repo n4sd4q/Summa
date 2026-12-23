@@ -279,7 +279,7 @@ Then one kernel runs:
   at most, none when its indices are already in order, and the product is one call of BLAS. Among the orders of the
   operands and of their indices, the one that moves the least data, the final result included, is chosen.
 \item \textbf{Batch}: batch indices, $C_{bik}=\sum_jL_{bij}R_{bjk}$. A cost model chooses between a loop of \texttt{Dot}
-  (large matrices) and a vectorised product with \texttt{Total} on packed arrays (many small matrices).
+  (large matrices) and, for many small matrices, products of vectors as long as the batch, with $b$ moved to the last place.
 \item \textbf{Reduce}: two operands with the same indices, as \texttt{"kh,kh->h"}: the product in the layout of one of them
   and \texttt{Total} over the contracted levels, instead of transposing both.
 \item \textbf{Hadamard}, \textbf{Prefix}, \textbf{Suffix}: no summed index; the elementwise product, or a broadcasting

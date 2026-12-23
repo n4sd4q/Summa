@@ -95,7 +95,7 @@ string form written as a rule. The order of the contractions is chosen, each pai
  pair that least increases the size (opt\_einsum); \opt{Sequential}: from left to right; \texttt{\{\{i, j\}, \dots\}}: a
  complete path of your own (linear format, 1-based) \\
 \opt{BatchMethod} & \texttt{Automatic} & the kernel of a batched contraction: \texttt{Automatic} (a cost model), \opt{Dot} (a
- loop of \texttt{Dot}) or \opt{Vectorized} (products and \texttt{Total} on packed arrays) \\
+ loop of \texttt{Dot}) or \opt{Vectorized} (products of vectors as long as the batch) \\
 \opt{Cache} & \texttt{True} & \texttt{False}: the plan is made again and not kept \\ \bottomrule\end{tabularx}}
 
 \smallskip

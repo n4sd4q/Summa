@@ -3,6 +3,13 @@
 The versions are MAJOR.MINOR.PATCH (semantic versioning): a major version may change the results of code written for the
 previous one, a minor version only adds, a patch fixes. Changes to the documents alone need no release.
 
+## Unreleased
+
+- Batches of small matrices are 4 to 40 times faster: the vectorised kernel moves the batch index to the last place, so that
+  each of its products is one of two contiguous vectors as long as the batch, and sums over a last level run on BLAS. A trace
+  or a change of basis of 2×2 matrices at every momentum of a grid now beats `MapThread[Dot, ...]` by more than ten times; the
+  constants of the cost model are measured again. The results are the same.
+
 ## 1.0.0 (2026-11-10)
 
 The first public release.

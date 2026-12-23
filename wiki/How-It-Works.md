@@ -73,8 +73,9 @@ otherwise; the others are free. Then
 - if both tensors have the same indices, some summed and some kept: the product in the layout of one tensor and
   `Total` over the summed levels, used when the batched product would have to transpose (`Reduce`);
 - with no batch index: the product of two matrices, (free × summed) and (summed × free), by BLAS (`Dot`);
-- with batch indices: a batch of matrix products, `MapThread[Dot, ...]` or products of whole arrays and `Total`, chosen
-  by a cost model (`Batch`; the option `"BatchMethod"`).
+- with batch indices: a batch of matrix products, `MapThread[Dot, ...]` or, for many small matrices, products of vectors as
+  long as the batch, with the batch index moved to the last place; chosen by a cost model (`Batch`; the option
+  `"BatchMethod"`).
 
 For the last two, the order of the two tensors, of the batch indices and of the summed indices (eight choices) is the
 one that transposes the least data, with the transpose of the result in the last step; then each tensor needs at most
