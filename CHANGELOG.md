@@ -13,6 +13,7 @@ previous one, a minor version only adds, a patch fixes. Changes to the documents
   (`"Sequential"`), which the greedy search can miss: it never costs more than contracting from left to right.
 - In the syntax with lists a label can be a list too, as the coordinates `{x, y}` of the sites of a lattice.
 - `EinsumDiagram[..., "Colors" -> "Indices"]` gives every index its own colour, wire and label, instead of every tensor.
+- In `EinsumDiagram` and `EinsumTree` the names and the indices are in italics with serifs, as in a formula.
 - `EinsumDiagram` with `"ShowPath" -> True`: when two tensors share several indices, the number of a step no longer covers the
   wire next to its own.
 - The showcase and the manual have the look of the website: a page as a notebook on paper, without bands and boxes.

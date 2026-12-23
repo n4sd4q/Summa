@@ -907,8 +907,8 @@ renderNetwork[tl_List, out_List, names_List, dims_, tnames_List, tcols_List, tpo
   lw[l_] := Which[mini, 1., dims === None || dmax <= dmin, 1.7,
     True, 1.1 + 2.4 (Log[N[Max[dims[[l]], 1]]] - Log[N[dmin]])/(Log[N[dmax]] - Log[N[dmin]])];
   lab[l_, col_] := If[showDims,
-    Row[{Style[names[[l]], 11, col], Style[" " <> ToString[dims[[l]]], 8, GrayLevel[0.45]]}],
-    Style[names[[l]], 11, col]];
+    Row[{Style[names[[l]], 12, Italic, col], Style[" " <> ToString[dims[[l]]], 9, GrayLevel[0.45]]}],
+    Style[names[[l]], 12, Italic, col]];
   tip[l_, what_String] := StringJoin[labelStr[names[[l]]],
     If[dims === None, "", " (dim " <> ToString[dims[[l]]] <> ")"], ": ", what];
   (* the number of the step, above the label of the index: at its right, or at its left when another wire runs there *)
@@ -1003,7 +1003,7 @@ renderNetwork[tl_List, out_List, names_List, dims_, tnames_List, tcols_List, tpo
         {EdgeForm[Directive[If[hl, $accentColor, GrayLevel[0.25]], AbsoluteThickness[If[hl, 3.5, 1.2]]]],
          FaceForm[If[byIndex, White, tcols[[t]]]], Disk[p, r]},
         labelStr[tnames[[t]]] <> "[" <> StringRiffle[labelStr /@ names[[tl[[t]]]], ","] <> "]"]];
-      If[!mini, AppendTo[nodeP, Text[Style[tnames[[t]], If[StringLength[labelStr[tnames[[t]]]] > 3, 9, 12], Bold,
+      If[!mini, AppendTo[nodeP, Text[Style[tnames[[t]], If[StringLength[labelStr[tnames[[t]]]] > 3, 10, 14], Italic,
         GrayLevel[0.1]], p]]]],
     {t, nt}];
 
@@ -1014,9 +1014,12 @@ renderNetwork[tl_List, out_List, names_List, dims_, tnames_List, tcols_List, tpo
   isz = Replace[opt["ImageSize"], Automatic :> If[mini, {Automatic, 36}, Min[720, Max[220, 100 (xr[[2]] - xr[[1]] + 0.3)]]]];
   Graphics[{edgeP, dangP, nodeP, labP, badgeP},
     PlotRange -> {xr, yr},
-    AspectRatio -> Automatic, ImageSize -> isz, Background -> opt["Background"],
+    AspectRatio -> Automatic, ImageSize -> isz, Background -> opt["Background"], BaseStyle -> $diagramStyle,
     PlotLabel -> If[opt["Title"] === None || mini, None, opt["Title"]]]
 ];
+
+(* the letters of the drawings: names and indices in italics with serifs, as in a formula *)
+$diagramStyle = {FontFamily -> "Times"};
 
 (* ::Subsection:: *)
 (* EinsumDiagram, EinsumTree *)
@@ -1154,8 +1157,8 @@ treeGraphics[plan_, tnames_, tcols_, known_, isz_, bg_] := Module[
   Do[AppendTo[prims, {
       Tooltip[{EdgeForm[Directive[GrayLevel[0.25], AbsoluteThickness[1.2]]], FaceForm[tcols[[t]]], Disk[pos[t], 0.3]},
         "dimensions " <> ToString[plan["Shapes"][[t]]]],
-      Text[Style[tnames[[t]], 12, Bold, GrayLevel[0.1]], pos[t]],
-      Text[Style[termStr[plan["Inputs"][[t]], names, c], 10, GrayLevel[0.3]], pos[t] + {0., 0.5}]}], {t, n}];
+      Text[Style[tnames[[t]], 14, Italic, GrayLevel[0.1]], pos[t]],
+      Text[Style[termStr[plan["Inputs"][[t]], names, c], 11, Italic, GrayLevel[0.3]], pos[t] + {0., 0.5}]}], {t, n}];
   Do[
     With[{st = steps[[j]], p = pos[n + j]},
       Module[{l1, l2, l3, wd},
@@ -1170,7 +1173,7 @@ treeGraphics[plan_, tnames_, tcols_, known_, isz_, bg_] := Module[
           EdgeForm[Directive[If[j == s, $accentColor, GrayLevel[0.45]], AbsoluteThickness[If[j == s, 2, 1]]]],
           FaceForm[If[j == s, RGBColor[1., 0.96, 0.9], White]],
           Rectangle[p - {wd/2, 0.45}, p + {wd/2, 0.45}, RoundingRadius -> 0.12],
-          Text[Column[Join[{Style[l1, 11, Bold, GrayLevel[0.1]], Style[l2, 9, GrayLevel[0.35]]},
+          Text[Column[Join[{Style[l1, 12, Italic, GrayLevel[0.1]], Style[l2, 9, GrayLevel[0.35]]},
             If[known, {Style[l3, 9, $accentColor]}, {}]], Alignment -> Center, Spacings -> 0.15], p]}]]],
     {j, s}];
   title = If[known,
@@ -1186,7 +1189,7 @@ treeGraphics[plan_, tnames_, tcols_, known_, isz_, bg_] := Module[
        ", speed-up ", fmtRatio[plan["NaiveFlops"]/Max[plan["Flops"], 1.]], ")"}],
       Row[{"largest intermediate ", fmtNum[plan["LargestIntermediate"]]}]}, Alignment -> Center, Spacings -> 0.2]];
   Graphics[prims, ImageSize -> width,
-    Background -> bg, PlotLabel -> Style[title, 10], PlotRangePadding -> Scaled[0.08], AspectRatio -> Automatic]
+    Background -> bg, BaseStyle -> $diagramStyle, PlotLabel -> Style[title, 10], PlotRangePadding -> Scaled[0.08], AspectRatio -> Automatic]
 ];
 
 (* ::Subsection:: *)
