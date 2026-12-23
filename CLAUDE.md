@@ -15,8 +15,11 @@ Africani (SISSA). Code, comments and documents in English. Personal notes of a d
 - `Showcase/` and `Documentation/` — LaTeX sources of the showcase and of the manual; their examples (`examples.wl`) are run
   by `Development/run_examples.wl` (code, output as formula, text or picture); `build_pdf.sh`, `build_manual.sh` typeset.
   Common style: `Development/style.tex` on `n4sd4q.sty` and `n4sd4q-palette.tex` (the Sunset colours).
-- `README.md` — its first example is checked by `wolfram -script Development/check_markdown.wl README.md "A first example"`;
-  its pictures are drawn by `Development/make_readme_pictures.wl` (`Documentation/readme_*.png`).
+- `README.md` — opens with a result (the Ising model on a torus). The opening and the first example are checked by
+  `wolfram -script Development/check_markdown.wl README.md opening` and `... README.md "A first example"`. Its pictures
+  (`Documentation/readme_*.svg`) are the results of its own code, run by `python3 Development/readme_pictures.py [NAME ...]`,
+  which sets the type and the colour of the plots: the code of the README stays as short as one writes it. Lines of code of
+  at most 96 characters: the page shows 100.
 - `Media/` — the demo video `demo.mp4` (1920×1080, 60 fps, H.264, about 50 s), its looping preview `demo_preview.webp`
   (960×540, at the top of the README, linking the video) and its poster `demo_poster.png` (the title card, which is also the
   end card, so that the video loops without a seam), made by `python3 Development/make_demo_video.py` (about ten minutes,
@@ -39,7 +42,7 @@ Africani (SISSA). Code, comments and documents in English. Personal notes of a d
 - Commit after each step, with a clear message. Speed matters: results must not change.
 - Every command shown in the documents gives exactly the output shown after it (computed by the scripts, never typed).
 - After a change: tests, then rebuild the showcase and the manual and look at the pages, then README, CHANGELOG, site.
-- The README links the PDFs on GitHub Pages, so that they open in the browser; pictures need a white background.
+- The README links the PDFs on GitHub Pages, so that they open in the browser; the pictures follow the light and the dark theme.
 
 ## Releases
 - Semantic versioning. The version is the same in `Summa/PacletInfo.wl`, `$SummaVersion`, `CITATION.cff` (with

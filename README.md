@@ -1,56 +1,60 @@
-<p align="center">
-  <img src="Logo/Summa_logo.svg" width="120" alt="Summa logo: the sigma of a sum drawn as a tensor network, the bond being contracted in the tint">
-</p>
+<img src="Logo/Summa_logo.svg" align="right" width="88" alt="Summa logo: the sigma of a sum drawn as a tensor network, the bond being contracted in the tint">
 
-<h1 align="center">Summa</h1>
+# Summa
 
-<p align="center">
-  <b>Fast Einstein summation for the Wolfram Language</b><br>
-  the syntax of numpy.einsum, indices repeated at will, optimal contraction orders, tensor-network diagrams
-</p>
+Fast Einstein summation for the Wolfram Language: the syntax of `numpy.einsum`, indices repeated at will, optimal
+contraction orders, tensor-network diagrams.
 
-<p align="center">
-  <a href="https://github.com/n4sd4q/Summa/releases/latest"><img src="https://img.shields.io/github/v/release/n4sd4q/Summa?label=release&color=8E3032" alt="latest release"></a>
-  <img src="https://img.shields.io/badge/Mathematica-12.1%2B-8E3032" alt="Mathematica 12.1 or later">
-  <a href="Tests"><img src="https://img.shields.io/badge/tests-735%20passed-2E7D32" alt="735 tests passed"></a>
-  <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-8E3032" alt="GNU GPL v3 or later">
-</p>
+```mathematica
+βs = Range[0.2, 0.8, 0.005];
+bond = Table[Exp[β {{1, -1}, {-1, 1}}], {β, βs}];     (* two neighbouring Ising spins *)
+torus[L_] := Flatten[Table[{{β, s[x, y], s[Mod[x + 1, L], y]}, {β, s[x, y], s[x, Mod[y + 1, L]]}},
+    {x, 0, L - 1}, {y, 0, L - 1}], 2];
+Z[L_] := Einsum[torus[L] -> {β}, Sequence @@ ConstantArray[bond, 2 L^2]];
 
-<p align="center">
-  <a href="https://n4sd4q.github.io/Summa/"><b>Website</b></a>&nbsp;·
-  <a href="https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf"><b>Showcase</b></a>&nbsp;·
-  <a href="https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf"><b>Manual</b></a>&nbsp;·
-  <a href="Examples.wl"><b>Guided&nbsp;tour</b></a>&nbsp;·
-  <a href="https://github.com/n4sd4q/Summa/wiki"><b>Wiki</b></a>&nbsp;·
-  <a href="#installation"><b>Installation</b></a>
-</p>
+heat[L_] := Transpose[{1/βs[[2 ;; -2]], βs[[2 ;; -2]]^2 Differences[Log[Z[L]], 2]/(0.005 L)^2}];
+ListLinePlot[heat /@ {6, 5, 4, 3}, AxesLabel -> {"T/J", "C/N"},
+  GridLines -> {{{2/Log[1 + Sqrt[2]], Dashed}}, None}]
+```
 
-Summa contracts tensors with the syntax of `numpy.einsum`: you write a contraction as on paper, the indices of every
-factor, `"ij,jk->ik"`, and Summa works out how to compute it — the cheapest order of the pairwise contractions and the
-kernel of each, BLAS or vectorised, with no transposes, reshapes or intermediate arrays by hand. An index may appear in
-any number of tensors — diagonals, traces, hyperedges, batch indices — and the network can be drawn as it is computed.
+<img src="Documentation/readme_ising.svg" width="760" alt="The specific heat per spin of the Ising model against the
+temperature, for tori of 3 by 3 to 6 by 6 spins: the peak grows with the size and moves towards the critical temperature of
+the infinite lattice, a dashed line at 2.27">
 
-<p align="center">
-  <a href="https://n4sd4q.github.io/Summa/Media/demo.mp4"><img src="Media/demo_preview.webp" width="720" alt="Preview of the demo video:
-  indices as on paper, an index in any number of tensors, a Kubo formula as one einsum, a tensor network and the order of
-  its contractions, compiled einsums"></a>
-</p>
+The specific heat of the Ising model on a torus, exact, for 3×3 to 6×6 spins (from light to dark), and the critical
+temperature of the infinite lattice (dashed). The partition function is one einsum: a spin is an index of the four bonds
+around it, the temperature an index of all seventy-two, and the $2^{36}$ configurations are summed in less than a second.
+
+You write a contraction as on paper, by the indices of every factor, `"ij,jk->ik"`, and Summa works out how to compute it:
+the cheapest order of the pairwise contractions and the kernel of each, BLAS or vectorised, with no transposes, reshapes
+or intermediate arrays by hand. An index may appear in any number of tensors (diagonals, traces, hyperedges, batch
+indices), and the network can be drawn as it is computed.
+
+The [website](https://n4sd4q.github.io/Summa/) shows the package on one page. The
+[showcase](https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf) goes from the syntax to tensor networks and the
+[manual](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf) describes every function (both PDF); the
+[guided tour](Examples.wl) is a notebook, the [wiki](https://github.com/n4sd4q/Summa/wiki) has the recipes, and one line
+[installs it](#installation).
+
+<a href="https://n4sd4q.github.io/Summa/Media/demo.mp4"><img src="Media/demo_preview.webp" width="760" alt="Preview of the
+demo video: indices as on paper, an index in any number of tensors, a Kubo formula as one einsum, a tensor network and the
+order of its contractions, compiled einsums"></a>
 
 ## What it does
 
-- **Written as on paper, computed for you.** The string syntax of numpy, `"ij,jk->ik"`, with implicit output, ellipsis
-  and broadcasting, Unicode labels, or lists of labels of any kind; how to compute it is Summa's job.
-- **Indices repeated at will.** Diagonals, traces and sums, and an index shared by three or more tensors (hyperedges, batch
+- The syntax of numpy: `"ij,jk->ik"`, with implicit output, ellipsis and broadcasting, and Unicode labels; or lists of
+  labels of any kind, to write a network in code.
+- Indices repeated at will: diagonals, traces and sums, and an index shared by three or more tensors (hyperedges, batch
   indices) in a single call.
-- **The cheapest order.** The order of the pairwise contractions minimises the flops (an exact search up to eight tensors,
-  greedy beyond); `EinsumPath` gives its cost and its speed-up over the naive sum.
-- **Fast kernels.** Each contraction runs on BLAS `Dot`, on batched kernels or on broadcasting, with as few transposes as
-  possible; plans are cached, and `EinsumFunction` precompiles an einsum for loops.
-- **The network, drawn.** `EinsumDiagram` draws the tensor network — bonds, open legs, traces, hyperedges, the order of
-  the contractions — and `EinsumTree` the contraction tree with the cost of every step.
-- **Any entries.** Machine numbers, exact and symbolic entries, complex numbers, `SparseArray`.
+- The cheapest order: the pairwise contractions are ordered to minimise the flops, by an exact search up to eight tensors
+  and greedily beyond; `EinsumPath` gives the order and its cost.
+- Fast kernels: each contraction runs on BLAS `Dot`, on batched kernels or on broadcasting, with as few transposes as
+  possible. Plans are cached, and `EinsumFunction` precompiles an einsum for fixed shapes.
+- The network, drawn: `EinsumDiagram` draws bonds, open legs, traces, hyperedges and the order of the contractions,
+  `EinsumTree` the contraction tree with the cost of every step.
+- Any entries: machine numbers, exact and symbolic entries, complex numbers, `SparseArray`.
 
-Every result is checked against `numpy.einsum`, and the optimal order against an exhaustive search of all orders.
+The results are tested against `numpy.einsum`, the optimal orders against an exhaustive search.
 
 <details>
 <summary>Everything it does, with the names of the functions</summary>
@@ -77,7 +81,7 @@ One session, from a trace to a tensor network:
 Needs["Summa`"]
 ```
 
-**Indices as on paper.** A repeated index is summed: the trace of a matrix, and its square.
+A repeated index is summed. The trace of a matrix, and its square:
 
 ```mathematica
 m = {{a, b}, {c, d}};
@@ -93,9 +97,7 @@ m = {{a, b}, {c, d}};
 \right)\right\}
 ```
 
-**An index in any number of tensors.** `ResourceFunction["EinsteinSummation"]` refuses an index that appears three
-times, and `TensorContract` sums one only after building the whole outer product. In Summa an index may appear in any
-number of tensors: here `i` is shared by three vectors, $\sum_i x_iy_iz_i$:
+An index may appear in any number of tensors. Here `i` is shared by three vectors, $\sum_i x_iy_iz_i$:
 
 ```mathematica
 Einsum["i,i,i->", {a, b}, {c, d}, {e, f}]
@@ -103,76 +105,74 @@ Einsum["i,i,i->", {a, b}, {c, d}, {e, f}]
 
 $$a c e+b d f$$
 
-and in `"ai,bi,ci->abc"` by three matrices, the reconstruction of a tensor from its canonical decomposition: a hyperedge,
-drawn by `EinsumDiagram`.
+and in `"ai,bi,ci->abc"` by three matrices, the reconstruction of a tensor from its canonical decomposition.
+`EinsumDiagram` draws such an index as a hyperedge:
 
 ```mathematica
 EinsumDiagram["ai,bi,ci->abc"]
 ```
 
-<p align="center"><img src="Documentation/readme_hyperedge.png" width="300" alt="The tensor network of ai,bi,ci->abc: three tensors A, B, C, each with an open leg a, b, c, joined by the hyperedge i, drawn as a purple dot"></p>
+<img src="Documentation/readme_hyperedge.svg" width="360" alt="The tensor network of ai,bi,ci->abc: three tensors A, B, C, each
+with an open leg a, b, c, joined by the hyperedge i, drawn as a purple dot">
 
-**A Kubo formula, as it is written.** The optical conductivity of a two-band chain,
-$\sigma(\omega)=\frac{i}{N}\sum_k\sum_{nm}J_{nm}(k)J_{mn}(k)F_{nm}(k,\omega)$, in which $k$, $n$ and $m$ each appear in
-three tensors: one einsum, with no loop and no intermediate array written by hand.
+A formula keeps its indices. In the optical conductivity of a two-band chain,
+$\sigma(\omega)=\frac{i}{N}\sum_k\sum_{nm}J_{nm}(k)J_{mn}(k)F_{nm}(k,\omega)$, the momentum and the two bands appear in
+three tensors each: one einsum, with no loop and no intermediate array.
 
 ```mathematica
-h[k_] := (1 + 0.6 Cos[k]) PauliMatrix[1] + 0.6 Sin[k] PauliMatrix[2] + 0.4 PauliMatrix[3];   (* the Rice-Mele chain *)
+(* the Rice-Mele chain at half filling *)
+h[k_] := (1 + 0.6 Cos[k]) PauliMatrix[1] + 0.6 Sin[k] PauliMatrix[2] + 0.4 PauliMatrix[3];
 ks = Most[Subdivide[-Pi, Pi, 400]]; ws = Subdivide[0.5, 4., 350];
 {e, u} = Transpose[Eigensystem /@ (h /@ ks)];
 current = MapThread[Conjugate[#1] . (D[h[q], q] /. q -> #2) . Transpose[#1] &, {u, ks}];
-f = UnitStep[-e];   (* half filling *)
-weight = Table[If[n == m, 0, (f[[q, n]] - f[[q, m]])/(e[[q, m]] - e[[q, n]])/(w - e[[q, m]] + e[[q, n]] + 0.05 I)],
-   {q, 400}, {n, 2}, {m, 2}, {w, ws}];
+f = UnitStep[-e];
+weight = Table[If[n == m, 0, With[{gap = e[[q, m]] - e[[q, n]]},
+    (f[[q, n]] - f[[q, m]])/gap/(w - gap + 0.05 I)]], {q, 400}, {n, 2}, {m, 2}, {w, ws}];
 sigma = I/400 Einsum["knm,kmn,knmw->w", current, current, weight];
-ListLinePlot[Transpose[{ws, Re[sigma]}], AxesLabel -> {"\[Omega]", "Re \[Sigma]"}]
+ListLinePlot[Transpose[{ws, Re[sigma]}], AxesLabel -> {"ω", "Re σ"}]
 ```
 
-<p align="center"><img src="Documentation/readme_kubo.png" width="420" alt="The real part of the optical conductivity of the Rice-Mele chain against the frequency: two peaks at the edges of the interband transitions, near 1.2 and 3.3"></p>
+<img src="Documentation/readme_kubo.svg" width="680" alt="The real part of the optical conductivity of the Rice-Mele chain against
+the frequency: two peaks at the edges of the interband transitions, near 1.2 and 3.3">
 
-**A tensor network.** The norm of a matrix-product state of four sites, the state above and its conjugate below:
+A tensor network is a string. This is the contraction that DMRG repeats at every step, the effective Hamiltonian applied to
+the tensor $A$ of a site: $L$ and $R$ are the rest of the chain, $W$ the matrix-product operator.
 
 ```mathematica
-mps = "pa,aqb,brc,cs,pA,AqB,BrC,Cs->";
-EinsumDiagram[mps]
+heff = "awc,asb,wstv,bvd->ctd";
+EinsumDiagram[heff, "TensorNames" -> {"L", "A", "W", "R"},
+  "Layout" -> {{0, 0}, {1.4, 1.2}, {1.4, 0}, {2.8, 0}}]
 ```
 
-<p align="center"><img src="Documentation/readme_mps.png" width="420" alt="The tensor network of the norm of a matrix-product state: two rows of four tensors, joined along each row by the bonds a, b, c and A, B, C, and between the rows by the physical indices p, q, r, s"></p>
+<img src="Documentation/readme_dmrg.svg" width="540" alt="The tensor network of the effective Hamiltonian of DMRG: the tensors L, W
+and R in a row, joined to A by the bonds a and b and the physical index s, with the open legs c, t and d">
 
-**The order matters.** With bonds of dimension 32, the order that Summa chooses costs $1.7\cdot10^4$ flops, the naive sum
-$1.2\cdot10^{11}$:
+Summa finds the cheapest order, whichever way the string is written: with bonds of dimension 64 it is that of the textbooks,
+first $L$ and $A$, then $W$, then $R$.
 
 ```mathematica
-dims = {{2, 32}, {32, 2, 32}, {32, 2, 32}, {32, 2}, {2, 32}, {32, 2, 32}, {32, 2, 32}, {32, 2}};
-Lookup[EinsumPath[mps, dims], {"Flops", "NaiveFlops", "Speedup"}]
+EinsumTree[heff, {{64, 5, 64}, {64, 2, 64}, {5, 2, 2, 5}, {64, 5, 64}},
+  "TensorNames" -> {"L", "A", "W", "R"}]
 ```
 
-$$\\{17424.,1.20259\times 10^{11},6.90192\times 10^6\\}$$
+<img src="Documentation/readme_tree.svg" width="600" alt="The contraction tree of the effective Hamiltonian: L with A, then W, then R,
+with the cost of each step">
+
+The order decides what can be computed at all. The norm of a matrix-product state of forty spins, from left to right, first
+builds the $2^{40}$ amplitudes of the state; in the order that Summa finds, the cost grows with the length of the chain:
 
 ```mathematica
-EinsumTree[mps, dims]
+n = 40; dim[k_] := Min[2^Min[k, n - k], 64];     (* the bonds, of dimension 64 at most *)
+row[l_] := Table[{l[k - 1], p[k], l[k]}, {k, n}];
+norm = Join[row[a], row[b]] -> {};
+shapes = Join[#, #] &[Table[{dim[k - 1], 2, dim[k]}, {k, n}]];
+EinsumPath[norm, shapes, "Path" -> #]["Flops"] & /@ {"Sequential", Automatic}
 ```
 
-<p align="center"><img src="Documentation/readme_tree.png" width="640" alt="The contraction tree of the norm of the matrix-product state: each half closed site by site, 4096 and 512 flops per step, then the two halves joined into a scalar"></p>
+$$\\{5.58552\times 10^{14},3.24076\times 10^7\\}$$
 
-**Fast in loops.** `EinsumFunction` plans once for fixed shapes: here a thousand products of 4×4 matrices, a batched
-kernel instead of a thousand calls to `Dot`.
-
-```mathematica
-SeedRandom[1]; {x, y} = RandomReal[1, {2, 1000, 4, 4}];
-batch = EinsumFunction["bij,bjk->bik", {{1000, 4, 4}, {1000, 4, 4}}];
-batch[x, y] == MapThread[Dot, {x, y}]
-```
-
-```text
-True
-```
-
-**Next.** The [guided tour](Examples.wl) goes through the syntax, repeated indices, orders and kernels step by step; the
-[wiki](https://github.com/n4sd4q/Summa/wiki) has the recipes; the
-[showcase](https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf) shows what the package can do and the
-[manual](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf) describes every function. ``?Summa`*`` lists the
-functions and `?Name` explains each one.
+The [guided tour](Examples.wl) goes through the syntax, repeated indices, orders and kernels step by step, and the
+[wiki](https://github.com/n4sd4q/Summa/wiki) has the recipes. ``?Summa`*`` lists the functions and `?Name` explains each one.
 
 ## Installation
 

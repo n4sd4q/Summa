@@ -5,6 +5,7 @@
    terminal prints it (ToString); a block followed by none of them shows no output (a picture, a definition). A block after
    the line <!-- not run --> is skipped (installation lines, paths). A block that prints a message fails.
      wolfram -script Development/check_markdown.wl README.md "A first example"   the blocks of one section (## title)
+     wolfram -script Development/check_markdown.wl README.md opening              those before the first section
      wolfram -script Development/check_markdown.wl wiki/NAME.md                    the whole page
      ... --fill   writes the outputs where the page has "?" in place of the formula or of the text, then checks *)
 root = ParentDirectory[DirectoryName[$InputFileName]];
@@ -15,7 +16,7 @@ file = First[Select[args, StringEndsQ[#, ".md"] &]];
 title = SelectFirst[args, ! StringEndsQ[#, ".md"] && ! StringStartsQ[#, "-"] && FileNameTake[#] =!= "check_markdown.wl" &&
      ! StringContainsQ[#, "/"] && ! StringContainsQ[ToLowerCase[#], "wolfram"] && # =!= "-script" &, None];
 page = Import[file, "Text", CharacterEncoding -> "UTF8"];
-text = If[StringQ[title], First[StringCases[page, "\n## " <> title <> "\n" ~~ x : Shortest[___] ~~ ("\n## " | EndOfString) :> x], ""], page];
+text = Which[title === "opening", First[StringSplit[page, "\n## ", 2]], StringQ[title], First[StringCases[page, "\n## " <> title <> "\n" ~~ x : Shortest[___] ~~ ("\n## " | EndOfString) :> x], ""], True, page];
 tex[e_] := ToString[TeXForm[e]];
 toGitHub[t_String] := StringReplace[t, {"\\{" -> "\\\\{", "\\}" -> "\\\\}", "\\," -> "\\thinspace "}];
 fromGitHub[t_String] := StringReplace[t, {"\\\\{" -> "\\{", "\\\\}" -> "\\}", "\\thinspace " -> "\\,"}];

@@ -93,48 +93,6 @@
    "tint_on_dark": 11.11
   }
  ],
- "Hub": [
-  {
-   "label": "Graphite and amber",
-   "start": "#1F2630",
-   "end": "#3B4656",
-   "accent": "#2D3643",
-   "tint": "#F6B73C",
-   "idea": "neutral graphite, the colour in the tint: the packages bring the colour",
-   "white_contrast": 9.56,
-   "tint_on_dark": 10.39
-  },
-  {
-   "label": "Graphite",
-   "start": "#1F2630",
-   "end": "#3A4757",
-   "accent": "#2C3744",
-   "tint": "#C9D3DF",
-   "idea": "neutral: the packages bring the colour",
-   "white_contrast": 9.46,
-   "tint_on_dark": 12.25
-  },
-  {
-   "label": "Family",
-   "start": "#173B6C",
-   "end": "#B02573",
-   "accent": "#643070",
-   "tint": "#E3C8EC",
-   "idea": "from FunctionalDiagrams to FermiWick (Ocean to Orchid)",
-   "white_contrast": 6.25,
-   "tint_on_dark": 12.14
-  },
-  {
-   "label": "Family, navy",
-   "start": "#1F4E79",
-   "end": "#B02573",
-   "accent": "#683A76",
-   "tint": "#E3C8EC",
-   "idea": "from FunctionalDiagrams to FermiWick (Navy to Orchid)",
-   "white_contrast": 6.25,
-   "tint_on_dark": 12.14
-  }
- ],
  "Summa": [
   {
    "label": "Sunset",
@@ -177,10 +135,52 @@
    "tint_on_dark": 12.19
   }
  ],
+ "Hub": [
+  {
+   "label": "Graphite and amber",
+   "start": "#1F2630",
+   "end": "#3B4656",
+   "accent": "#2D3643",
+   "tint": "#F6B73C",
+   "idea": "neutral graphite, the colour in the tint: the packages bring the colour",
+   "white_contrast": 9.56,
+   "tint_on_dark": 10.39
+  },
+  {
+   "label": "Graphite",
+   "start": "#1F2630",
+   "end": "#3A4757",
+   "accent": "#2C3744",
+   "tint": "#C9D3DF",
+   "idea": "neutral: the packages bring the colour",
+   "white_contrast": 9.46,
+   "tint_on_dark": 12.25
+  },
+  {
+   "label": "Family",
+   "start": "#173B6C",
+   "end": "#B02573",
+   "accent": "#643070",
+   "tint": "#E3C8EC",
+   "idea": "from FunctionalDiagrams to FermiWick (Ocean to Orchid)",
+   "white_contrast": 6.25,
+   "tint_on_dark": 12.14
+  },
+  {
+   "label": "Family, navy",
+   "start": "#1F4E79",
+   "end": "#B02573",
+   "accent": "#683A76",
+   "tint": "#E3C8EC",
+   "idea": "from FunctionalDiagrams to FermiWick (Navy to Orchid)",
+   "white_contrast": 6.25,
+   "tint_on_dark": 12.14
+  }
+ ],
  "chosen": {
   "FunctionalDiagrams": "Ocean",
   "FermiWick": "Orchid",
-  "Hub": "Graphite and amber",
-  "Summa": "Sunset"
+  "Summa": "Sunset",
+  "Hub": "Graphite and amber"
  }
 }
