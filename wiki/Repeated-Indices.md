@@ -157,5 +157,25 @@ $40\cdot8\cdot40\cdot8\cdot40\cdot8\approx3.3\cdot10^7$ numbers, 262 MB. (For in
 batch index. The resource function `EinsteinSummation` refuses an index that appears three times (`{{i}, {i}, {i}} -> {}`) and a batch index kept in the
 result (`{{k, a, b}, {k, b, c}} -> {k, a, c}`).
 
-An index cannot appear twice in the result (`"i->ii"` gives `Einsum::outrep`, as in numpy): to put a vector on a
-diagonal, see the [FAQ](FAQ#can-an-index-appear-twice-in-the-result).
+## An index twice in the result, and groups of indices
+
+An index written twice in the result puts it on a diagonal, `"i->ii"`; with a batch index, `"ki->kii"` gives a diagonal matrix for every
+`k`. Parentheses in the result join some indices into one: this is the Kronecker product, whose rows are the pairs `(ik)`:
+
+```mathematica
+Einsum["ij,kl->(ik)(jl)", {{a, b}, {c, d}}, {{0, 1}, {1, 0}}]
+```
+
+```math
+\left(
+\begin{array}{cccc}
+ 0 & a & 0 & b \\
+ a & 0 & b & 0 \\
+ 0 & c & 0 & d \\
+ c & 0 & d & 0 \\
+\end{array}
+\right)
+```
+
+The groups save the `ArrayReshape` at the end of a calculation: a transfer matrix, the stiffness matrix of a finite element, the unfolding of
+a tensor. They are read in the strings, not in the lists of labels.

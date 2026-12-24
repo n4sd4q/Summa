@@ -155,8 +155,20 @@ Einsum["...i->i", m]
 (* ::Example:: errdim *)
 Einsum["ij,jk->ik", m, IdentityMatrix[3]]
 
-(* ::Example:: erroutrep *)
-Einsum["ij->ii", m]
+(* ::Example:: errgroup *)
+Einsum["...ij->(...i)j", m]
+
+(* ::Example:: outputforms *)
+Einsum["i->ii", {a, b}]
+Einsum["ij,kl->(ik)(jl)", {{a, b}, {c, d}}, {{0, 1}, {1, 0}}]
+
+(* ::Example:: operations *)
+distances = {{0, 3, 8}, {3, 0, 2}, {8, 2, 0}};
+Einsum["ij,jk->ik", distances, distances, "Operations" -> {Min, Plus}]
+
+(* ::Example:: gradient *)
+EinsumGradient["i,ij,j->", 2, {x, y}, {{a, b}, {c, d}}, {u, v}]
+EinsumGradient["ij,ij->", 1, {{a, b}, {c, d}}, {{a, b}, {c, d}}]
 
 (* ::Example:: erroutnf *)
 Einsum["ij->iz", m]

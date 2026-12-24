@@ -45,7 +45,11 @@ SummaUpdateCheck[] checks by hand.";
 Summa`Einsum::usage =
 "Einsum[\"spec\", t1, t2, \[Ellipsis]] evaluates the Einstein summation described by the numpy-style string spec, e.g. \"ij,jk->ik\", \"bij,bjk->bik\", \"ijk,ijk,ijk->\", \"ii->i\", \"...ij,...jk->...ik\". Without \"->\" the output contains the indices appearing exactly once, in alphabetical order.
 Einsum[{{i,j},{j,k}} -> {i,k}, t1, t2] uses arbitrary expressions as index labels.
-Indices can be repeated any number of times, within a tensor and across tensors. The contraction order is optimised and each pairwise contraction is mapped to BLAS or to vectorised kernels. Options: \"Path\" (Automatic, \"Optimal\", \"Greedy\", \"Sequential\" or a list of pairs), \"BatchMethod\" (Automatic, \"Dot\", \"Vectorized\"), \"Cache\" (True).";
+In the output, parentheses join indices into one, \"q,qia,qjb->(ia)(jb)\" is a matrix, and an index written twice puts the result on a diagonal, \"i->ii\". The tensors are lists, SparseArray, NumericArray, SymmetrizedArray or QuantityArray objects, with entries of any kind.
+Indices can be repeated any number of times, within a tensor and across tensors. The contraction order is optimised and each pairwise contraction is mapped to BLAS or to vectorised kernels. Options: \"Path\" (Automatic, \"Optimal\", \"Greedy\", \"Sequential\" or a list of pairs), \"BatchMethod\" (Automatic, \"Dot\", \"Vectorized\"), \"Cache\" (True), \"Operations\" -> {sum, product} (by default {Plus, Times}; {Min, Plus} gives shortest paths and ground-state energies, {Max, Times} most probable configurations).";
+
+Summa`EinsumGradient::usage =
+"EinsumGradient[spec, k, t1, t2, \[Ellipsis]] is the derivative of Einsum[spec, t1, t2, \[Ellipsis]] with respect to the elements of the k-th tensor, the others fixed: the network with that tensor taken away. Its indices are those of the output, followed by those of the k-th tensor. An array that appears in more than one place contributes with the gradient of each place.";
 
 Summa`EinsumPath::usage =
 "EinsumPath[spec, t1, t2, \[Ellipsis]] or EinsumPath[spec, {dims1, dims2, \[Ellipsis]}] returns an Association describing the contraction path chosen for the einsum and its cost (flops, speed-up over the naive sum, largest intermediate).";
@@ -79,7 +83,9 @@ Einsum::ellrank = "Operand `1` has rank `2`, smaller than the `3` explicit indic
 Einsum::ell = "The ellipsis can appear at most once in each subscript.";
 Einsum::ellout = "The inputs have broadcast (ellipsis) dimensions, so the output subscript must contain \"...\".";
 Einsum::dim = "Index `1` has incompatible dimensions `2`.";
-Einsum::outrep = "Output index `1` appears more than once.";
+Einsum::group = "In `1` the parentheses must enclose indices of the output, not the ellipsis.";
+Einsum::operations = "`1` is not a pair {sum, product} of operations.";
+EinsumGradient::position = "`1` is not the position of one of the `2` tensors.";
 Einsum::outnf = "Output index `1` does not appear in any input.";
 Einsum::path = "Invalid contraction path `1`. Use Automatic, \"Optimal\", \"Greedy\", \"Sequential\" or a complete list of position pairs {{i, j}, \[Ellipsis]}.";
 Einsum::array = "Operand `1` is not a rectangular array.";
@@ -118,10 +124,16 @@ parseSpec[s_String] := Module[{str, pos, lhs, rhs},
     Length[pos] == 1, lhs = StringTake[str, pos[[1, 1]] - 1]; rhs = StringDrop[str, pos[[1, 2]]],
     True, fail[Einsum::spec, s]
   ];
+  If[! StringFreeQ[lhs, "(" | ")"], fail[Einsum::group, s]];
   <|"Terms" -> (tokenizeTerm[#, s] & /@ splitComma[lhs]),
-    "Output" -> If[rhs === Automatic, Automatic, tokenizeTerm[rhs, s]],
+    "Output" -> If[rhs === Automatic, Automatic, tokenizeTerm[StringDelete[rhs, "(" | ")"], s]],
+    "Groups" -> If[rhs === Automatic || StringFreeQ[rhs, "(" | ")"], None, outputGroups[rhs, s]],
     "Type" -> "Char"|>
 ];
+(* "...(ij)k" -> {ellipsisMark, 2, 1}: the number of indices in each group of the output, 1 for an index by itself *)
+outputGroups[rhs_String, spec_] := Module[{pieces = StringSplit[rhs, "(" ~~ inside : Except["(" | ")"] .. ~~ ")" :> group[inside]]},
+  If[! AllTrue[pieces, MatchQ[#, group[x_] /; StringFreeQ[x, "..."]] || StringQ[#] && StringFreeQ[#, "(" | ")"] &], fail[Einsum::group, spec]];
+  Join @@ Replace[pieces, {group[x_] :> {Length[tokenizeTerm[x, spec]]}, x_String :> Replace[tokenizeTerm[x, spec], Except[ellipsisMark] -> 1, {1}]}, {1}]];
 
 listTerm[t_String, spec_] := tokenizeTerm[t, spec];
 (* a label can be any expression, a list too: the coordinates {x, y} of a site *)
@@ -171,13 +183,15 @@ resolveSpec[parsed_Association, ranks_List] := Module[
     Join[ells, labelSort[Cases[Tally[all], {l_, 1} /; Head[l] =!= ellLabel :> l], parsed["Type"]]],
     If[maxEll > 0 && FreeQ[outT, ellipsisMark], fail[Einsum::ellout]];
     expandEll[outT, ells]];
-  If[Length[DeleteDuplicates[out]] < Length[out],
-    fail[Einsum::outrep, displayLabel[First[Cases[Tally[out], {l_, c_} /; c > 1 :> l]]]]];
   labs = DeleteDuplicates[all];
   idOf = AssociationThread[labs -> Range[Length[labs]]];
   Scan[If[!KeyExistsQ[idOf, #], fail[Einsum::outnf, displayLabel[#]]] &, out];
-  <|"Inputs" -> Map[idOf, inputs, {2}], "Output" -> (idOf /@ out),
-    "Names" -> (displayLabel /@ labs), "Type" -> parsed["Type"]|>
+  (* the network has each output index once; an index written twice is spread on a diagonal at the end *)
+  <|"Inputs" -> Map[idOf, inputs, {2}], "Output" -> (idOf /@ DeleteDuplicates[out]),
+    "Names" -> (displayLabel /@ labs), "Type" -> parsed["Type"],
+    "Spread" -> If[DuplicateFreeQ[out], None, With[{u = DeleteDuplicates[out]}, firstPos[u, #] & /@ out]],
+    "Groups" -> If[MatchQ[Lookup[parsed, "Groups", None], None], None,
+      Join @@ Replace[parsed["Groups"], {ellipsisMark :> ConstantArray[1, maxEll], g_Integer :> {g}}, {1}]]|>
 ];
 
 (* Dimension of every label, with numpy-style broadcasting of size-1 axes.
@@ -501,7 +515,7 @@ makePlan[spec_, shapes_List, pathSpec_, bmeth_] := Module[
   prepFlops = Total[Table[
     If[pre[[k]]["Diag"] =!= None || pre[[k]]["Sum"] =!= {}, N[Times @@ shapes[[k]]], 0.], {k, n}]];
   <|"Spec" -> spec, "Shapes" -> shapes, "Names" -> names, "Inputs" -> ids, "Output" -> out,
-    "Dims" -> dims, "Type" -> res["Type"], "Pre" -> pre, "Sets" -> sets, "SSA" -> ssa, "Method" -> method,
+    "Spread" -> res["Spread"], "Groups" -> res["Groups"], "Dims" -> dims, "Type" -> res["Type"], "Pre" -> pre, "Sets" -> sets, "SSA" -> ssa, "Method" -> method,
     "Steps" -> steps, "Final" -> n + Length[ssa], "FinalPerm" -> permFor[finalOrder, out],
     "Flops" -> prepFlops + Total[(#["Flops"] &) /@ steps],
     "NaiveFlops" -> N[Times @@ dims] Max[1, n - 1],
@@ -512,7 +526,9 @@ makePlan[spec_, shapes_List, pathSpec_, bmeth_] := Module[
 (* Execution *)
 
 pack[x_List] := If[Developer`PackedArrayQ[x], x, Developer`ToPackedArray[x]];
-pack[x_] := x;
+pack[x_SparseArray] := x;
+pack[x_NumericArray] := pack[Normal[x]];
+pack[x_] := If[ArrayQ[x], pack[Normal[x]], x];        (* SymmetrizedArray, QuantityArray *)
 
 dense[x_SparseArray] := Normal[x];
 dense[x_] := x;
@@ -591,17 +607,56 @@ runPlan[plan_Association, ts_List] := Module[{n = Length[ts], slots, pre = plan[
       slots[[st["Out"]]] = runStep[st, slots[[st["In"][[1]]]], slots[[st["In"][[2]]]]];
       slots[[st["In"][[1]]]] = Null; slots[[st["In"][[2]]]] = Null],
     plan["Steps"]];
-  tp[slots[[plan["Final"]]], plan["FinalPerm"]]
+  shaped[tp[slots[[plan["Final"]]], plan["FinalPerm"]], plan]
 ];
+
+(* the last step: an index written twice in the output puts the result on a diagonal, and the groups of indices become one index each *)
+shaped[r_, plan_] /; plan["Spread"] === None && plan["Groups"] === None := r;
+shaped[r_, plan_] := With[{x = If[plan["Spread"] === None, r, onDiagonal[dense[r], plan["Spread"]]]},
+  If[plan["Groups"] === None, x, rs[x, Times @@@ TakeList[shapeOf[x], plan["Groups"]]]]];
+(* r with the indices 1, 2, ... in the array x whose slots carry the indices of spread: r[[i, j]] goes to x[[i, i, j]] for {1, 1, 2} *)
+onDiagonal[r_, spread_List] := Module[{d = Dimensions[r], dims, strides, positions, x},
+  dims = d[[spread]]; strides = Reverse[FoldList[Times, 1, Reverse[Rest[dims]]]];
+  positions = 1 + Flatten[Outer[Plus, Sequence @@ Table[Range[0, d[[k]] - 1] Total[Pick[strides, spread, k]], {k, Length[d]}]]];
+  x = ConstantArray[0, Times @@ dims]; x[[positions]] = Flatten[r];
+  ArrayReshape[x, dims]];
+
+(* ---- another sum and another product ----
+   The order of the contractions is the same. Each tensor is brought to all the indices of its step, the product is taken element by element and the
+   indices that appear nowhere else are reduced with the sum: no BLAS, and the memory of all the indices of a step. *)
+listableOperations = {Plus, Times};
+runWithOperations[plan_Association, ts_List, {sum_, product_}] := Module[
+  {n = Length[ts], dims = plan["Dims"], out = plan["Output"], arrays, labels, active, combine, reduce, aligned, finish},
+  aligned[x_, lx_, target_] := Module[{missing = Complement[target, lx], y = x},
+    (* an axis of length 1 is repeated along its index *)
+    Do[If[Dimensions[y][[a]] == 1 && dims[[lx[[a]]]] > 1, y = Transpose[ConstantArray[First[Transpose[y, permFor[Range[Length[lx]], Prepend[DeleteCases[Range[Length[lx]], a], a]] /. None -> Range[Length[lx]]]], dims[[lx[[a]]]]],
+        Ordering[Ordering[Prepend[DeleteCases[Range[Length[lx]], a], a]]] // Ordering]], {a, Length[lx]}];
+    y = If[missing === {}, y, ConstantArray[y, dims[[missing]]]];
+    tp[y, permFor[Join[missing, lx], target]]];
+  reduce[{x_, lx_}, keep_] := With[{kept = Select[lx, MemberQ[keep, #] &], gone = Select[lx, ! MemberQ[keep, #] &]},
+    If[gone === {}, {x, lx},
+      With[{y = ArrayReshape[tp[x, permFor[lx, Join[kept, gone]]], Append[dims[[kept]], Times @@ dims[[gone]]]]},
+        {If[kept === {}, sum @@ y, Map[sum @@ # &, y, {Length[kept]}]], kept}]]];
+  combine[{x_, lx_}, {y_, ly_}] := With[{all = Union[lx, ly]},
+    {If[all === {}, product[x, y], With[{a = aligned[x, lx, all], b = aligned[y, ly, all]},
+        If[MemberQ[listableOperations, product], product[a, b], MapThread[product, {a, b}, Length[all]]]]], all}];
+  labels = DeleteDuplicates /@ plan["Inputs"];
+  arrays = Table[If[DuplicateFreeQ[plan["Inputs"][[k]]], dense[pack[ts[[k]]]], Einsum[{plan["Inputs"][[k]]} -> labels[[k]], dense[ts[[k]]]]], {k, n}];
+  active = Association[Table[k -> {If[labels[[k]] === {}, arrays[[k]], aligned[arrays[[k]], labels[[k]], labels[[k]]]], labels[[k]]}, {k, n}]];
+  finish[] := active = AssociationMap[Function[rule, With[{others = Join[out, Sequence @@ Values[KeyDrop[active, First[rule]]][[All, 2]]]}, First[rule] -> reduce[Last[rule], others]]], active];
+  finish[];
+  Do[With[{pair = plan["SSA"][[s]]},
+      active = Append[KeyDrop[active, pair], n + s -> combine[active[pair[[1]]], active[pair[[2]]]]]; finish[]], {s, Length[plan["SSA"]]}];
+  With[{r = active[plan["Final"]]}, shaped[If[out === {}, First[r], tp[First[r], permFor[Last[r], out]]], plan]]];
 
 (* ::Section:: *)
 (* Public interface *)
 
-(* Only lists and SparseArrays are tensors: any other expression (Sqrt[2], a + b, ...) is a scalar,
-   even though Dimensions[a + b] would be {2}. Packed arrays are rectangular by construction. *)
+(* Lists, SparseArrays and the other arrays of the system (NumericArray, ...) are tensors: any other expression (Sqrt[2], a + b, ...)
+   is a scalar, even though Dimensions[a + b] would be {2}. Packed arrays are rectangular by construction. *)
 shapeOf[x_List] := Dimensions[x];
-shapeOf[x_SparseArray] := Dimensions[x];
-shapeOf[_] := {};
+shapeOf[x : (_SparseArray | _NumericArray)] := Dimensions[x];
+shapeOf[x_] := If[ArrayQ[x], Dimensions[x], {}];
 checkArrays[ts_List] := Do[
   With[{t = ts[[k]]},
     If[(ListQ[t] || Head[t] === SparseArray) && !(Developer`PackedArrayQ[t] || ArrayQ[t]), fail[Einsum::array, k]]],
@@ -622,7 +677,7 @@ cachedPlan[key_List, ts_List] := Module[{p = Lookup[$planCache, Key[key], None]}
   p
 ];
 
-Options[Einsum] = {"Path" -> Automatic, "BatchMethod" -> Automatic, "Cache" -> True};
+Options[Einsum] = {"Path" -> Automatic, "BatchMethod" -> Automatic, "Cache" -> True, "Operations" -> {Plus, Times}};
 
 (* Options are split off by looking only at the heads of the trailing arguments: matching the tensors
    against OptionsPattern[] would make the pattern matcher inspect (and possibly unpack) large arrays. *)
@@ -644,7 +699,26 @@ Einsum[spec_, args___] := Catch[
     checkArrays[tensors];
     key = {spec, shapeOf /@ tensors, OptionValue[Einsum, opts, "Path"], OptionValue[Einsum, opts, "BatchMethod"]};
     plan = If[TrueQ[OptionValue[Einsum, opts, "Cache"]], cachedPlan[key, tensors], makePlan @@ key];
-    runPlan[plan, tensors]],
+    With[{operations = OptionValue[Einsum, opts, "Operations"]}, Which[
+      operations === {Plus, Times}, runPlan[plan, tensors],
+      ! MatchQ[operations, {_, _}], fail[Einsum::operations, operations],
+      True, runWithOperations[plan, tensors, operations]]]],
+  $einsumTag];
+
+(* The gradient: the network without the k-th tensor, whose indices go to the output. An index of that tensor that the others do not have, that is in the
+   output already, that the tensor has twice or that is broadcast along an axis of length 1 gets a name of its own, tied to it by an identity matrix
+   (by a row of ones for the axis of length 1) *)
+EinsumGradient[spec_, k_, args___] := Catch[
+  Module[{tensors, opts, plan, ids, own, others, new = {}, ties = {}, used, shape},
+    {tensors, opts} = splitOptions[{args}]; tensors = pack /@ tensors; checkArrays[tensors];
+    plan = makePlan[spec, shapeOf /@ tensors, "Sequential", Automatic]; ids = plan["Inputs"];
+    If[! (IntegerQ[k] && 1 <= k <= Length[tensors]), Message[EinsumGradient::position, k, Length[tensors]]; Throw[$Failed, $einsumTag]];
+    own = ids[[k]]; others = Join @@ Delete[ids, k]; used = plan["Output"]; shape = shapeOf[tensors[[k]]];
+    Do[With[{label = own[[a]], full = plan["Dims"][[own[[a]]]]},
+      If[MemberQ[others, label] && ! MemberQ[used, label] && shape[[a]] == full, AppendTo[new, label],
+        AppendTo[new, axis[a]]; AppendTo[ties, {{label, axis[a]}, If[shape[[a]] == full, IdentityMatrix[full], ConstantArray[1, {full, 1}]]}]];
+      AppendTo[used, label]], {a, Length[own]}];
+    Einsum[Join[Delete[ids, k], ties[[All, 1]]] -> Join[plan["Output"], new], Sequence @@ Delete[tensors, k], Sequence @@ ties[[All, 2]], Sequence @@ opts]],
   $einsumTag];
 
 shapesFromArgs[spec_, args_List] := Module[{nop = Length[parseSpec[spec]["Terms"]]},
@@ -1256,7 +1330,7 @@ loadBanner[release_ : None] :=
    Style[Grid[{{packageLogo[30],
        Column[{
          Row[{group[Style["Summa", Bold, 14, accent], Style[", by Nazzareno Africani", 14, accent], Style[dot, 12, grey]],
-           Style["fast Einstein summation", 12, grey]}],
+           Style["Einstein summation", 12, grey]}],
          Style[Row[{group["version " <> $SummaVersion, dot],
              group[StringReplace["GPL-3.0-or-later", "-" -> FromCharacterCode[8208]], dot],
              group["please cite it: ", Hyperlink["CITATION.cff", file <> "CITATION.cff"], dot],

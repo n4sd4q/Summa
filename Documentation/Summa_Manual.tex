@@ -106,6 +106,22 @@ The result does not depend on the options, only the time to get it:
 An unknown option gives a message and is ignored:
 \example{optunknown}
 
+\paragraph{The output} An index written twice puts the result on a diagonal, and parentheses join indices into one:
+\example{outputforms}
+
+\paragraph{Other operations} \opt{Operations}\texttt{ -> \{sum, product\}} replaces the sum and the product, \texttt{\{Plus, Times\}} by
+default, with the same order of the contractions. With \texttt{\{Min, Plus\}} a product of matrices of distances gives the shortest paths, and the
+network of a partition function gives the energy of the ground state; with \texttt{\{Max, Times\}} the network of a probability gives the most
+probable configuration. The calculation is element by element, without BLAS, and needs the memory of all the indices of a step.
+\example{operations}
+
+\section{EinsumGradient}
+\fn{EinsumGradient[spec, k, t1, t2, \dots]} is the derivative of the result with respect to the elements of the $k$-th tensor, with the others
+fixed: the network with that tensor taken away. Its indices are those of the output followed by those of the tensor. When the same array is given in
+more than one place, its derivative is the sum of the gradients of the places. The sweeps of a variational or of an alternating-least-squares
+algorithm, the environment of a tensor in a network and the sensitivities of an energy are gradients of this kind.
+\example{gradient}
+
 \section{EinsumPath}
 \fnentry{EinsumPath}{\fn{EinsumPath[spec, t1, t2, \dots]} or \fn{EinsumPath[spec, \{dims1, dims2, \dots\}]} describes the
 contraction path of an einsum and its cost, from the shapes alone: an association with}
@@ -233,7 +249,9 @@ computation goes on.
 \texttt{Einsum::ell} & a subscript has more than one ellipsis \\
 \texttt{Einsum::ellout} & the operands have ellipsis axes, and the explicit output has no ellipsis \\
 \texttt{Einsum::dim} & an index has different dimensions (other than 1) \\
-\texttt{Einsum::outrep} & an index repeats in the output \\
+\texttt{Einsum::group} & the parentheses of the output enclose the ellipsis, or are in a subscript \\
+\texttt{Einsum::operations} & the option \opt{Operations} is not a pair \\
+\texttt{EinsumGradient::position} & there is no tensor in the position given \\
 \texttt{Einsum::outnf} & an index of the output is in no operand \\
 \texttt{Einsum::path} & the path is not one of the strategies or a complete list of pairs \\
 \texttt{Einsum::array} & an operand is a list that is not a rectangular array \\
@@ -250,7 +268,7 @@ computation goes on.
 \example{errell}
 \example{errellout}
 \example{errdim}
-\example{erroutrep}
+\example{errgroup}
 \example{erroutnf}
 \example{errpath}
 \example{errarray}
@@ -290,7 +308,7 @@ If you use Summa in published work, please cite it as described in \texttt{CITAT
 \begin{code}
 @software{Summa,
   author  = {Africani, Nazzareno},
-  title   = {Summa: fast Einstein summation (einsum) for the Wolfram Language},
+  title   = {Summa: Einstein summation (einsum) for the Wolfram Language},
   version = {1.0.0},
   year    = {2026},
   url     = {https://github.com/n4sd4q/Summa}

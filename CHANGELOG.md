@@ -5,6 +5,12 @@ previous one, a minor version only adds, a patch fixes. Changes to the documents
 
 ## Unreleased
 
+- New: `EinsumGradient[spec, k, t1, ...]`, the derivative of an einsum with respect to its $k$-th tensor, numerical or symbolic.
+- New option `"Operations" -> {sum, product}`: with `{Min, Plus}` the shortest paths and the energy of a ground state, with
+  `{Max, Times}` the most probable configuration, with the same strings and the same orders.
+- In the output of a string, parentheses join indices into one, `"ij,kl->(ik)(jl)"`, and an index written twice puts the result on a
+  diagonal, `"i->ii"` (it was the error `Einsum::outrep`).
+- `NumericArray`, `SymmetrizedArray` and `QuantityArray` objects are tensors: before, they were taken for scalars.
 - Batches of small matrices are 4 to 40 times faster: the vectorised kernel moves the batch index to the last place, so that
   each of its products is one of two contiguous vectors as long as the batch, and sums over a last level run on BLAS. A trace
   or a change of basis of 2×2 matrices at every momentum of a grid now beats `MapThread[Dot, ...]` by more than ten times; the

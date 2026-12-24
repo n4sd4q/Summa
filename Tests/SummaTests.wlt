@@ -693,7 +693,8 @@ With[{m = {{1, 2}, {3, 4}}},
   VerificationTest[Einsum["ij,jk->ik", m], $Failed, {Einsum::nargs}, TestID -> "err-nargs"];
   VerificationTest[Einsum["ijk,jk->ik", m, m], $Failed, {Einsum::rank}, TestID -> "err-rank"];
   VerificationTest[Einsum["ij,jk->ik", m, IdentityMatrix[3]], $Failed, {Einsum::dim}, TestID -> "err-dim"];
-  VerificationTest[Einsum["ij->ii", m], $Failed, {Einsum::outrep}, TestID -> "err-outrep"];
+  VerificationTest[Einsum["i(j)->i", m], $Failed, {Einsum::group}, TestID -> "err-group"];
+  VerificationTest[Einsum["ij,jk->ik", m, m, "Operations" -> Min], $Failed, {Einsum::operations}, TestID -> "err-operations"];
   VerificationTest[Einsum["ij->iz", m], $Failed, {Einsum::outnf}, TestID -> "err-outnf"];
   VerificationTest[Einsum["...i->i", m], $Failed, {Einsum::ellout}, TestID -> "err-ellout"];
   VerificationTest[Einsum["ij,jk,kl->il", m, m, m, "Path" -> {{1, 2}}], $Failed, {Einsum::path}, TestID -> "err-path"];
@@ -800,3 +801,35 @@ VerificationTest[{freshKernel["Needs[\"Summa`\"];"],
    freshKernel["$SummaUpdateCheck = False;\nNeeds[\"Summa`\"];\nPrint[ToString[{Summa`$SummaUpdateCheck, Names[\"Global`$SummaUpdateCheck\"]}, InputForm]];"],
    freshKernel["Needs[\"Summa`\"];\n$SummaUpdateCheck = False;\nGet[\"Summa`\"];\nPrint[ToString[$SummaUpdateCheck, InputForm]];"]},
   {"", "{False, {}}", "False"}, TestID -> "update check: a script loads the package printing nothing; the setting typed before loading is kept"]
+
+(* ---------------------------------------------------------------- an index twice in the output, and groups of indices *)
+VerificationTest[Einsum["i->ii", {a, b, c}], DiagonalMatrix[{a, b, c}], TestID -> "diagonal"]
+VerificationTest[Einsum["i->iii", {a, b}], Normal[SparseArray[{{1, 1, 1} -> a, {2, 2, 2} -> b}, {2, 2, 2}]], TestID -> "diagonal of rank 3"]
+VerificationTest[Einsum["ki->kii", {{a, b, c}, {d, e, f}}], {DiagonalMatrix[{a, b, c}], DiagonalMatrix[{d, e, f}]}, TestID -> "a diagonal for each k"]
+VerificationTest[Einsum["ij,j->jij", {{a, b}, {c, d}}, {x, y}], Table[If[i == k, {{a, b}, {c, d}}[[j, i]] {x, y}[[i]], 0], {i, 2}, {j, 2}, {k, 2}], TestID -> "diagonal with an index between"]
+VerificationTest[Einsum["ij,kl->(ik)(jl)", Array[a, {2, 3}], Array[b, {2, 2}]], KroneckerProduct[Array[a, {2, 3}], Array[b, {2, 2}]], TestID -> "groups: Kronecker product"]
+VerificationTest[Einsum["bij,bjk->b(ik)", Array[a, {2, 2, 3}], Array[b, {2, 3, 2}]], Flatten /@ Einsum["bij,bjk->bik", Array[a, {2, 2, 3}], Array[b, {2, 3, 2}]], TestID -> "groups: a batch of vectors"]
+VerificationTest[Einsum["...i,j->...(ij)", Array[a, {2, 3, 2}], {x, y}], Map[Flatten[Outer[Times, #, {x, y}]] &, Array[a, {2, 3, 2}], {2}], TestID -> "groups with an ellipsis"]
+VerificationTest[EinsumFunction["ij,kl->(ik)(jl)", {{2, 2}, {2, 2}}][{{1, 2}, {3, 4}}, {{0, 1}, {1, 0}}], KroneckerProduct[{{1, 2}, {3, 4}}, {{0, 1}, {1, 0}}], TestID -> "groups in an EinsumFunction"]
+VerificationTest[Einsum["ij->(i...)j", {{1, 2}}], $Failed, {Einsum::group}, TestID -> "groups: no ellipsis inside"]
+(* ---------------------------------------------------------------- the arrays of the system *)
+VerificationTest[{Einsum["ij,j->i", NumericArray[{{1., 2.}, {3., 4.}}, "Real64"], {1., 1.}], Einsum["ij,j->i", SymmetrizedArray[{{1, 2} -> 1}, {2, 2}, Antisymmetric[{1, 2}]], {x, y}],
+   Einsum["ij,j->i", QuantityArray[{{1., 2.}, {3., 4.}}, "Meters"], {1., 1.}], EinsumPath["ij,j->i", NumericArray[{{1., 2.}, {3., 4.}}, "Real64"], {1., 1.}]["Spec"]},
+  {{3., 7.}, {y, -x}, {Quantity[3., "Meters"], Quantity[7., "Meters"]}, "ij,j->i"}, TestID -> "NumericArray, SymmetrizedArray, QuantityArray"]
+(* ---------------------------------------------------------------- the gradient, against the derivative of the symbolic result *)
+gradientTest[spec_, k_, ts__] := Expand[Normal[EinsumGradient[spec, k, ts]] - If[ListQ[#], Map[Function[r, D[r, {{ts}[[k]]}]], #, {ArrayDepth[#]}], D[#, {{ts}[[k]]}]] &[Einsum[spec, ts]]] // Flatten // Union;
+VerificationTest[{gradientTest["ij,jk->ik", 1, Array[a, {2, 3}], Array[b, {3, 2}]], gradientTest["ii->", 1, Array[a, {3, 3}]], gradientTest["ij->", 1, Array[a, {2, 3}]], gradientTest["ij,jk->", 1, Array[a, {2, 3}], Array[b, {3, 2}]],
+   gradientTest["ai,bi,ci,abc->", 2, Array[a, {2, 2}], Array[b, {2, 2}], Array[c, {2, 2}], Array[x, {2, 2, 2}]], gradientTest["i,i,i->i", 3, Array[a, 2], Array[b, 2], Array[c, 2]], gradientTest["qh,hij,kj,qi->", 2, Array[a, {2, 2}], Array[b, {2, 2, 2}], Array[c, {2, 2}], Array[d, {2, 2}]],
+   gradientTest["bij,bjk->bik", 1, Array[a, {1, 2, 2}], Array[b, {3, 2, 2}]]}, ConstantArray[{0}, 8], TestID -> "gradient"]
+VerificationTest[EinsumGradient["ij,jk->ik", 3, {{1}}, {{1}}], $Failed, {EinsumGradient::position}, TestID -> "gradient: a wrong position"]
+(* ---------------------------------------------------------------- another sum and another product *)
+VerificationTest[Module[{w = {{0, 3, 8, Infinity}, {3, 0, 2, 5}, {8, 2, 0, 1}, {Infinity, 5, 1, 0}}}, Einsum["ab,bc,cd->ad", w, w, w, "Operations" -> {Min, Plus}]], {{0, 3, 5, 6}, {3, 0, 2, 3}, {5, 2, 0, 1}, {6, 3, 1, 0}}, TestID -> "min-plus: the shortest paths"]
+(* a spin glass on a square of 3 x 3 sites: the energy of the ground state is the minimum over the configurations *)
+VerificationTest[Module[{bonds, couplings, energy}, SeedRandom[7];
+   bonds = Join[Flatten[Table[{{i, j}, {i + 1, j}}, {i, 2}, {j, 3}], 1], Flatten[Table[{{i, j}, {i, j + 1}}, {i, 3}, {j, 2}], 1]]; couplings = RandomChoice[{-1, 1}, Length[bonds]];
+   energy[s_] := -Total[MapThread[#2 Extract[s, #1[[1]]] Extract[s, #1[[2]]] &, {bonds, couplings}]];
+   Einsum[bonds -> {}, Sequence @@ (-# {{1, -1}, {-1, 1}} & /@ couplings), "Operations" -> {Min, Plus}] == Min[energy[Partition[#, 3]] & /@ Tuples[{1, -1}, 9]]], True, TestID -> "min-plus: the ground state of a spin glass"]
+VerificationTest[{Einsum["ij,jk->ik", {{True, False}, {False, True}}, {{False, True}, {True, False}}, "Operations" -> {Or, And}], Einsum["ii,i->i", {{1, 9}, {9, 2}}, {5, 7}, "Operations" -> {Max, Plus}], Einsum["ij->", {{4, 2}, {7, 3}}, "Operations" -> {Max, Times}],
+   Einsum["bij,bjk->bik", {{{1, 2}, {3, 4}}}, {{{0, 1}, {1, 0}}, {{5, 5}, {0, 2}}}, "Operations" -> {Min, Plus}]},
+  {{{False, True}, {True, False}}, {6, 9}, 7, {{{1, 2}, {3, 4}}, {{2, 4}, {4, 6}}}}, TestID -> "other operations: boolean, diagonal, one tensor, broadcast"]
+VerificationTest[Einsum["ab,bc,cd->ad", {{1, 2}, {3, 4}}, {{x, y}, {1, 0}}, {{0, 1}, {1, 1}}, "Operations" -> {Plus, Times, 1}[[{1, 2}]]], {{1, 2}, {3, 4}} . {{x, y}, {1, 0}} . {{0, 1}, {1, 1}}, TestID -> "the usual operations, given"]

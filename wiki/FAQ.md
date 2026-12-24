@@ -30,11 +30,10 @@ differences:
 
 ## Can an index appear twice in the result?
 
-No, as in numpy: `"i->ii"` gives `Einsum::outrep`. To put a vector on a diagonal, multiply it by the identity matrix
-(or use `DiagonalMatrix`):
+Yes: the result is put on a diagonal. (In numpy it is an error.)
 
 ```mathematica
-Einsum["i,ij->ij", {a, b}, IdentityMatrix[2]]
+Einsum["i->ii", {a, b}]
 ```
 
 ```math
@@ -59,7 +58,8 @@ A wrong einsum prints one message, and gives `$Failed`; two messages are only wa
 | `Einsum::ell` | `"...i...->"` | two ellipses in one subscript |
 | `Einsum::ellout` | `"...i->i"` with a matrix | the ellipsis stands for indices, so the result must have `...` |
 | `Einsum::dim` | `"ij,jk->ik"` with a 2×2 and a 3×3 matrix | an index has two dimensions, and neither is 1 |
-| `Einsum::outrep` | `"i->ii"` | an index twice in the result |
+| `Einsum::group` | `"ij->(i...)j"` | the parentheses of the result must enclose indices, not the ellipsis |
+| `Einsum::operations` | `"Operations" -> Min` | the operations are a pair, such as `{Min, Plus}` |
 | `Einsum::outnf` | `"ij->iz"` | an index of the result that no tensor has |
 | `Einsum::path` | `"Path" -> {{1, 2}}` for three tensors | a path that does not contract everything, or an unknown method |
 | `Einsum::array` | `{{1, 2}, {3}}` | a tensor that is not a rectangular array |
