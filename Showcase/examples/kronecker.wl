@@ -1,0 +1,1 @@
+Einsum["ij,kl->(ik)(jl)", m, n] == KroneckerProduct[m, n]

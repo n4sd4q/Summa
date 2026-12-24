@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \input{../Development/style.tex}
 \familysetup{document=Showcase}
+\familykeywords{Einsum,EinsumPath,EinsumFunction,EinsumGradient,EinsumDiagram,EinsumTree,EinsumClearCache,SummaUpdateCheck}
 
 \begin{document}
 \familytitle{Tensor contractions with the syntax of \texttt{numpy.einsum}}{Worked examples, from the syntax to tensor networks}{version 1.1.0 \textperiodcentered{} December 2026}
@@ -11,7 +12,7 @@ contraction is written as on paper, by the indices of every factor: \texttt{"ij,
 compute it is left to the package: it chooses the order of the pairwise contractions, which in a network of tensors can
 change the cost by orders of magnitude, and the kernel of each, BLAS or a vectorised one, with no transposes, reshapes or
 intermediate arrays written by hand. An index can appear any number of times, in one tensor or in many. This document goes
-through all the package does, from a matrix product to tensor networks and a Kubo formula: the syntax; indices repeated at
+through the main features, from a matrix product to tensor networks and a Kubo formula: the syntax; indices repeated at
 will; the order of the contractions and the pictures of a network; compiled einsums for loops; symbolic, exact, complex
 and sparse arrays; computations of physics; how a contraction runs and how the package is checked. The code of each
 section uses only what the previous ones introduced.
@@ -65,6 +66,10 @@ arguments. The string syntax also takes Unicode letters, spaces and the arrow $\
 \example{unicode}
 Indices with arguments, $\alpha_k$ and $\sigma_k$ written \texttt{α[k]} and \texttt{σ[k]}, let a program write the
 subscripts of a network of any size (section~\ref{sec:mps}).
+
+In the string syntax, parentheses in the output join indices into one, a notation that numpy does not have: with the pair
+$(i,k)$ for the rows and the pair $(j,l)$ for the columns, the outer product of two matrices is their Kronecker product:
+\example{kronecker}
 
 % =====================================================================================================================
 \section{Indices repeated at will}\label{sec:repeated}
@@ -213,11 +218,19 @@ $\sigma^a\sigma^b=\delta_{ab}+i\sum_c\epsilon_{abc}\sigma^c$:
 A \texttt{SparseArray} stays sparse in the steps that are matrix products; the other kernels make it dense. The square of
 the hopping matrix of a ring of 1000 sites:
 \example{sparse}
+\fn{EinsumGradient} gives the derivative of a contraction with respect to the elements of one of its tensors, here the second
+of $\sum_{ijk}a_{ij}b_{jk}c_{ki}$:
+\example{gradient}
+It is the network with that tensor taken away, $\sum_ia_{ij}c_{ki}$, which the algorithms that optimise a network use to
+update one tensor at a time. The derivative computed by \texttt{D} is the same:
+\example{gradientcheck}
 
 % =====================================================================================================================
-\section{Physics}
+\keepfor[14]{ising}\section{Physics}
+More examples, from elasticity, statistics and Bayesian networks, are on the website,
+\url{https://n4sd4q.github.io/Summa/}.
 
-\keepfor[10]{ising}\subsection{The partition function of the Ising model}
+\subsection{The partition function of the Ising model}
 On a lattice, $Z=\sum_{\{s\}}\prod_{\langle ij\rangle}W_{s_is_j}$ with $W_{ss'}=e^{\beta Jss'}$: each bond is a $2\times2$
 matrix, and each spin an index shared by all the bonds that touch it. On an open $3\times3$ lattice with the sites
 $a,\dots,i$ the inner spins are in three or four bonds, the hyperedges of the diagram, and the spins at the corners, in
@@ -227,6 +240,11 @@ With $x=e^{\beta J}$, the partition function is a polynomial in $x$ and $1/x$, e
 \example{isingz}
 It is the sum over the $2^9$ configurations:
 \example{isingcheck}
+The option \opt{Operations} replaces the sum and the product by two other operations. With the minimum and the sum, and the
+energies $-J_{ij}s_is_j$ of the bonds in place of the Boltzmann weights, the same network gives the energy of the ground
+state. The couplings $J_{ij}=\pm1$ chosen here frustrate three of the four squares, where their product is $-1$, so that no
+configuration satisfies all the bonds; the result is the minimum over the $2^9$ configurations:
+\example{isingground}
 
 \subsection{Matrix product states, exactly}
 The AKLT state of the spin-1 chain~\cite{AKLT87} is an MPS with $\chi=2$: $A^{+1}=\sqrt{2/3}\,\sigma^+$,
@@ -287,7 +305,7 @@ Then one kernel runs:
 \item \textbf{Hadamard}, \textbf{Prefix}, \textbf{Suffix}: no summed index; the elementwise product, or a broadcasting
   product when the indices of one operand are the first or the last of the other. \textbf{Scale}: a scalar operand.
 \end{itemize}
-The plan of an \fn{EinsumFunction} tells the kernel of each step (and \texttt{Dot} or \texttt{Vec}, the vectorised product,
+\keeplines{20}The plan of an \fn{EinsumFunction} tells the kernel of each step (and \texttt{Dot} or \texttt{Vec}, the vectorised product,
 for a batch):
 \example{kernels}
 The flops count the arithmetic; the kernels decide how fast it goes. A \texttt{Dot} runs at the speed of BLAS, and a batch of
@@ -297,7 +315,7 @@ against \texttt{Dot}, \texttt{MapThread}, \texttt{TensorContract} and \texttt{To
 
 % =====================================================================================================================
 \section{How it is checked}
-The test suite (\texttt{wolfram -script Tests/RunTests.wls}, 738 tests) checks 213 einsums against \texttt{numpy.einsum},
+The test suite (\texttt{wolfram -script Tests/RunTests.wls}) checks 213 einsums against \texttt{numpy.einsum},
 computed in exact integer arithmetic: 63 chosen to cover every kernel, repeated with every path strategy and both batch
 methods, and 150 random ones. On 40 networks it checks that the cost of the \opt{Optimal} path equals that of an exhaustive
 search over all the orders, and that \opt{Greedy} is never cheaper. It compares results in machine precision, real and
@@ -307,7 +325,7 @@ the diagrams and the update check.
 The exhaustive search is easy to repeat: the five tensors of section~\ref{sec:order} can be contracted in
 $10\cdot6\cdot3=180$ orders, and the cheapest one costs as much as the one the package finds:
 \example{exhaustive}
-And a ring of three tensors, in integers, against its sum written out:
+\keeplines{16}And a ring of three tensors, in integers, against its sum written out:
 \example{explicitsum}
 
 \begin{thebibliography}{9}\small

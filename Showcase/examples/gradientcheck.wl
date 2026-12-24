@@ -1,0 +1,1 @@
+gradient == Expand[D[Einsum["ij,jk,ki->", ta, tb, tc], {tb}]]

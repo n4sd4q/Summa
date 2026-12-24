@@ -39,6 +39,9 @@ Einsum[{{"bond1", "x"}, {"x", "bond2"}} -> {"bond2", "bond1"}, m, n]
 (* ::Example:: unicode *)
 Einsum["\[Alpha]\[Beta], \[Beta]\[Gamma] \[RightArrow] \[Gamma]\[Alpha]", m, n]
 
+(* ::Example:: kronecker *)
+Einsum["ij,kl->(ik)(jl)", m, n] == KroneckerProduct[m, n]
+
 (* ::Example:: threevectors *)
 Einsum["i,i,i->", Array[x, 2], Array[y, 2], Array[z, 2]]
 
@@ -127,7 +130,7 @@ transfer = EinsumFunction["ab,asc,bsd->cd", {{8, 8}, {8, 2, 8}, {8, 2, 8}}]
 (* ::Example:: efloop *)
 step[x_] := #/Norm[#] &[transfer[x, tensorA, tensorA]];
 fixedPoint = Nest[step, IdentityMatrix[8], 300];
-transferMatrix = ArrayReshape[Einsum["asc,bsd->abcd", tensorA, tensorA], {64, 64}];
+transferMatrix = Einsum["asc,bsd->(ab)(cd)", tensorA, tensorA];
 {Norm[transfer[fixedPoint, tensorA, tensorA]],
  Max[Abs[Eigenvalues[transferMatrix]]]}
 
@@ -157,6 +160,13 @@ ring = SparseArray[{Band[{1, 2}] -> 1., Band[{2, 1}] -> 1., {1, 1000} -> 1.,
 ring2 = Einsum["ij,jk->ik", ring, ring];
 {Head[ring2], Length[ring2["NonzeroValues"]]}
 
+(* ::Example:: gradient *)
+{ta, tb, tc} = Array[#, {2, 2}] & /@ {a, b, c};
+MatrixForm[gradient = EinsumGradient["ij,jk,ki->", 2, ta, tb, tc]]
+
+(* ::Example:: gradientcheck *)
+gradient == Expand[D[Einsum["ij,jk,ki->", ta, tb, tc], {tb}]]
+
 (* ::Example:: ising *)
 lattice = "ab,bc,de,ef,gh,hi,ad,be,cf,dg,eh,fi->";
 EinsumDiagram[lattice, "TensorNames" -> ConstantArray["W", 12], ImageSize -> 340]
@@ -170,6 +180,14 @@ bonds = Characters /@ StringSplit[StringDrop[lattice, -2], ","];
 weight[s_] := With[{c = AssociationThread[Characters["abcdefghi"], s]},
    Times @@ (x^(c[#1] c[#2]) & @@@ bonds)];
 Expand[zIsing - Sum[weight[s], {s, Tuples[{1, -1}, 9]}]]
+
+(* ::Example:: isingground *)
+couplings = {1, -1, 1, 1, -1, 1, 1, -1, 1, 1, 1, -1};   (* one for each bond of lattice *)
+bondEnergies = -# {{1, -1}, {-1, 1}} & /@ couplings;
+energy[s_] := With[{c = AssociationThread[Characters["abcdefghi"], s]},
+   -couplings . (c[#1] c[#2] & @@@ bonds)];
+{Einsum[lattice, Sequence @@ bondEnergies, "Operations" -> {Min, Plus}],
+ Min[energy /@ Tuples[{1, -1}, 9]]}
 
 (* ::Example:: aklt *)
 aklt = Transpose[{Sqrt[2/3] {{0, 1}, {0, 0}}, -Sqrt[1/3] {{1, 0}, {0, -1}},
