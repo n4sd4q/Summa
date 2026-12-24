@@ -3,7 +3,7 @@
 The versions are MAJOR.MINOR.PATCH (semantic versioning): a major version may change the results of code written for the
 previous one, a minor version only adds, a patch fixes. Changes to the documents alone need no release.
 
-## Unreleased
+## 1.1.0 (2026-12-24)
 
 - New: `EinsumGradient[spec, k, t1, ...]`, the derivative of an einsum with respect to its $k$-th tensor, numerical or symbolic.
 - New option `"Operations" -> {sum, product}`: with `{Min, Plus}` the shortest paths and the energy of a ground state, with

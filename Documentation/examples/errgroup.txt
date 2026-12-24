@@ -1,0 +1,2 @@
+Einsum::group: In ...ij->(...i)j the parentheses must enclose indices of the output, not the ellipsis.
+$Failed

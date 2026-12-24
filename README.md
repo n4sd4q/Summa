@@ -47,8 +47,10 @@ To start, [install the package](#installation) and open the guided tour, a noteb
 - Drawings: `EinsumDiagram` draws the tensor network, with the order of the contractions if one asks for it, `EinsumTree` the
   contraction tree with the cost of every step.
 - Entries of any kind: machine numbers, exact and symbolic entries, complex numbers, `SparseArray`.
+- `EinsumGradient` gives the derivative with respect to a tensor; with `"Operations" -> {Min, Plus}` the same network gives shortest paths and
+  ground-state energies.
 
-Summa is made for contractions of moderate size. It does not run on graphics cards and does not differentiate; for
+Summa is made for contractions of moderate size. It does not run on graphics cards; for
 simulations with tensor networks there are [ITensor](https://itensor.org/) and [TeNPy](https://tenpy.readthedocs.io/), for large
 networks [quimb](https://quimb.readthedocs.io/) and [cotengra](https://github.com/jcmgray/cotengra).
 
@@ -57,11 +59,12 @@ networks [quimb](https://quimb.readthedocs.io/) and [cotengra](https://github.co
 
 - `Einsum[spec, t1, t2, ...]`, with `spec` a numpy string (`"ij,jk->ik"`, `"...ij,...jk->...ik"`) or a rule of lists of
   labels (`{{i, j}, {j, k}} -> {i, k}`); options `"Path"` (`Automatic`, `"Optimal"`, `"Greedy"`, `"Sequential"` or a list of
-  pairs), `"BatchMethod"` (`Automatic`, `"Dot"`, `"Vectorized"`), `"Cache"`
+  pairs), `"BatchMethod"` (`Automatic`, `"Dot"`, `"Vectorized"`), `"Cache"`, `"Operations"` (`{Plus, Times}`; `{Min, Plus}` for shortest paths and ground states)
 - `EinsumPath[spec, t1, ...]` or `EinsumPath[spec, {dims1, ...}]`: the order of the contractions, its flops, the naive flops,
   the speed-up and the largest intermediate
 - `EinsumFunction[spec, {dims1, ...}]`: a precompiled einsum for fixed shapes, with the properties `"Path"`, `"Flops"`,
   `"Speedup"`, `"Diagram"`, `"Tree"`, ...
+- `EinsumGradient[spec, k, t1, ...]`: the derivative of an einsum with respect to its `k`-th tensor
 - `EinsumDiagram[spec]`, `EinsumDiagram[spec, t1, ...]`: the tensor network; options `"ShowPath"`, `"Steps"`, `"Layout"`,
   `"TensorNames"`, `"Highlight"`, `"ShowDimensions"`
 - `EinsumTree[spec, t1, ...]`: the contraction tree, with the indices and the flops of every intermediate
@@ -199,7 +202,7 @@ The [guided tour](Examples.wl) goes through the syntax, repeated indices, orders
 Install the paclet of the latest [release](https://github.com/n4sd4q/Summa/releases) once:
 
 ```mathematica
-PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.0.0/Summa-1.0.0.paclet"]
+PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.0/Summa-1.1.0.paclet"]
 ```
 
 and load it in every session:

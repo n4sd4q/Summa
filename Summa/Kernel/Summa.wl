@@ -2,7 +2,7 @@
 
 (* :Title: Einsum *)
 (* :Context: Summa` *)
-(* :Package Version: 1.0.0 *)
+(* :Package Version: 1.1.0 *)
 (* :Mathematica Version: 12.1 *)
 (* :Summary:
      Fast Einstein summation (einsum) for the Wolfram Language.
@@ -71,7 +71,7 @@ Summa`EinsumClearCache::usage =
 
 Begin["`Private`"];
 
-$SummaVersion = "1.0.0";
+$SummaVersion = "1.1.0";
 
 (* ::Section:: *)
 (* Messages and error handling *)

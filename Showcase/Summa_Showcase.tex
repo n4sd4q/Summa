@@ -3,8 +3,7 @@
 \familysetup{document=Showcase}
 
 \begin{document}
-\familytitle{Tensor contractions written as on paper: the package finds the order and the kernels}{Everything the package
-does, step by step: every output is computed by the code printed above it}{version 1.0.0 \textperiodcentered{} November 2026}
+\familytitle{Tensor contractions with the syntax of \texttt{numpy.einsum}}{Worked examples, from the syntax to tensor networks}{version 1.1.0 \textperiodcentered{} December 2026}
 
 \begin{familyabstract}
 Summa is a Wolfram Language package for tensor contractions, written with the syntax of \texttt{numpy.einsum}. A
@@ -303,9 +302,7 @@ computed in exact integer arithmetic: 63 chosen to cover every kernel, repeated 
 methods, and 150 random ones. On 40 networks it checks that the cost of the \opt{Optimal} path equals that of an exhaustive
 search over all the orders, and that \opt{Greedy} is never cheaper. It compares results in machine precision, real and
 complex, with sums written out, and checks symbolic and sparse inputs, the syntaxes, the messages, \fn{EinsumFunction},
-the diagrams and the update check. The package was first written without Mathematica and checked with Mathics3, an
-open-source interpreter of the Wolfram Language, against \texttt{numpy.einsum} on about 2500 einsums, with every path and
-every kernel.
+the diagrams and the update check.
 
 The exhaustive search is easy to repeat: the five tensors of section~\ref{sec:order} can be contracted in
 $10\cdot6\cdot3=180$ orders, and the cheapest one costs as much as the one the package finds:

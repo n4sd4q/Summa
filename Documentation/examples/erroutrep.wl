@@ -1,1 +1,0 @@
-Einsum["ij->ii", m]
