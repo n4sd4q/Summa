@@ -5,7 +5,7 @@ previous one, a minor version only adds, a patch fixes. Changes to the documents
 
 ## 1.1.1 (2026-12-24)
 
-- The manual said that `"i->ii"` is not allowed, that only lists and `SparseArray` objects are tensors, and left out the option `"Operations"`: corrected, as the package does since 1.1.0. The usage message
+- The manual said that `"i->ii"` is not allowed, that only lists and `SparseArray` objects are tensors, and left out the option `"Operations"`; it now describes what the package has done since 1.1.0. The usage message
   of `Einsum` says what `{Min, Plus}` and `{Max, Times}` give: the lengths of the shortest paths, the probability of the most probable configuration.
 - Two new guides: *Exact networks* (dimer coverings, colourings, square ice, the Jones polynomial, quantum codes, the 9j symbol) and *Data and engineering* (Gaussian mixtures, Bayesian networks, finite
   elements, polycrystals, shortest paths, the factors of a tensor, a molecule). The partial trace of a density matrix is in *Repeated indices*.
