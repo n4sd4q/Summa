@@ -69,7 +69,7 @@ In a notebook the package looks for a newer release on GitHub once a day; `$Summ
 | Document | Contents |
 |---|---|
 | [Guided tour](Examples.wl) | where to start: a notebook to run cell by cell |
-| [Guides](https://n4sd4q.github.io/Summa/guides/) | one subject each: the syntax, repeated indices, orders and costs, speed, the diagrams, examples from physics; a FAQ (also as a [wiki](https://github.com/n4sd4q/Summa/wiki)) |
+| [Guides](https://n4sd4q.github.io/Summa/guides/) | one subject each: the syntax, repeated indices, orders and costs, speed, the diagrams, examples from physics, exact networks, data and engineering; a FAQ (also as a [wiki](https://github.com/n4sd4q/Summa/wiki)) |
 | [Manual](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf) (PDF) | every function, option and message, the conventions and the limits |
 | [Functions](https://n4sd4q.github.io/Summa/guides/functions.html) | the list of the functions, by task, with a search |
 | [Showcase](https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf) (PDF) | the package step by step, from the syntax to tensor networks |

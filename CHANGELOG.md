@@ -3,6 +3,11 @@
 The versions are MAJOR.MINOR.PATCH (semantic versioning): a major version may change the results of code written for the
 previous one, a minor version only adds, a patch fixes. Changes to the documents alone need no release.
 
+## Unreleased
+
+- Two new guides: *Exact networks* (dimer coverings, colourings, square ice, the Jones polynomial, quantum codes, the 9j symbol) and *Data and engineering* (Gaussian mixtures, Bayesian networks, finite
+  elements, polycrystals, shortest paths, the factors of a tensor, a molecule).
+
 ## 1.1.0 (2026-12-24)
 
 - New: `EinsumGradient[spec, k, t1, ...]`, the derivative of an einsum with respect to its $k$-th tensor, numerical or symbolic.

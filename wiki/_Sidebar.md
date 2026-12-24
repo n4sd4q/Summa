@@ -13,6 +13,8 @@
 - [Speed](Speed)
 - [Diagrams](Diagrams)
 - [Physics examples](Physics-Examples)
+- [Exact networks](Exact-Networks)
+- [Data and engineering](Data-and-Engineering)
 
 **Reference**
 

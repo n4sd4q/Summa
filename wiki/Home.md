@@ -25,6 +25,8 @@ package can do and the [manual](https://n4sd4q.github.io/Summa/Documentation/Sum
   - [Diagrams](Diagrams): the tensor network drawn, its options, and the order of the contractions
   - [Physics examples](Physics-Examples): the Kubo formula of a two-band chain as one einsum, a trace at every k, the
     norm of a matrix-product state
+  - [Exact networks](Exact-Networks): dimer coverings, colourings and the Potts model, square ice, the Jones polynomial, the enumerators of a quantum code, the 9j symbol
+  - [Data and engineering](Data-and-Engineering): Gaussian mixtures, Bayesian networks, finite elements, polycrystals, shortest paths, the factors of a tensor, a molecule
 - Reference
   - [How it works](How-It-Works): parsing, the preprocessing of each tensor, the search of the order, the kernels,
     execution and the cache
