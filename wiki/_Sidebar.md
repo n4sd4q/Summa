@@ -23,7 +23,7 @@
 **Documents**
 
 - [Website](https://n4sd4q.github.io/Summa/)
-- [Guided tour](https://github.com/n4sd4q/Summa/blob/main/Examples.wl)
+- [Guided tour](https://n4sd4q.github.io/Summa/Summa/Examples.nb)
 - [Showcase (PDF)](https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf)
 - [Manual (PDF)](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf)
 - [Repository](https://github.com/n4sd4q/Summa)

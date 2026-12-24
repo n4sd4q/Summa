@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Summa: Orders and costs</title>
-<meta name="description" content="An einsum of several tensors is computed one pair of tensors at a time, and the order of the pairs decides the cost, often by orders of magnitude. Summa ch">
+<meta name="description" content="The order of the contractions and its cost, choosing it, the contraction tree, large networks">
+<meta property="og:title" content="Summa: Orders and costs">
+<meta property="og:description" content="The order of the contractions and its cost, choosing it, the contraction tree, large networks">
+<meta property="og:url" content="https://n4sd4q.github.io/Summa/guides/orders-and-costs.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://n4sd4q.github.io/Summa/Media/demo_poster.png">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjE2IiBmaWxsPSIjOEUzMDMyIi8+PHBhdGggZD0iTSA4NyAzNyBDIDgzIDIxLCA2NyAyMiwgNjUuNSA0MSBMIDYyLjUgODcgQyA2MSAxMDYsIDQ1IDEwNywgNDEgOTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4NyIgY3k9IjM4IiByPSIxMC41IiBmaWxsPSIjRkZDQkE0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSI5MCIgcj0iMTAuNSIgZmlsbD0iI0ZGQ0JBNCIvPjwvc3ZnPg==">
 <link rel="stylesheet" href="docs.css">
 </head>
@@ -797,18 +802,22 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
     if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { say('Copied'); }, select); else select();
   });
 });
-// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words
+// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words.
+// A dash is a hyphen, and the British and the American spelling are the same
 (function () {
   var field = document.getElementById('query'), list = document.getElementById('results');
   if (!field || !window.PAGES) return;
   field.parentNode.hidden = false;
+  var fold = function (t) { return t.toLowerCase().replace(/[\u2010-\u2013]/g, '-').replace(/iz/g, 'is').replace(/colour/g, 'color'); };
+  PAGES.forEach(function (e) { e.title = fold(e.t); e.words = fold(e.k); });
   function show() {
-    var words = field.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var whole = fold(field.value.trim()), words = whole.split(/\s+/).filter(Boolean);
     list.textContent = '';
     if (!words.length) return;
-    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.k.indexOf(w) >= 0; }); });
-    // those with the first word in the title come first
-    found.sort(function (a, b) { return (b.t.toLowerCase().indexOf(words[0]) >= 0) - (a.t.toLowerCase().indexOf(words[0]) >= 0); });
+    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0; }); });
+    // the title that is what was typed comes first, then those that have its first word
+    var rank = function (e) { return e.title === whole ? 2 : +(e.title.indexOf(words[0]) >= 0); };
+    found.sort(function (a, b) { return rank(b) - rank(a); });
     found.slice(0, 12).forEach(function (e) {
       var item = list.appendChild(document.createElement('li')), link = item.appendChild(document.createElement('a'));
       link.href = e.u; link.textContent = e.t;

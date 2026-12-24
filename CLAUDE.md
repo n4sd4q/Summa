@@ -21,16 +21,16 @@ Africani (SISSA). Code, comments and documents in English. Personal notes of a d
   which sets the type and the colour of the plots: the code of the README stays as short as one writes it. Lines of code of
   at most 96 characters: the page shows 100.
 - `Media/` — the demo video `demo.mp4` (1920×1080, 60 fps, H.264, under a minute), its looping preview `demo_preview.webp`
-  (960×540, at the top of the README, linking the video) and its poster `demo_poster.png`, made by
+  (960×540) and its poster `demo_poster.png`, made by
   `python3 Development/make_demo_video.py`: the session of the README, whose code, outputs and pictures it reads, as a
   notebook that writes itself. The scenes are listed in the script; how they are filmed is in `Development/family_video.py`,
   a copy of the hub's. Run it again when the examples of the README change, and look at the frames (`--frames` writes the end
-  of each scene to `build/video`). The website shows the video under its hero.
+  of each scene to `build/video`).
 - `wiki/` — the GitHub wiki, mirrored by `.github/workflows/wiki.yml` on every push to main that touches it (edit the pages
   here, never on GitHub); every page is checked by `Development/check_markdown.wl wiki/Page.md` (`--fill` writes the
   outputs where a page has `?`). Wiki and README math: no `\,` (`\thinspace`), no `<` or `>` (`\lt`, `\gt`), no `)_`,
   `]_`, `}_` or `+_` (GitHub reads them as emphasis), braces as `\\{ \\}`; formulas on several lines in ```` ```math ````.
-- `index.html` and `guides/`: the website (GitHub Pages serves main: https://n4sd4q.github.io/Summa/), **generated** by
+- `index.html`, `404.html` and `guides/`: the website (GitHub Pages serves main: https://n4sd4q.github.io/Summa/), **generated** by
   `python3 Development/make_site.py`, which calls the repository of the common site (github.com/n4sd4q/n4sd4q.github.io,
   `design/layouts/publish.py`), a folder next to this one; never edit them. The words and the examples of the front page are there,
   `design/layouts/content/summa/content.toml`; `guides/` has the pages of `wiki/`, and `functions.html`: the usage messages of

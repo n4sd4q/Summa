@@ -3,10 +3,12 @@
 The versions are MAJOR.MINOR.PATCH (semantic versioning): a major version may change the results of code written for the
 previous one, a minor version only adds, a patch fixes. Changes to the documents alone need no release.
 
-## Unreleased
+## 1.1.1 (2026-12-24)
 
+- The manual said that `"i->ii"` is not allowed, that only lists and `SparseArray` objects are tensors, and left out the option `"Operations"`: corrected, as the package does since 1.1.0. The usage message
+  of `Einsum` says what `{Min, Plus}` and `{Max, Times}` give: the lengths of the shortest paths, the probability of the most probable configuration.
 - Two new guides: *Exact networks* (dimer coverings, colourings, square ice, the Jones polynomial, quantum codes, the 9j symbol) and *Data and engineering* (Gaussian mixtures, Bayesian networks, finite
-  elements, polycrystals, shortest paths, the factors of a tensor, a molecule).
+  elements, polycrystals, shortest paths, the factors of a tensor, a molecule). The partial trace of a density matrix is in *Repeated indices*.
 
 ## 1.1.0 (2026-12-24)
 
@@ -16,10 +18,7 @@ previous one, a minor version only adds, a patch fixes. Changes to the documents
 - In the output of a string, parentheses join indices into one, `"ij,kl->(ik)(jl)"`, and an index written twice puts the result on a
   diagonal, `"i->ii"` (it was the error `Einsum::outrep`).
 - `NumericArray`, `SymmetrizedArray` and `QuantityArray` objects are tensors: before, they were taken for scalars.
-- Batches of small matrices are 4 to 40 times faster: the vectorised kernel moves the batch index to the last place, so that
-  each of its products is one of two contiguous vectors as long as the batch, and sums over a last level run on BLAS. A trace
-  or a change of basis of 2×2 matrices at every momentum of a grid now beats `MapThread[Dot, ...]` by more than ten times; the
-  constants of the cost model are measured again. The results are the same.
+- Batches of small matrices use a vectorised kernel that moves the batch index to the last place. The results are the same.
 - Beyond eight tensors the default order is the cheaper of the greedy one and of the one in which the tensors are written
   (`"Sequential"`), which the greedy search can miss: it never costs more than contracting from left to right.
 - In the syntax with lists a label can be a list too, as the coordinates `{x, y}` of the sites of a lattice.
@@ -28,8 +27,7 @@ previous one, a minor version only adds, a patch fixes. Changes to the documents
 - `EinsumDiagram` with `"ShowPath" -> True`: when two tensors share several indices, the number of a step no longer covers the
   wire next to its own.
 - The showcase and the manual have the look of the website: a page as a notebook on paper, without bands and boxes.
-- The website has a page of the functions, with a field to find one: what each does, as `?` prints it. The names in the code of
-  the examples link to it.
+- The website has a page of the functions, with a field to find one: what each does, as `?` prints it.
 - A new logo, a matrix and its diagonal: the repeated index of a trace. The demo video is the session of the README, as a
   notebook that writes itself.
 - Documents: the norm of a matrix-product state is that of four sites in the middle of a chain, where a large bond has a meaning,

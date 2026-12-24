@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Summa: Repeated indices</title>
-<meta name="description" content="In numpy and in Summa an index can appear any number of times: twice in one tensor (a diagonal, a trace), once (a sum), in two tensors (a bond), or in thre">
+<meta name="description" content="Diagonals, traces and sums; an index in three or more tensors: hyperedges, batch indices, the CP decomposition">
+<meta property="og:title" content="Summa: Repeated indices">
+<meta property="og:description" content="Diagonals, traces and sums; an index in three or more tensors: hyperedges, batch indices, the CP decomposition">
+<meta property="og:url" content="https://n4sd4q.github.io/Summa/guides/repeated-indices.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://n4sd4q.github.io/Summa/Media/demo_poster.png">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjE2IiBmaWxsPSIjOEUzMDMyIi8+PHBhdGggZD0iTSA4NyAzNyBDIDgzIDIxLCA2NyAyMiwgNjUuNSA0MSBMIDYyLjUgODcgQyA2MSAxMDYsIDQ1IDEwNywgNDEgOTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4NyIgY3k9IjM4IiByPSIxMC41IiBmaWxsPSIjRkZDQkE0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSI5MCIgcj0iMTAuNSIgZmlsbD0iI0ZGQ0JBNCIvPjwvc3ZnPg==">
 <link rel="stylesheet" href="docs.css">
 </head>
@@ -16,7 +21,7 @@
 <nav aria-label="Guides"><h2>Start</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="syntax.html">The syntax</a></li><li><a href="faq.html">FAQ</a></li></ul><h2>Recipes</h2><ul><li><a href="repeated-indices.html" aria-current="page">Repeated indices</a><ul><li><a href="#within-one-tensor-diagonals-and-traces">Within one tensor: diagonals and traces</a></li><li><a href="#sums">Sums</a></li><li><a href="#in-two-tensors">In two tensors</a></li><li><a href="#in-three-tensors-and-more">In three tensors and more</a></li><li><a href="#batch-indices">Batch indices</a></li><li><a href="#the-cp-decomposition">The CP decomposition</a></li><li><a href="#without-summa">Without Summa</a></li><li><a href="#an-index-twice-in-the-result-and-groups-of-indices">An index twice in the result, and groups of indices</a></li></ul></li><li><a href="orders-and-costs.html">Orders and costs</a></li><li><a href="speed.html">Speed</a></li><li><a href="diagrams.html">Diagrams</a></li><li><a href="physics-examples.html">Physics examples</a></li><li><a href="exact-networks.html">Exact networks</a></li><li><a href="data-and-engineering.html">Data and engineering</a></li></ul><h2>Reference</h2><ul><li><a href="how-it-works.html">How it works</a></li></ul></nav></aside>
 <main id="text">
 <h1>Repeated indices</h1>
-<p>In numpy and in Summa an index can appear any number of times: twice in one tensor (a diagonal, a trace), once (a sum), in two tensors (a bond), or in three tensors and more (a hyperedge, a batch index). Indices repeated more than twice are the reason Summa exists: you write the formula, and the package finds how to compute it. Every block on this page runs after</p>
+<p>In numpy and in Summa an index can appear any number of times: twice in one tensor (a diagonal, a trace), once (a sum), in two tensors (a bond), or in three tensors and more (a hyperedge, a batch index). Every block on this page runs after</p>
 <div class="code"><pre><code>Needs["Summa`"]</code></pre><button type="button" data-copy>Copy</button></div>
 <h2 id="within-one-tensor-diagonals-and-traces"><a href="#within-one-tensor-diagonals-and-traces">Within one tensor: diagonals and traces</a></h2>
 <p>An index repeated in one tensor takes its diagonal; summed, the trace:</p>
@@ -85,6 +90,95 @@ Einsum["iii-&gt;i", t]</code></pre><button type="button" data-copy>Copy</button>
 <pre class="out"><code>{x[1, 1, 1], x[2, 2, 2]}</code></pre>
 <div class="code"><pre><code>Einsum["iij-&gt;j", t]</code></pre><button type="button" data-copy>Copy</button></div>
 <pre class="out"><code>{x[1, 1, 1] + x[2, 2, 1], x[1, 1, 2] + x[2, 2, 2]}</code></pre>
+<p>The state <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="\sqrt p\,|1,1\rangle+\sqrt{1-p}\,|2,2\rangle" style="width:10.878em;height:1.465em;vertical-align:-0.472em;margin:0 -0.10em" viewBox="0 0 108.377 14.598">
+<defs>
+<g>
+<g id="m9360bca3a-glyph-0-0">
+<path d="M 4.03125 8.875 L 2.203125 4.828125 C 2.140625 4.671875 2.078125 4.671875 2.046875 4.671875 C 2.046875 4.671875 1.984375 4.671875 1.875 4.75 L 0.890625 5.5 C 0.75 5.609375 0.75 5.640625 0.75 5.671875 C 0.75 5.71875 0.78125 5.78125 0.859375 5.78125 C 0.921875 5.78125 1.09375 5.640625 1.21875 5.546875 C 1.28125 5.5 1.4375 5.390625 1.546875 5.296875 L 3.59375 9.796875 C 3.65625 9.953125 3.71875 9.953125 3.8125 9.953125 C 3.96875 9.953125 4 9.890625 4.0625 9.75 L 8.78125 0 C 8.84375 -0.140625 8.84375 -0.1875 8.84375 -0.203125 C 8.84375 -0.3125 8.765625 -0.421875 8.640625 -0.421875 C 8.5625 -0.421875 8.484375 -0.359375 8.40625 -0.203125 Z M 4.03125 8.875 "/>
+</g>
+<g id="m9360bca3a-glyph-0-1">
+<path d="M 1.65625 -7.40625 C 1.65625 -7.59375 1.65625 -7.78125 1.4375 -7.78125 C 1.234375 -7.78125 1.234375 -7.59375 1.234375 -7.40625 L 1.234375 2.21875 C 1.234375 2.40625 1.234375 2.59375 1.4375 2.59375 C 1.65625 2.59375 1.65625 2.40625 1.65625 2.21875 Z M 1.65625 -7.40625 "/>
+</g>
+<g id="m9360bca3a-glyph-0-2">
+<path d="M 2.828125 -2.421875 C 2.890625 -2.546875 2.890625 -2.5625 2.890625 -2.59375 C 2.890625 -2.625 2.890625 -2.640625 2.828125 -2.765625 L 1.015625 -7.546875 C 0.953125 -7.71875 0.890625 -7.78125 0.78125 -7.78125 C 0.65625 -7.78125 0.578125 -7.6875 0.578125 -7.578125 C 0.578125 -7.546875 0.578125 -7.515625 0.625 -7.40625 L 2.453125 -2.59375 L 0.625 2.203125 C 0.578125 2.3125 0.578125 2.328125 0.578125 2.390625 C 0.578125 2.5 0.65625 2.59375 0.78125 2.59375 C 0.90625 2.59375 0.953125 2.484375 1 2.390625 Z M 2.828125 -2.421875 "/>
+</g>
+<g id="m9360bca3a-glyph-0-3">
+<path d="M 6.84375 -2.390625 C 7.015625 -2.390625 7.203125 -2.390625 7.203125 -2.59375 C 7.203125 -2.796875 7.015625 -2.796875 6.84375 -2.796875 L 1.21875 -2.796875 C 1.046875 -2.796875 0.859375 -2.796875 0.859375 -2.59375 C 0.859375 -2.390625 1.046875 -2.390625 1.21875 -2.390625 Z M 6.84375 -2.390625 "/>
+</g>
+<g id="m9360bca3a-glyph-1-0">
+<path d="M 1.140625 -0.03125 L 1.234375 0 C 1.5 0.078125 1.640625 0.109375 1.75 0.109375 C 2.3125 0.109375 3.453125 -0.625 3.890625 -1.25 C 4.296875 -1.859375 4.640625 -2.953125 4.640625 -3.703125 C 4.640625 -4.359375 4.40625 -4.8125 4.046875 -4.8125 C 3.625 -4.8125 3.09375 -4.546875 2.578125 -4.078125 C 2.171875 -3.734375 1.96875 -3.46875 1.609375 -2.875 L 1.859375 -4.0625 C 1.890625 -4.234375 1.90625 -4.390625 1.90625 -4.5 C 1.90625 -4.6875 1.828125 -4.8125 1.6875 -4.8125 C 1.46875 -4.8125 1.09375 -4.59375 0.359375 -4.0625 L 0.078125 -3.875 L 0.15625 -3.671875 L 0.46875 -3.875 C 0.75 -4.0625 0.859375 -4.109375 0.953125 -4.109375 C 1.046875 -4.109375 1.109375 -4.015625 1.109375 -3.875 C 1.109375 -3.796875 1.09375 -3.59375 1.078125 -3.5 L 0.5 -0.078125 C 0.40625 0.515625 0.203125 1.421875 0.015625 2.328125 L -0.0625 2.6875 L 0 2.75 C 0.203125 2.6875 0.40625 2.625 0.734375 2.578125 Z M 1.421875 -1.640625 C 1.640625 -2.921875 2.71875 -4.234375 3.53125 -4.234375 C 3.796875 -4.234375 3.921875 -4 3.921875 -3.546875 C 3.921875 -2.734375 3.515625 -1.5625 2.984375 -0.796875 C 2.796875 -0.515625 2.46875 -0.359375 2.0625 -0.359375 C 1.75 -0.359375 1.5 -0.421875 1.25 -0.59375 Z M 1.421875 -1.640625 "/>
+</g>
+<g id="m9360bca3a-glyph-2-0">
+<path d="M 0.671875 -5.53125 L 0.765625 -5.53125 L 2.046875 -6.109375 C 2.0625 -6.125 2.078125 -6.125 2.078125 -6.125 C 2.140625 -6.125 2.15625 -6.03125 2.15625 -5.796875 L 2.15625 -0.953125 C 2.15625 -0.4375 2.046875 -0.328125 1.515625 -0.296875 L 0.953125 -0.265625 L 0.953125 0.03125 C 2.5 0 2.5 0 2.609375 0 C 2.734375 0 2.953125 0 3.296875 0.015625 C 3.40625 0.015625 3.765625 0.015625 4.171875 0.03125 L 4.171875 -0.265625 L 3.65625 -0.296875 C 3.09375 -0.328125 3 -0.4375 3 -0.953125 L 3 -6.875 L 2.859375 -6.921875 C 2.21875 -6.578125 1.5 -6.28125 0.59375 -5.96875 Z M 0.671875 -5.53125 "/>
+</g>
+<g id="m9360bca3a-glyph-2-1">
+<path d="M 2.03125 -1.21875 C 1.765625 -1.140625 1.578125 -1.078125 1.0625 -0.921875 C 0.984375 -0.171875 0.734375 0.484375 0.15625 1.4375 L 0.296875 1.546875 L 0.703125 1.359375 C 1.515625 0.3125 1.890625 -0.3125 2.171875 -1.09375 Z M 2.03125 -1.21875 "/>
+</g>
+<g id="m9360bca3a-glyph-2-2">
+<path d="M 0.15625 -0.234375 L 0.15625 0.03125 C 2.03125 0 2.03125 0 2.375 0 C 2.734375 0 2.734375 0 4.671875 0.03125 C 4.640625 -0.171875 4.640625 -0.28125 4.640625 -0.421875 C 4.640625 -0.546875 4.640625 -0.640625 4.671875 -0.875 C 3.515625 -0.8125 3.0625 -0.8125 1.21875 -0.765625 L 3.03125 -2.6875 C 4 -3.71875 4.296875 -4.265625 4.296875 -5.015625 C 4.296875 -6.15625 3.515625 -6.875 2.25 -6.875 C 1.53125 -6.875 1.046875 -6.671875 0.5625 -6.171875 L 0.390625 -4.8125 L 0.671875 -4.8125 L 0.8125 -5.28125 C 0.96875 -5.859375 1.328125 -6.09375 2 -6.09375 C 2.84375 -6.09375 3.40625 -5.5625 3.40625 -4.71875 C 3.40625 -3.96875 2.984375 -3.234375 1.859375 -2.03125 Z M 0.15625 -0.234375 "/>
+</g>
+<g id="m9360bca3a-glyph-3-0">
+<path d="M 4.25 -2.390625 L 7.140625 -2.390625 C 7.28125 -2.390625 7.484375 -2.390625 7.484375 -2.59375 C 7.484375 -2.796875 7.28125 -2.796875 7.140625 -2.796875 L 4.25 -2.796875 L 4.25 -5.703125 C 4.25 -5.84375 4.25 -6.046875 4.03125 -6.046875 C 3.828125 -6.046875 3.828125 -5.84375 3.828125 -5.703125 L 3.828125 -2.796875 L 0.921875 -2.796875 C 0.78125 -2.796875 0.578125 -2.796875 0.578125 -2.59375 C 0.578125 -2.390625 0.78125 -2.390625 0.921875 -2.390625 L 3.828125 -2.390625 L 3.828125 0.515625 C 3.828125 0.65625 3.828125 0.859375 4.03125 0.859375 C 4.25 0.859375 4.25 0.65625 4.25 0.515625 Z M 4.25 -2.390625 "/>
+</g>
+<g id="m9360bca3a-glyph-4-0">
+<path d="M 4.234375 11.5625 C 4.53125 11.5625 4.546875 11.546875 4.640625 11.359375 L 10.09375 -0.015625 C 10.171875 -0.15625 10.171875 -0.171875 10.171875 -0.203125 C 10.171875 -0.3125 10.09375 -0.40625 9.96875 -0.40625 C 9.84375 -0.40625 9.796875 -0.3125 9.75 -0.203125 L 4.609375 10.53125 L 2.484375 5.578125 L 1.09375 6.65625 L 1.25 6.8125 L 1.953125 6.265625 Z M 4.234375 11.5625 "/>
+</g>
+</g>
+</defs>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-0-0" x="1.121" y="3.639"/>
+</g>
+<path fill="none" stroke-width="0.408" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00153125 0.00140625 L 5.778875 0.00140625 " transform="matrix(1, 0, 0, -1, 9.893, 3.435)"/>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-1-0" x="10.565" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-0-1" x="17.456422" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-2-0" x="20.459843" y="9.901"/>
+<use xlink:href="#m9360bca3a-glyph-2-1" x="25.441143" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-2-0" x="29.595547" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-0-2" x="34.701421" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-3-0" x="40.90828" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-4-0" x="51.165" y="1.774"/>
+</g>
+<path fill="none" stroke-width="0.389" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00190625 0.000875 L 22.951125 0.000875 " transform="matrix(1, 0, 0, -1, 61.252, 1.579)"/>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-2-0" x="61.252" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-0-3" x="68.299139" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-1-0" x="79.103311" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-0-1" x="85.984352" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-2-2" x="88.997736" y="9.901"/>
+<use xlink:href="#m9360bca3a-glyph-2-1" x="93.979036" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-2-2" x="98.123477" y="9.901"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#m9360bca3a-glyph-0-2" x="103.22935" y="9.901"/>
+</g>
+</svg></span> of two parts, of dimensions 2 and 3, has a 6×6 density matrix. <code>ArrayReshape</code> gives it the four indices of the two parts, and an index repeated is the partial trace over the second:</p>
+<div class="code"><pre><code>ψ = {Sqrt[p], 0, 0, 0, Sqrt[1 - p], 0};
+ρ = Einsum["i,j-&gt;ij", ψ, ψ];
+Einsum["abcb-&gt;ac", ArrayReshape[ρ, {2, 3, 2, 3}]]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out"><code>{{p, 0}, {0, 1 - p}}</code></pre>
 <h2 id="sums"><a href="#sums">Sums</a></h2>
 <p>An index in one tensor only, and not in the result, is summed: the sums of the rows, of the columns, of everything.</p>
 <div class="code"><pre><code>{Einsum["ij-&gt;i", m], Einsum["ij-&gt;j", m], Einsum["ij-&gt;", m]}</code></pre><button type="button" data-copy>Copy</button></div>
@@ -959,18 +1053,22 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
     if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { say('Copied'); }, select); else select();
   });
 });
-// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words
+// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words.
+// A dash is a hyphen, and the British and the American spelling are the same
 (function () {
   var field = document.getElementById('query'), list = document.getElementById('results');
   if (!field || !window.PAGES) return;
   field.parentNode.hidden = false;
+  var fold = function (t) { return t.toLowerCase().replace(/[\u2010-\u2013]/g, '-').replace(/iz/g, 'is').replace(/colour/g, 'color'); };
+  PAGES.forEach(function (e) { e.title = fold(e.t); e.words = fold(e.k); });
   function show() {
-    var words = field.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var whole = fold(field.value.trim()), words = whole.split(/\s+/).filter(Boolean);
     list.textContent = '';
     if (!words.length) return;
-    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.k.indexOf(w) >= 0; }); });
-    // those with the first word in the title come first
-    found.sort(function (a, b) { return (b.t.toLowerCase().indexOf(words[0]) >= 0) - (a.t.toLowerCase().indexOf(words[0]) >= 0); });
+    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0; }); });
+    // the title that is what was typed comes first, then those that have its first word
+    var rank = function (e) { return e.title === whole ? 2 : +(e.title.indexOf(words[0]) >= 0); };
+    found.sort(function (a, b) { return rank(b) - rank(a); });
     found.slice(0, 12).forEach(function (e) {
       var item = list.appendChild(document.createElement('li')), link = item.appendChild(document.createElement('a'));
       link.href = e.u; link.textContent = e.t;

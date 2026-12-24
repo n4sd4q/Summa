@@ -51,7 +51,7 @@ $$K(S)=I(S)\cap\big(I(\bar S)\cup O\big),$$
 with $I(S)$ the indices of the tensors in $S$ and $\bar S$ the other tensors. An index shared by three tensors stays in
 $K(S)$ as long as one tensor that has it is outside $S$: it is a batch index of the steps before, and is summed in the
 step that brings in the last tensor that has it. The exact search (`"Optimal"`) finds the least total cost by dynamic
-programming over the subsets,
+programming over the subsets (see [Pfeifer, Haegeman and Verstraete, 2014](https://doi.org/10.1103/PhysRevE.90.033315)),
 
 $$C(S)=\min_{S_1\cup S_2=S}\Big[C(S_1)+C(S_2)+\prod_{l\in K(S_1)\cup K(S_2)}d_l\Big],$$
 
@@ -105,7 +105,7 @@ only computes; the cache keeps up to 2000 plans, starts again when full, and `Ei
 
 ## How it is checked
 
-The tests (`wolfram -script Tests/RunTests.wls`, 738 of them) compare `Einsum` with `numpy.einsum` on 213 contractions
+The tests (`wolfram -script Tests/RunTests.wls`) compare `Einsum` with `numpy.einsum` on 213 contractions
 computed in exact integer arithmetic: 63 chosen to cover every kernel, each with the optimal, the greedy and the written
 order and with both methods for batches, and 150 random ones. Another 21 are compared with the sum written out, in machine
 precision, real and complex. On 40 networks the cost of the optimal order equals the lowest one found by an exhaustive

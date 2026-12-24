@@ -1,5 +1,5 @@
-Summa is fast for two reasons: the order of the contractions ([Orders and costs](Orders-and-Costs)), and a fast kernel
-for each of them. Times depend on the machine, so this page shows flops and speed-ups, which do not;
+The cost of an einsum depends on the order of the contractions ([Orders and costs](Orders-and-Costs)) and on the kernel of
+each of them. Times depend on the machine, so this page shows flops and speed-ups, which do not;
 [`Examples/Benchmarks.wl`](#benchmarks) measures your machine. Every block on this page runs after
 
 ```mathematica

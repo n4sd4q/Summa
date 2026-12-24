@@ -6,13 +6,13 @@
 
 <p align="center">
   <b>Einstein summation for the Wolfram Language</b><br>
-  the syntax of numpy.einsum, an index in any number of tensors, the cheapest order, tensor-network diagrams
+  the syntax of numpy.einsum, an index in any number of tensors, the order of the contractions chosen for you, tensor-network diagrams
 </p>
 
 <p align="center">
   <a href="https://github.com/n4sd4q/Summa/releases/latest"><img src="https://img.shields.io/github/v/release/n4sd4q/Summa?label=release&color=8E3032" alt="latest release"></a>
   <img src="https://img.shields.io/badge/Mathematica-12.1%2B-8E3032" alt="Mathematica 12.1 or later">
-  <a href="Tests"><img src="https://img.shields.io/badge/tests-755%20passed-2E7D32" alt="755 tests passed"></a>
+  <a href="Tests/RunTests.txt"><img src="https://img.shields.io/badge/tests-755%20passed-2E7D32" alt="755 tests passed"></a>
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-8E3032" alt="GNU GPL v3 or later">
 </p>
 
@@ -26,7 +26,7 @@
   <a href="Examples.wl"><b>Guided&nbsp;tour</b></a>
 </p>
 
-Summa contracts tensors with the syntax of `numpy.einsum`: the indices of every factor and those of the result, `"ij,jk->ik"`. It finds the cheapest order of the
+Summa contracts tensors with the syntax of `numpy.einsum`: the indices of every factor and those of the result, `"ij,jk->ik"`. It chooses the order of the
 pairwise contractions and computes each of them with BLAS or with vectorised products, without transposes, reshapes or intermediate arrays by hand. The entries can be
 machine numbers, exact numbers or symbols, an index may appear in any number of tensors, and the network can be drawn.
 
@@ -37,7 +37,8 @@ Einsum["ia,jb,kc,ld,abcd->ijkl", R, R, R, R, c]   (* a tensor in rotated axes *)
 Einsum["nk,nki,nkj->kij", r, d, d]                (* a covariance for each k *)
 ```
 
-The strings are those of Python, and can be copied from there. The three sums are
+Here `A`, `B`, `R`, `c`, `r`, `d` are arrays that you already have; a session that runs from its first line is in [A first example](#a-first-example). The strings are
+those of Python, and can be copied from there. The three sums are
 
 $$\sum_{j}A_{ij}B_{jk}\thinspace,\qquad\sum_{abcd}R_{ia}R_{jb}R_{kc}R_{ld}\thinspace c_{abcd}\thinspace,\qquad\sum_{n}r_{nk}\thinspace d_{nki}\thinspace d_{nkj}\thinspace.$$
 
@@ -46,7 +47,7 @@ $$\sum_{j}A_{ij}B_{jk}\thinspace,\qquad\sum_{abcd}R_{ia}R_{jb}R_{kc}R_{ld}\thins
 Mathematica 12.1 or later is needed, and nothing else. Install the paclet of the latest [release](https://github.com/n4sd4q/Summa/releases) once:
 
 ```mathematica
-PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.0/Summa-1.1.0.paclet"]
+PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.1/Summa-1.1.1.paclet"]
 ```
 
 and load it in every session:
@@ -62,13 +63,13 @@ NotebookOpen[PacletObject["Summa"]["AssetLocation", "Examples"]]
 ```
 
 In a notebook the package looks for a newer release on GitHub once a day; `$SummaUpdateCheck = False` before `Needs` turns this off
-([`SECURITY.md`](SECURITY.md) says more). Other ways to install, and updating: the guide on [Installation](https://github.com/n4sd4q/Summa/wiki/Installation).
+([`SECURITY.md`](SECURITY.md) says more). Other ways to install, and updating: the guide on [Installation](https://n4sd4q.github.io/Summa/guides/installation.html).
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [Guided tour](Examples.wl) | where to start: a notebook to run cell by cell |
+| [Guided tour](Examples.wl) | where to start: a notebook to run cell by cell, in the paclet or [to download](https://n4sd4q.github.io/Summa/Summa/Examples.nb) |
 | [Guides](https://n4sd4q.github.io/Summa/guides/) | one subject each: the syntax, repeated indices, orders and costs, speed, the diagrams, examples from physics, exact networks, data and engineering; a FAQ (also as a [wiki](https://github.com/n4sd4q/Summa/wiki)) |
 | [Manual](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf) (PDF) | every function, option and message, the conventions and the limits |
 | [Functions](https://n4sd4q.github.io/Summa/guides/functions.html) | the list of the functions, by task, with a search |
@@ -80,13 +81,13 @@ In a notebook the package looks for a newer release on GitHub once a day; `$Summ
 
 - **The syntax of numpy.** `"ij,jk->ik"`, with implicit output, ellipsis and broadcasting, and Unicode labels; or lists of labels of any kind, to write a network in code.
 - **An index in any number of tensors.** Diagonals, traces and sums, batch indices and hyperedges, in a single call.
-- **The cheapest order.** An exact search up to eight tensors (fourteen on request), the cheaper of a greedy order and the order as written beyond; `EinsumPath` gives the
-  order and its cost.
+- **The order of the contractions.** Up to eight tensors (fourteen on request) an exact search finds the cheapest order; beyond, Summa takes the cheaper of a greedy order
+  and the order in which the tensors are written. `EinsumPath` gives the order and its cost.
 - **BLAS and vectorised products**, with as few transposes as possible. Plans are cached, and `EinsumFunction` prepares an einsum for fixed shapes.
 - **Drawings.** `EinsumDiagram` draws the tensor network, `EinsumTree` the contraction tree with the cost of every step.
 - **Entries of any kind.** Machine numbers, exact and symbolic entries, complex numbers, `SparseArray`.
-- **Gradients and other operations.** `EinsumGradient` gives the derivative with respect to a tensor; with `"Operations" -> {Min, Plus}` the same network gives shortest
-  paths and ground-state energies.
+- **Gradients and other operations.** `EinsumGradient` gives the derivative with respect to a tensor; with `"Operations" -> {Min, Plus}` the same network gives
+  the lengths of shortest paths and ground-state energies.
 
 <details>
 <summary>The functions, with their arguments and options</summary>
@@ -134,7 +135,7 @@ m = {{a, b}, {c, d}};
 \right)\right\}
 ```
 
-**An index in any number of tensors.** An index may appear in any number of tensors. Here `i` is shared by three vectors, $\sum_i x_iy_iz_i$:
+**An index in any number of tensors.** Here `i` is shared by three vectors, $\sum_i x_iy_iz_i$:
 
 ```mathematica
 Einsum["i,i,i->", {a, b}, {c, d}, {e, f}]
@@ -186,8 +187,8 @@ with the cost of each step">
 
 The norm of a matrix-product state of forty spins (a tensor train, in numerical analysis) is written here in the simplest
 way, first all the tensors of the state and then those of its conjugate. Contracted in this order it would go through the
-$2^{40}$ amplitudes of the state; in the usual order, site by site along the chain, which is the one that Summa finds, the
-cost grows with the length of the chain:
+$2^{40}$ amplitudes of the state; in the order that Summa finds, close in cost to the usual one, site by
+site along the chain, the cost grows only linearly with the length:
 
 ```mathematica
 n = 40; dim[k_] := Min[2^Min[k, n - k], 64];     (* the bonds, of dimension 64 at most *)
@@ -200,7 +201,7 @@ EinsumPath[norm, shapes, "Path" -> #]["Flops"] & /@ {"Sequential", Automatic}
 $$\\{5.58552\times 10^{14},3.24076\times 10^7\\}$$
 
 **More examples**, with their complete inputs, are on the website: [the Kretschmann scalar](https://n4sd4q.github.io/Summa/#the-kretschmann-scalar), [rotation of an elastic tensor](https://n4sd4q.github.io/Summa/#rotation-of-an-elastic-tensor), [covariances of a Gaussian mixture](https://n4sd4q.github.io/Summa/#covariances-of-a-gaussian-mixture), [stiffness matrix of a finite element](https://n4sd4q.github.io/Summa/#stiffness-matrix-of-a-finite-element), [inference in a Bayesian network](https://n4sd4q.github.io/Summa/#exact-inference-in-a-bayesian-network), [the Ising model on a torus](https://n4sd4q.github.io/Summa/#the-ising-model-on-a-torus), [the Yang–Baxter equation](https://n4sd4q.github.io/Summa/#the-yang-baxter-equation). A Kubo formula is worked out in the guide with the
-[examples from physics](https://github.com/n4sd4q/Summa/wiki/Physics-Examples).
+[examples from physics](https://n4sd4q.github.io/Summa/guides/physics-examples.html).
 
 ## Checks
 
@@ -215,15 +216,22 @@ in fresh kernels, and compares it with what they print.
 [`numpy.einsum`](https://numpy.org/doc/stable/reference/generated/numpy.einsum.html) defines the syntax, and
 [opt_einsum](https://github.com/dgasmith/opt_einsum) the search for the contraction order, which
 [cotengra](https://github.com/jcmgray/cotengra) extends to large networks (all in Python). In Julia,
+[OMEinsum.jl](https://github.com/under-Peter/OMEinsum.jl) evaluates einsums with an index in any number of tensors, and
 [TensorOperations.jl](https://github.com/QuantumKitHub/TensorOperations.jl) contracts indices that appear once or twice.
 In Mathematica, the paclet [Wolfram/TensorNetworks](https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/TensorNetworks/)
 (14.3 or later) reads the same strings and searches for the order of a network; `TensorContract` sums over slots given by
 their positions, and does the job when every index joins two tensors; `ResourceFunction["EinsteinSummation"]` takes names,
 for pairs of indices.
 
+## Questions and problems
+
+Start with the [FAQ](https://n4sd4q.github.io/Summa/guides/faq.html). Problems, questions and suggestions are welcome as
+[issues](https://github.com/n4sd4q/Summa/issues), with `$SummaVersion`, `$Version` and a short input that shows the problem.
+
 ## Citing
 
-If you use Summa in published work, please cite it as described in [`CITATION.cff`](CITATION.cff).
+If you use Summa in published work, please cite it as described in [`CITATION.cff`](CITATION.cff). The BibTeX entry is on the
+[website](https://n4sd4q.github.io/Summa/#how-to-cite).
 
 ## License
 

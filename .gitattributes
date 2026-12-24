@@ -1,0 +1,8 @@
+# generated files: collapsed in the diffs of GitHub and not counted in the languages of the repository
+index.html linguist-generated=true
+404.html linguist-generated=true
+guides/** linguist-generated=true
+Summa/Examples.nb linguist-generated=true
+*.pdf binary
+# the LaTeX of the manual and of the showcase: documentation, not counted in the languages
+*.tex linguist-documentation=true

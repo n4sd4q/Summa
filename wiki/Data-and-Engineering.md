@@ -23,9 +23,9 @@ $$\left\\{\frac{8}{\rho +1},-\frac{8}{\rho -1}\right\\}$$
 All the values are two standard deviations from the mean, but when $\rho$ is close to 1 the second row is much farther than the first: it goes against the correlation.
 
 A Gaussian mixture describes points that come from several groups, when the group of each point is not known. The EM algorithm
-([Dempster, Laird and Rubin 1977](https://doi.org/10.1111/j.2517-6161.1977.tb01600.x)) repeats two steps. The first computes the probability $r_{nk}$ that the point $n$
+([Dempster, Laird and Rubin 1977](https://doi.org/10.1111/j.2517-6161.1977.tb01600.x)) repeats two steps. The first (E step) computes the probability $r_{nk}$ that the point $n$
 belongs to the group $k$: it is proportional to $w_k\thinspace e^{-q_{nk}/2}/\sqrt{\det\Sigma_k}$, where $w_k$ is the fraction of the points in the group and $q_{nk}$ the
-squared distance from its mean. The second computes $w_k=N_k/N$ for the $N$ points, and the mean and the covariance of each group, weighted by $r_{nk}$:
+squared distance from its mean. The second (M step) computes $w_k=N_k/N$ for the $N$ points, and the mean and the covariance of each group, weighted by $r_{nk}$:
 
 $$N_k=\sum_n r_{nk},\qquad\mu_{ki}=\frac1{N_k}\sum_n r_{nk}\thinspace x_{ni},\qquad\Sigma_{kij}=\frac1{N_k}\sum_n r_{nk}\thinspace(x_{ni}-\mu_{ki})\thinspace(x_{nj}-\mu_{kj}).$$
 
@@ -114,6 +114,9 @@ $$\left\\{\frac{1}{2}-\frac{\nu }{6},\frac{\nu }{8}+\frac{1}{8},-\frac{\nu }{12}
 
 The parentheses in `(ia)(jb)` join the node and the component into one index of an 8 × 8 matrix. Its first row contains the eight numbers in the code of
 [Sigmund (2001)](https://doi.org/10.1007/s001580050176) for topology optimisation.
+
+In a mesh of distorted elements every element *e* has its own gradients, and its weights contain the determinant of the Jacobian: with these two arrays,
+`Einsum["eq,eqik,akbl,eqjl->e(ia)(jb)", w, grad, c, grad]` gives the matrices of all the elements.
 
 A plate is made of many elements. In the array `place`, the entry `e`, `i`, `n` is 1 when the corner `i` of the element `e` is the node `n` of the plate, and 0 otherwise. The
 matrix of the plate is the sum over the elements, again with grouped indices; the left side is held, and a force in the plane pulls down the middle of the right side. The

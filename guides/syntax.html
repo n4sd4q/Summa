@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Summa: The syntax</title>
-<meta name="description" content="An einsum names the indices of every tensor, as on paper. Summa reads the strings of numpy.einsum, with the same rules, and a list syntax whose labels can ">
+<meta name="description" content="The strings of numpy, the implicit output, transposes, ellipsis and broadcasting, scalars, Unicode, labels of any kind">
+<meta property="og:title" content="Summa: The syntax">
+<meta property="og:description" content="The strings of numpy, the implicit output, transposes, ellipsis and broadcasting, scalars, Unicode, labels of any kind">
+<meta property="og:url" content="https://n4sd4q.github.io/Summa/guides/syntax.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://n4sd4q.github.io/Summa/Media/demo_poster.png">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjE2IiBmaWxsPSIjOEUzMDMyIi8+PHBhdGggZD0iTSA4NyAzNyBDIDgzIDIxLCA2NyAyMiwgNjUuNSA0MSBMIDYyLjUgODcgQyA2MSAxMDYsIDQ1IDEwNywgNDEgOTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4NyIgY3k9IjM4IiByPSIxMC41IiBmaWxsPSIjRkZDQkE0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSI5MCIgcj0iMTAuNSIgZmlsbD0iI0ZGQ0JBNCIvPjwvc3ZnPg==">
 <link rel="stylesheet" href="docs.css">
 </head>
@@ -16,7 +21,7 @@
 <nav aria-label="Guides"><h2>Start</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="syntax.html" aria-current="page">The syntax</a><ul><li><a href="#indices-as-on-paper">Indices as on paper</a></li><li><a href="#the-implicit-output">The implicit output</a></li><li><a href="#transposes">Transposes</a></li><li><a href="#ellipsis-and-broadcasting">Ellipsis and broadcasting</a></li><li><a href="#axes-of-size-1">Axes of size 1</a></li><li><a href="#scalars">Scalars</a></li><li><a href="#unicode-and-the-arrow">Unicode and the arrow</a></li><li><a href="#labels-of-any-kind">Labels of any kind</a></li></ul></li><li><a href="faq.html">FAQ</a></li></ul><h2>Recipes</h2><ul><li><a href="repeated-indices.html">Repeated indices</a></li><li><a href="orders-and-costs.html">Orders and costs</a></li><li><a href="speed.html">Speed</a></li><li><a href="diagrams.html">Diagrams</a></li><li><a href="physics-examples.html">Physics examples</a></li><li><a href="exact-networks.html">Exact networks</a></li><li><a href="data-and-engineering.html">Data and engineering</a></li></ul><h2>Reference</h2><ul><li><a href="how-it-works.html">How it works</a></li></ul></nav></aside>
 <main id="text">
 <h1>The syntax</h1>
-<p>An einsum names the indices of every tensor, as on paper. Summa reads the strings of <code>numpy.einsum</code>, with the same rules, and a list syntax whose labels can be of any kind. Every block on this page runs after</p>
+<p>An einsum names the indices of every tensor. Summa reads the strings of <code>numpy.einsum</code>, with the same rules, and a list syntax whose labels can be of any kind. Every block on this page runs after</p>
 <div class="code"><pre><code>Needs["Summa`"]</code></pre><button type="button" data-copy>Copy</button></div>
 <h2 id="indices-as-on-paper"><a href="#indices-as-on-paper">Indices as on paper</a></h2>
 <p><code>Einsum["ij,jk-&gt;ik", a, b]</code> is the product <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="C_{ik}=\sum_j A_{ij}B_{jk}" style="width:6.792em;height:1.353em;vertical-align:-0.548em;margin:0 -0.10em" viewBox="0 0 67.664 13.476">
@@ -353,7 +358,7 @@ Einsum["...ij,...jk-&gt;...ik", stack, one] == (# . one &amp; /@ stack)</code></
 </g>
 </svg></div>
 <h2 id="scalars"><a href="#scalars">Scalars</a></h2>
-<p>An empty subscript is a scalar. Anything that is not a list or a <code>SparseArray</code> is a scalar, also <code>a + b</code> or <code>Sqrt[2]</code>:</p>
+<p>An empty subscript is a scalar. A tensor is a list, a <code>SparseArray</code>, a <code>NumericArray</code>, a <code>SymmetrizedArray</code> or a <code>QuantityArray</code>; anything else is a scalar, also <code>a + b</code> or <code>Sqrt[2]</code>:</p>
 <div class="code"><pre><code>Einsum[",i,i-&gt;", a + b, {1, 2}, {3, 4}]</code></pre><button type="button" data-copy>Copy</button></div>
 <div class="out"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="11 (a+b)" style="width:4.594em;height:1.342em;" viewBox="0 0 42.38 12.384">
 <defs>
@@ -520,18 +525,22 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
     if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { say('Copied'); }, select); else select();
   });
 });
-// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words
+// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words.
+// A dash is a hyphen, and the British and the American spelling are the same
 (function () {
   var field = document.getElementById('query'), list = document.getElementById('results');
   if (!field || !window.PAGES) return;
   field.parentNode.hidden = false;
+  var fold = function (t) { return t.toLowerCase().replace(/[\u2010-\u2013]/g, '-').replace(/iz/g, 'is').replace(/colour/g, 'color'); };
+  PAGES.forEach(function (e) { e.title = fold(e.t); e.words = fold(e.k); });
   function show() {
-    var words = field.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var whole = fold(field.value.trim()), words = whole.split(/\s+/).filter(Boolean);
     list.textContent = '';
     if (!words.length) return;
-    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.k.indexOf(w) >= 0; }); });
-    // those with the first word in the title come first
-    found.sort(function (a, b) { return (b.t.toLowerCase().indexOf(words[0]) >= 0) - (a.t.toLowerCase().indexOf(words[0]) >= 0); });
+    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0; }); });
+    // the title that is what was typed comes first, then those that have its first word
+    var rank = function (e) { return e.title === whole ? 2 : +(e.title.indexOf(words[0]) >= 0); };
+    found.sort(function (a, b) { return rank(b) - rank(a); });
     found.slice(0, 12).forEach(function (e) {
       var item = list.appendChild(document.createElement('li')), link = item.appendChild(document.createElement('a'));
       link.href = e.u; link.textContent = e.t;

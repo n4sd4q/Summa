@@ -10,7 +10,7 @@
 (*0. Welcome*)
 
 (* ::Text:: *)
-(*Summa contracts tensors with the syntax of numpy.einsum: you write the indices of a product as on paper, and Summa finds the cheapest order of the contractions and runs each one on fast kernels. This tour starts from a trace and builds up, one piece at a time: the syntax, indices shared by any number of tensors, the drawing of the network, the order of the contractions and its cost, speed, and a tensor network checked by hand.*)
+(*Summa contracts tensors with the syntax of numpy.einsum: you give the indices of every factor, and Summa chooses the order of the contractions and the kernel of each. This tour starts from a trace and builds up, one piece at a time: the syntax, indices shared by any number of tensors, the drawing of the network, the order of the contractions and its cost, speed, and a tensor network checked by hand.*)
 
 (* ::Text:: *)
 (*How to use this notebook: evaluate the cells in order (Shift+Enter, or Evaluation > Evaluate Notebook); the whole tour takes a few seconds. The comment under each input says what you should get. The same file runs as a script: wolfram -script Examples.wl.*)
@@ -25,7 +25,7 @@ With[{folder = Quiet[If[$InputFileName =!= "", DirectoryName[$InputFileName], No
 Needs["Summa`"];
 
 $SummaVersion
-(* the version of the package, e.g. "1.1.0" *)
+(* the version of the package, e.g. "1.1.1" *)
 
 (* ::Section:: *)
 (*1. Indices as on paper*)
@@ -198,4 +198,4 @@ Abs[norm - state . state] < 10^-9 norm
 (*Where next*)
 
 (* ::Text:: *)
-(*The wiki (github.com/n4sd4q/Summa/wiki) has the recipes: the syntax, repeated indices, orders and costs, speed, the diagrams. The showcase shows what the package can do, and the manual describes every function; ?Summa`* lists the functions and ?Name explains each one.*)
+(*The guides (n4sd4q.github.io/Summa/guides) have the recipes: the syntax, repeated indices, orders and costs, speed, the diagrams. The showcase goes through worked examples, and the manual describes every function; ?Summa`* lists the functions and ?Name explains each one.*)

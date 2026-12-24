@@ -1,13 +1,12 @@
 # Summa
 
 Practical guides and a FAQ for Summa, a Wolfram Language package for Einstein summation with the syntax of
-`numpy.einsum`. You write a contraction as on paper, the indices of every factor, `"ij,jk->ik"`, and you do not have to
-work out how to compute it: Summa chooses the order of the pairwise contractions and the kernel of each (BLAS, batched
+`numpy.einsum`. You give the indices of every factor, `"ij,jk->ik"`; Summa chooses the order of the pairwise contractions and the kernel of each (BLAS, batched
 or broadcasting products), with no transposes, reshapes or intermediate arrays by hand. An index may appear in any
 number of tensors, and the network can be drawn as it is computed. The [website](https://n4sd4q.github.io/Summa/)
-gives the overview and a first example, the [guided tour](https://github.com/n4sd4q/Summa/blob/main/Examples.wl) builds
-everything up step by step, the [showcase](https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf) shows what the
-package can do and the [manual](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf) describes every function.
+gives the overview and a first example, the [guided tour](https://n4sd4q.github.io/Summa/Summa/Examples.nb) builds
+everything up step by step, the [showcase](https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf) goes through
+worked examples and the [manual](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf) describes every function.
 
 ## Pages
 

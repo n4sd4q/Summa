@@ -2,7 +2,7 @@
 
 (* :Title: Einsum *)
 (* :Context: Summa` *)
-(* :Package Version: 1.1.0 *)
+(* :Package Version: 1.1.1 *)
 (* :Mathematica Version: 12.1 *)
 (* :Summary:
      Fast Einstein summation (einsum) for the Wolfram Language.
@@ -46,7 +46,7 @@ Summa`Einsum::usage =
 "Einsum[\"spec\", t1, t2, \[Ellipsis]] evaluates the Einstein summation described by the numpy-style string spec, e.g. \"ij,jk->ik\", \"bij,bjk->bik\", \"ijk,ijk,ijk->\", \"ii->i\", \"...ij,...jk->...ik\". Without \"->\" the output contains the indices appearing exactly once, in alphabetical order.
 Einsum[{{i,j},{j,k}} -> {i,k}, t1, t2] uses arbitrary expressions as index labels.
 In the output, parentheses join indices into one, \"q,qia,qjb->(ia)(jb)\" is a matrix, and an index written twice puts the result on a diagonal, \"i->ii\". The tensors are lists, SparseArray, NumericArray, SymmetrizedArray or QuantityArray objects, with entries of any kind.
-Indices can be repeated any number of times, within a tensor and across tensors. The contraction order is optimised and each pairwise contraction is mapped to BLAS or to vectorised kernels. Options: \"Path\" (Automatic, \"Optimal\", \"Greedy\", \"Sequential\" or a list of pairs), \"BatchMethod\" (Automatic, \"Dot\", \"Vectorized\"), \"Cache\" (True), \"Operations\" -> {sum, product} (by default {Plus, Times}; {Min, Plus} gives shortest paths and ground-state energies, {Max, Times} most probable configurations).";
+Indices can be repeated any number of times, within a tensor and across tensors. The contraction order is optimised and each pairwise contraction is mapped to BLAS or to vectorised kernels. Options: \"Path\" (Automatic, \"Optimal\", \"Greedy\", \"Sequential\" or a list of pairs), \"BatchMethod\" (Automatic, \"Dot\", \"Vectorized\"), \"Cache\" (True), \"Operations\" -> {sum, product} (by default {Plus, Times}; {Min, Plus} gives the lengths of the shortest paths and ground-state energies, {Max, Times} the probability of the most probable configuration).";
 
 Summa`EinsumGradient::usage =
 "EinsumGradient[spec, k, t1, t2, \[Ellipsis]] is the derivative of Einsum[spec, t1, t2, \[Ellipsis]] with respect to the elements of the k-th tensor, the others fixed: the network with that tensor taken away. Its indices are those of the output, followed by those of the k-th tensor. An array that appears in more than one place contributes with the gradient of each place.";
@@ -71,7 +71,7 @@ Summa`EinsumClearCache::usage =
 
 Begin["`Private`"];
 
-$SummaVersion = "1.1.0";
+$SummaVersion = "1.1.1";
 
 (* ::Section:: *)
 (* Messages and error handling *)

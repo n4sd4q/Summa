@@ -4,7 +4,7 @@
 \familykeywords{Einsum,EinsumPath,EinsumFunction,EinsumGradient,EinsumDiagram,EinsumTree,EinsumClearCache,SummaUpdateCheck}
 
 \begin{document}
-\familytitle{Tensor contractions with the syntax of \texttt{numpy.einsum}}{Worked examples, from the syntax to tensor networks}{version 1.1.0 \textperiodcentered{} December 2026}
+\familytitle{Tensor contractions with the syntax of \texttt{numpy.einsum}}{Worked examples, from the syntax to tensor networks}{version 1.1.1 \textperiodcentered{} December 2026}
 
 \begin{familyabstract}
 Summa is a Wolfram Language package for tensor contractions, written with the syntax of \texttt{numpy.einsum}. A
@@ -31,7 +31,7 @@ followed by the indices of the result. An index that appears in the operands and
 \texttt{Einsum["ij,jk->ik", m, n]} is $\sum_jm_{ij}n_{jk}$, the matrix product,
 \example{first}
 \example{firstcheck}
-How it is computed, here by one call of \texttt{Dot}, is the business of the package, for this contraction and for every
+How it is computed, here by one call of \texttt{Dot}, is chosen by the package, for this contraction and for every
 one below. One operand is enough for a transpose, a trace, a diagonal and sums over rows or over all entries:
 \example{onematrix}
 Two vectors give the inner and the outer product:
@@ -55,8 +55,8 @@ Axes of size 1 are broadcast: the single row of the second operand is paired wit
 \example{broadcast}
 
 \subsection{Scalars}
-An empty subscript is a scalar operand. Any argument that is not a list or a \texttt{SparseArray}, \texttt{Sqrt[2]} or
-\texttt{a + b} as well, is a scalar:
+An empty subscript is a scalar operand. A tensor is a list, a \texttt{SparseArray}, a \texttt{NumericArray}, a
+\texttt{SymmetrizedArray} or a \texttt{QuantityArray}; any other argument, \texttt{Sqrt[2]} or \texttt{a + b} as well, is a scalar:
 \example{scalars}
 
 \subsection{Labels of any kind}
@@ -75,7 +75,7 @@ $(i,k)$ for the rows and the pair $(j,l)$ for the columns, the outer product of 
 \section{Indices repeated at will}\label{sec:repeated}
 On paper an index appears in as many factors as needed: $\sum_ix_iy_iz_i$, or a batch index $b$ that labels independent
 products and stays in the result, as in $\sum_jL_{bij}R_{bjk}$. Summa allows an index any number of times, within one tensor
-and across tensors, and this is the reason it exists. The two tools of the Wolfram Language for the job stop short of
+and across tensors. The two tools of the Wolfram Language for the job stop short of
 it. \texttt{ResourceFunction["EinsteinSummation"]} refuses an index that appears three times
 (\texttt{\{\{i\}, \{i\}, \{i\}\} -> \{\}}) and a batch index kept in the result
 (\texttt{\{\{k, a, b\}, \{k, b, c\}\} -> \{k, a, c\}}). \texttt{TensorContract} is as fast when every index joins two tensors
@@ -263,9 +263,11 @@ $H(k)=(1+0.6\cos k)\,\sigma_x+0.6\sin k\,\sigma_y+0.4\,\sigma_z$, at half fillin
 occupations $f_n(k)$ and the current $J(k)=\partial_kH(k)$ in the band basis, $J_{nm}(k)=\langle nk|J(k)|mk\rangle$, the
 Kubo formula reads
 \[
-\sigma(\omega)\propto\frac iN\sum_k\sum_{nm}J_{nm}(k)\,J_{mn}(k)\,\frac{f_n(k)-f_m(k)}{E_m(k)-E_n(k)}\,
-\frac1{\omega-[E_m(k)-E_n(k)]+i\eta}.
+\sigma(\omega)=\frac iN\sum_k\sum_{nm}J_{nm}(k)\,J_{mn}(k)\,\frac{f_n(k)-f_m(k)}{E_m(k)-E_n(k)}\,
+\frac1{\omega-[E_m(k)-E_n(k)]+i\eta}\,,
 \]
+in units $e=\hbar=1$, with the lattice constant 1. For $\eta\to0$ its real part is the formula with $1/\omega$ of the guide on the website, since
+the delta function sets $\omega=E_m-E_n$.
 The bands on $N=400$ values of $k$:
 \example{kubomodel}
 The currents in the band basis, $J_{nm}(k)=\sum_{ij}\bar u_{ni}(k)J_{ij}(k)u_{mj}(k)$, for all $k$ in one einsum, where $k$

@@ -1,6 +1,5 @@
 In numpy and in Summa an index can appear any number of times: twice in one tensor (a diagonal, a trace), once (a sum),
-in two tensors (a bond), or in three tensors and more (a hyperedge, a batch index). Indices repeated more than twice are
-the reason Summa exists: you write the formula, and the package finds how to compute it. Every block on this page runs
+in two tensors (a bond), or in three tensors and more (a hyperedge, a batch index). Every block on this page runs
 after
 
 ```mathematica
@@ -36,6 +35,19 @@ Einsum["iij->j", t]
 
 ```text
 {x[1, 1, 1] + x[2, 2, 1], x[1, 1, 2] + x[2, 2, 2]}
+```
+
+The state $\sqrt p\thinspace |1,1\rangle+\sqrt{1-p}\thinspace |2,2\rangle$ of two parts, of dimensions 2 and 3, has a 6×6 density matrix.
+`ArrayReshape` gives it the four indices of the two parts, and an index repeated is the partial trace over the second:
+
+```mathematica
+ψ = {Sqrt[p], 0, 0, 0, Sqrt[1 - p], 0};
+ρ = Einsum["i,j->ij", ψ, ψ];
+Einsum["abcb->ac", ArrayReshape[ρ, {2, 3, 2, 3}]]
+```
+
+```text
+{{p, 0}, {0, 1 - p}}
 ```
 
 ## Sums

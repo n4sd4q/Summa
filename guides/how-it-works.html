@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Summa: How it works</title>
-<meta name="description" content="What happens in a call Einsum[spec, t1, t2, ...]. The first four stages make a plan, which depends only on the einsum, the shapes of the tensors and the op">
+<meta name="description" content="Parsing, the preprocessing of each tensor, the search of the order, the kernels, execution and the cache">
+<meta property="og:title" content="Summa: How it works">
+<meta property="og:description" content="Parsing, the preprocessing of each tensor, the search of the order, the kernels, execution and the cache">
+<meta property="og:url" content="https://n4sd4q.github.io/Summa/guides/how-it-works.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://n4sd4q.github.io/Summa/Media/demo_poster.png">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjE2IiBmaWxsPSIjOEUzMDMyIi8+PHBhdGggZD0iTSA4NyAzNyBDIDgzIDIxLCA2NyAyMiwgNjUuNSA0MSBMIDYyLjUgODcgQyA2MSAxMDYsIDQ1IDEwNywgNDEgOTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4NyIgY3k9IjM4IiByPSIxMC41IiBmaWxsPSIjRkZDQkE0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSI5MCIgcj0iMTAuNSIgZmlsbD0iI0ZGQ0JBNCIvPjwvc3ZnPg==">
 <link rel="stylesheet" href="docs.css">
 </head>
@@ -292,7 +297,7 @@ First[ef["Plan"]["Pre"]]</code></pre><button type="button" data-copy>Copy</butto
 <g fill="currentColor" fill-opacity="1">
 <use xlink:href="#md3a2460e9-glyph-0-0" x="1.121" y="8.014"/>
 </g>
-</svg>:</span> it is a batch index of the steps before, and is summed in the step that brings in the last tensor that has it. The exact search (<code>"Optimal"</code>) finds the least total cost by dynamic programming over the subsets,</p>
+</svg>:</span> it is a batch index of the steps before, and is summed in the step that brings in the last tensor that has it. The exact search (<code>"Optimal"</code>) finds the least total cost by dynamic programming over the subsets (see <a href="https://doi.org/10.1103/PhysRevE.90.033315">Pfeifer, Haegeman and Verstraete, 2014</a>),</p>
 <div class="math"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="C(S)=\min_{S_1\cup S_2=S}\Big[C(S_1)+C(S_2)+\prod_{l\in K(S_1)\cup K(S_2)}d_l\Big]," style="width:23.955em;height:3.055em;" viewBox="0 0 220.98 28.178">
 <defs>
 <g>
@@ -640,7 +645,7 @@ ai,bi,ci-&gt;abc: Batch, Dot</code></pre>
 <h2 id="execution-and-the-cache"><a href="#execution-and-the-cache">Execution and the cache</a></h2>
 <p>The tensors are packed when they can be, and preprocessed; the steps run in order, and each intermediate tensor is dropped as soon as it has been used; a last <code>Transpose</code>, if needed, puts the result in the order asked. The plan is kept under the einsum, the shapes and the options <code>"Path"</code> and <code>"BatchMethod"</code>, so that the next call with the same shapes only computes; the cache keeps up to 2000 plans, starts again when full, and <code>EinsumClearCache[]</code> empties it. An <code>EinsumFunction</code> keeps its own plan.</p>
 <h2 id="how-it-is-checked"><a href="#how-it-is-checked">How it is checked</a></h2>
-<p>The tests (<code>wolfram -script Tests/RunTests.wls</code>, 738 of them) compare <code>Einsum</code> with <code>numpy.einsum</code> on 213 contractions computed in exact integer arithmetic: 63 chosen to cover every kernel, each with the optimal, the greedy and the written order and with both methods for batches, and 150 random ones. Another 21 are compared with the sum written out, in machine precision, real and complex. On 40 networks the cost of the optimal order equals the lowest one found by an exhaustive search of all the orders, and the greedy one is never cheaper.</p>
+<p>The tests (<code>wolfram -script Tests/RunTests.wls</code>) compare <code>Einsum</code> with <code>numpy.einsum</code> on 213 contractions computed in exact integer arithmetic: 63 chosen to cover every kernel, each with the optimal, the greedy and the written order and with both methods for batches, and 150 random ones. Another 21 are compared with the sum written out, in machine precision, real and complex. On 40 networks the cost of the optimal order equals the lowest one found by an exhaustive search of all the orders, and the greedy one is never cheaper.</p>
 <nav class="near" aria-label="Previous and next guide"><a class="back" href="data-and-engineering.html"><span>Previous</span>Data and engineering</a><span></span></nav>
 </main>
 </div>
@@ -655,18 +660,22 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
     if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { say('Copied'); }, select); else select();
   });
 });
-// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words
+// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words.
+// A dash is a hyphen, and the British and the American spelling are the same
 (function () {
   var field = document.getElementById('query'), list = document.getElementById('results');
   if (!field || !window.PAGES) return;
   field.parentNode.hidden = false;
+  var fold = function (t) { return t.toLowerCase().replace(/[\u2010-\u2013]/g, '-').replace(/iz/g, 'is').replace(/colour/g, 'color'); };
+  PAGES.forEach(function (e) { e.title = fold(e.t); e.words = fold(e.k); });
   function show() {
-    var words = field.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var whole = fold(field.value.trim()), words = whole.split(/\s+/).filter(Boolean);
     list.textContent = '';
     if (!words.length) return;
-    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.k.indexOf(w) >= 0; }); });
-    // those with the first word in the title come first
-    found.sort(function (a, b) { return (b.t.toLowerCase().indexOf(words[0]) >= 0) - (a.t.toLowerCase().indexOf(words[0]) >= 0); });
+    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0; }); });
+    // the title that is what was typed comes first, then those that have its first word
+    var rank = function (e) { return e.title === whole ? 2 : +(e.title.indexOf(words[0]) >= 0); };
+    found.sort(function (a, b) { return rank(b) - rank(a); });
     found.slice(0, 12).forEach(function (e) {
       var item = list.appendChild(document.createElement('li')), link = item.appendChild(document.createElement('a'));
       link.href = e.u; link.textContent = e.t;

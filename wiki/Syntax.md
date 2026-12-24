@@ -1,4 +1,4 @@
-An einsum names the indices of every tensor, as on paper. Summa reads the strings of `numpy.einsum`, with the same
+An einsum names the indices of every tensor. Summa reads the strings of `numpy.einsum`, with the same
 rules, and a list syntax whose labels can be of any kind. Every block on this page runs after
 
 ```mathematica
@@ -122,7 +122,8 @@ Einsum["ij,ij->ij", {{x, y}}, m]
 
 ## Scalars
 
-An empty subscript is a scalar. Anything that is not a list or a `SparseArray` is a scalar, also `a + b` or `Sqrt[2]`:
+An empty subscript is a scalar. A tensor is a list, a `SparseArray`, a `NumericArray`, a `SymmetrizedArray` or a `QuantityArray`; anything else is a
+scalar, also `a + b` or `Sqrt[2]`:
 
 ```mathematica
 Einsum[",i,i->", a + b, {1, 2}, {3, 4}]

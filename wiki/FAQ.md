@@ -11,6 +11,8 @@ Needs["Summa`"]
 | contract tensors | `Einsum` |
 | see the order of the contractions and its cost, before computing | `EinsumPath` |
 | contract many times with the same shapes | `EinsumFunction` |
+| differentiate with respect to a tensor | `EinsumGradient` |
+| shortest paths, ground-state energies | `Einsum` with `"Operations" -> {Min, Plus}` |
 | draw the network | `EinsumDiagram` |
 | draw the order, with the cost of every step | `EinsumTree` |
 | free the memory of the plans | `EinsumClearCache` |
@@ -52,8 +54,8 @@ A wrong einsum prints one message, and gives `$Failed`; two messages are only wa
 | Message | For example | Meaning |
 |---|---|---|
 | `Einsum::spec` | `"ij,jk->>ik"` | the einsum cannot be read: two arrows, or `.`, `-`, `>` as indices |
-| `Einsum::nargs` | `Einsum["ij,jk->ik", m]` | the einsum has another number of tensors |
-| `Einsum::rank` | `"ijk,jk->ik"` with two matrices | a tensor has another number of indices than its subscript |
+| `Einsum::nargs` | `Einsum["ij,jk->ik", m]` | the number of tensors is not that of the string |
+| `Einsum::rank` | `"ijk,jk->ik"` with two matrices | a tensor does not have as many indices as its subscript |
 | `Einsum::ellrank` | `"...ijk->..."` with a matrix | a tensor has fewer indices than its subscript outside the ellipsis |
 | `Einsum::ell` | `"...i...->"` | two ellipses in one subscript |
 | `Einsum::ellout` | `"...i->i"` with a matrix | the ellipsis stands for indices, so the result must have `...` |
@@ -122,3 +124,8 @@ computing (`"LargestIntermediate"`, in entries). See [Orders and costs](Orders-a
 
 As described in [`CITATION.cff`](https://github.com/n4sd4q/Summa/blob/main/CITATION.cff); GitHub's "Cite this
 repository" button gives the BibTeX.
+
+## Where do I report a problem?
+
+Problems, questions and suggestions are welcome as [issues](https://github.com/n4sd4q/Summa/issues), with `$SummaVersion`,
+`$Version` and a short input that shows the problem.

@@ -5,7 +5,7 @@
   \noindent\begin{minipage}[t]{\linewidth}\leftskip=1.2em #2\end{minipage}\par}
 
 \begin{document}
-\familytitle{Reference manual}{Every function, option and convention, with an example computed by the package}{version 1.1.0 \textperiodcentered{} December 2026}
+\familytitle{Reference manual}{Every function, option and convention, with an example computed by the package}{version 1.1.1 \textperiodcentered{} December 2026}
 
 {\small\tableofcontents}
 
@@ -14,7 +14,7 @@ Summa is a paclet. Install the paclet of the latest \href{https://github.com/n4s
 it in every session; the guided tour comes with the paclet:
 \begin{tcblisting}{listing only, family input,
   listing options={language=WL, basicstyle=\ttfamily\fontsize{7.5pt}{9.6pt}\selectfont}}
-PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.0/Summa-1.1.0.paclet"]
+PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.1/Summa-1.1.1.paclet"]
 Needs["Summa`"]
 NotebookOpen[PacletObject["Summa"]["AssetLocation", "Examples"]]
 \end{tcblisting}
@@ -48,7 +48,8 @@ The test suite runs with \texttt{wolfram -script Tests/RunTests.wls}.
   or \texttt{\textbackslash[Rule]}. In the list syntax a subscript is a list, and an index is any expression.
 \item \textbf{Summation.} An index that appears in the operands and not in the output is summed over; an index of the output
   is kept. An index can appear any number of times, within one operand (diagonals and traces) and across operands (batch
-  indices and hyperedges). An index of the output cannot repeat, as in numpy.
+  indices and hyperedges). An index written twice in the
+  output puts the result on a diagonal (in numpy it is an error).
 \item \textbf{Implicit output.} Without the arrow, the output has the indices that appear exactly once, sorted: by character
   code in a string specification (upper case before lower case), in canonical order (\texttt{Sort}) in the list syntax;
   the indices of the ellipsis come first.
@@ -57,8 +58,8 @@ The test suite runs with \texttt{wolfram -script Tests/RunTests.wls}.
   such axes, an explicit output must contain \texttt{...}.
 \item \textbf{Dimensions.} An index has one dimension in all its places; an axis of size 1 is broadcast against a larger
   one. The places of an index repeated within one operand must have the same dimension.
-\item \textbf{Operands.} A tensor is a rectangular list (packed or not) or a \texttt{SparseArray}; any other argument,
-  \texttt{Sqrt[2]} or \texttt{a + b} included, is a scalar, with the empty subscript. Entries can be numbers of any kind or
+\item \textbf{Operands.} A tensor is a rectangular list (packed or not), a \texttt{SparseArray}, a \texttt{NumericArray}, a
+  \texttt{SymmetrizedArray} or a \texttt{QuantityArray}; any other argument, \texttt{Sqrt[2]} or \texttt{a + b} included, is a scalar, with the empty subscript. Entries can be numbers of any kind or
   symbolic expressions. A result with no index is a scalar.
 \item \textbf{Paths.} A contraction path is a list of pairs in the linear format of numpy and opt\_einsum, 1-based: each pair
   gives the positions of two tensors in the current list, which are removed; their result is appended at the end.
@@ -96,10 +97,11 @@ string form written as a rule. The order of the contractions is chosen, each pai
  complete path of your own (linear format, 1-based) \\
 \opt{BatchMethod} & \texttt{Automatic} & the kernel of a batched contraction: \texttt{Automatic} (a cost model), \opt{Dot} (a
  loop of \texttt{Dot}) or \opt{Vectorized} (products of vectors as long as the batch) \\
-\opt{Cache} & \texttt{True} & \texttt{False}: the plan is made again and not kept \\ \bottomrule\end{tabularx}}
+\opt{Cache} & \texttt{True} & \texttt{False}: the plan is made again and not kept \\
+\opt{Operations} & \texttt{\{Plus, Times\}} & the sum and the product (see \emph{Other operations}) \\ \bottomrule\end{tabularx}}
 
 \smallskip
-The result does not depend on the options, only the time to get it:
+The result does not depend on the first three options, only the time to get it:
 \example{optpath}
 \example{optbatch}
 \example{optcache}
@@ -110,16 +112,17 @@ An unknown option gives a message and is ignored:
 \example{outputforms}
 
 \paragraph{Other operations} \opt{Operations}\texttt{ -> \{sum, product\}} replaces the sum and the product, \texttt{\{Plus, Times\}} by
-default, with the same order of the contractions. With \texttt{\{Min, Plus\}} a product of matrices of distances gives the shortest paths, and the
-network of a partition function gives the energy of the ground state; with \texttt{\{Max, Times\}} the network of a probability gives the most
-probable configuration. The calculation is element by element, without BLAS, and needs the memory of all the indices of a step.
+default, with the same order of the contractions. With \texttt{\{Min, Plus\}} a product of matrices of distances gives the lengths of the shortest paths, and the
+network of a partition function gives the energy of the ground state; with \texttt{\{Max, Times\}} the network of a probability gives the
+probability of the most probable configuration. The calculation is element by element, without BLAS, and needs the memory of all the indices of a step.
 \example{operations}
 
 \section{EinsumGradient}
 \fn{EinsumGradient[spec, k, t1, t2, \dots]} is the derivative of the result with respect to the elements of the $k$-th tensor, with the others
 fixed: the network with that tensor taken away. Its indices are those of the output followed by those of the tensor. When the same array is given in
 more than one place, its derivative is the sum of the gradients of the places. The sweeps of a variational or of an alternating-least-squares
-algorithm, the environment of a tensor in a network and the sensitivities of an energy are gradients of this kind.
+algorithm, the environment of a tensor in a network and the sensitivities of an energy are gradients of this kind. The derivative of a bilinear
+form with respect to its matrix, and that of the sum of the squares of a matrix with respect to the first of its two places, half of the total:
 \example{gradient}
 
 \section{EinsumPath}
@@ -296,7 +299,6 @@ computation goes on.
 
 \section{Limitations}
 \begin{itemize}
-\item An index cannot repeat in the output (\texttt{"i->ii"} is not allowed, as in numpy).
 \item The exact search of the path is exponential in the number of tensors: beyond 8 tensors the default is the cheaper of
   \opt{Greedy} and \opt{Sequential}, and \opt{Optimal} is accepted up to 14.
 \item A \texttt{SparseArray} stays sparse only in the steps that are matrix products.
@@ -309,7 +311,7 @@ If you use Summa in published work, please cite it as described in \texttt{CITAT
 @software{Summa,
   author  = {Africani, Nazzareno},
   title   = {Summa: Einstein summation (einsum) for the Wolfram Language},
-  version = {1.1.0},
+  version = {1.1.1},
   year    = {2026},
   url     = {https://github.com/n4sd4q/Summa}
 }

@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Summa: Data and engineering</title>
-<meta name="description" content="Seven calculations from statistics, engineering and chemistry, each with its formula and the einsum that computes it. The string of an einsum gives the ind">
+<meta name="description" content="Gaussian mixtures, Bayesian networks, finite elements, polycrystals, shortest paths, the factors of a tensor, a molecule">
+<meta property="og:title" content="Summa: Data and engineering">
+<meta property="og:description" content="Gaussian mixtures, Bayesian networks, finite elements, polycrystals, shortest paths, the factors of a tensor, a molecule">
+<meta property="og:url" content="https://n4sd4q.github.io/Summa/guides/data-and-engineering.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://n4sd4q.github.io/Summa/Media/demo_poster.png">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjE2IiBmaWxsPSIjOEUzMDMyIi8+PHBhdGggZD0iTSA4NyAzNyBDIDgzIDIxLCA2NyAyMiwgNjUuNSA0MSBMIDYyLjUgODcgQyA2MSAxMDYsIDQ1IDEwNywgNDEgOTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4NyIgY3k9IjM4IiByPSIxMC41IiBmaWxsPSIjRkZDQkE0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSI5MCIgcj0iMTAuNSIgZmlsbD0iI0ZGQ0JBNCIvPjwvc3ZnPg==">
 <link rel="stylesheet" href="docs.css">
 </head>
@@ -293,7 +298,7 @@
 <use xlink:href="#m7e3a00712-glyph-0-0" x="1.121" y="5.813"/>
 </g>
 </svg></span> is close to 1 the second row is much farther than the first: it goes against the correlation.</p>
-<p>A Gaussian mixture describes points that come from several groups, when the group of each point is not known. The EM algorithm (<a href="https://doi.org/10.1111/j.2517-6161.1977.tb01600.x">Dempster, Laird and Rubin 1977</a>) repeats two steps. The first computes the probability <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="r_{nk}" style="width:1.456em;height:0.900em;vertical-align:-0.316em;margin:0 -0.10em" viewBox="0 0 14.503 8.966">
+<p>A Gaussian mixture describes points that come from several groups, when the group of each point is not known. The EM algorithm (<a href="https://doi.org/10.1111/j.2517-6161.1977.tb01600.x">Dempster, Laird and Rubin 1977</a>) repeats two steps. The first (E step) computes the probability <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="r_{nk}" style="width:1.456em;height:0.900em;vertical-align:-0.316em;margin:0 -0.10em" viewBox="0 0 14.503 8.966">
 <defs>
 <g>
 <g id="m091b6be38-glyph-0-0">
@@ -473,7 +478,7 @@
 <g fill="currentColor" fill-opacity="1">
 <use xlink:href="#m304ea2ecb-glyph-1-1" x="10.3521" y="7.898"/>
 </g>
-</svg></span> the squared distance from its mean. The second computes <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="w_k=N_k/N" style="width:5.441em;height:1.145em;vertical-align:-0.316em;margin:0 -0.10em" viewBox="0 0 54.207 11.407">
+</svg></span> the squared distance from its mean. The second (M step) computes <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="w_k=N_k/N" style="width:5.441em;height:1.145em;vertical-align:-0.316em;margin:0 -0.10em" viewBox="0 0 54.207 11.407">
 <defs>
 <g>
 <g id="mc6c54b834-glyph-0-0">
@@ -1506,6 +1511,7 @@ First[Expand[Einsum["q,qik,akbl,qjl-&gt;(ia)(jb)", w, grad, c, grad]]]</code></p
 </g>
 </svg></div>
 <p>The parentheses in <code>(ia)(jb)</code> join the node and the component into one index of an 8 × 8 matrix. Its first row contains the eight numbers in the code of <a href="https://doi.org/10.1007/s001580050176">Sigmund (2001)</a> for topology optimisation.</p>
+<p>In a mesh of distorted elements every element <i>e</i> has its own gradients, and its weights contain the determinant of the Jacobian: with these two arrays, <code>Einsum["eq,eqik,akbl,eqjl-&gt;e(ia)(jb)", w, grad, c, grad]</code> gives the matrices of all the elements.</p>
 <p>A plate is made of many elements. In the array <code>place</code>, the entry <code>e</code>, <code>i</code>, <code>n</code> is 1 when the corner <code>i</code> of the element <code>e</code> is the node <code>n</code> of the plate, and 0 otherwise. The matrix of the plate is the sum over the elements, again with grouped indices; the left side is held, and a force in the plane pulls down the middle of the right side. The picture is redder where the elastic energy of the element is larger, near the support and along the two edges:</p>
 <div class="code"><pre><code>nodes = Tuples[{Range[0, 12], Range[0, 4]}];
 corners = Table[e + i, {e, Tuples[{Range[0, 11], Range[0, 3]}]}, {i, {{0, 0}, {1, 0}, {1, 1}, {0, 1}}}];
@@ -3696,18 +3702,22 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
     if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { say('Copied'); }, select); else select();
   });
 });
-// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words
+// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words.
+// A dash is a hyphen, and the British and the American spelling are the same
 (function () {
   var field = document.getElementById('query'), list = document.getElementById('results');
   if (!field || !window.PAGES) return;
   field.parentNode.hidden = false;
+  var fold = function (t) { return t.toLowerCase().replace(/[\u2010-\u2013]/g, '-').replace(/iz/g, 'is').replace(/colour/g, 'color'); };
+  PAGES.forEach(function (e) { e.title = fold(e.t); e.words = fold(e.k); });
   function show() {
-    var words = field.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var whole = fold(field.value.trim()), words = whole.split(/\s+/).filter(Boolean);
     list.textContent = '';
     if (!words.length) return;
-    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.k.indexOf(w) >= 0; }); });
-    // those with the first word in the title come first
-    found.sort(function (a, b) { return (b.t.toLowerCase().indexOf(words[0]) >= 0) - (a.t.toLowerCase().indexOf(words[0]) >= 0); });
+    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0; }); });
+    // the title that is what was typed comes first, then those that have its first word
+    var rank = function (e) { return e.title === whole ? 2 : +(e.title.indexOf(words[0]) >= 0); };
+    found.sort(function (a, b) { return rank(b) - rank(a); });
     found.slice(0, 12).forEach(function (e) {
       var item = list.appendChild(document.createElement('li')), link = item.appendChild(document.createElement('a'));
       link.href = e.u; link.textContent = e.t;
