@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="404pt" height="197pt" viewBox="0 0 404 197">
-<style>svg { color: #1f2328; } .accent-stroke { stroke: #8E3032; } .accent-fill { fill: #8E3032; } @media (prefers-color-scheme: dark) { svg { color: #e6edf3; } .accent-stroke { stroke: #FFCBA4; } .accent-fill { fill: #FFCBA4; } }</style>
+<style>svg { color: #1f2328; } .accent-stroke { stroke: #8E3032; } .accent-fill { fill: #8E3032; } .paper-stroke { stroke: #ffffff; } .paper-fill { fill: #ffffff; } @media (prefers-color-scheme: dark) { svg { color: #e6edf3; } .accent-stroke { stroke: #FFCBA4; } .accent-fill { fill: #FFCBA4; } .paper-stroke { stroke: #0d1117; } .paper-fill { fill: #0d1117; } }</style>
 <defs>
 <g>
 <g id="glyph-0-0">

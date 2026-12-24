@@ -2,7 +2,7 @@
 # Checks that every command of the documents gives what the documents show, in fresh kernels:
 #  - the showcase and the manual: their examples are run again and every output must equal the one in examples/;
 #  - the guided tour Examples.wl runs as a script without messages;
-#  - the opening and the first example of the README and every page of the wiki give what they show after each block
+#  - the opening and the examples of the README and every page of the wiki give what they show after each block
 #    (Development/check_markdown.wl), three pages at a time: a kernel for each, all together, would fill the memory
 #    of a small computer;
 #  - the website is up to date with its sources (Development/make_site.py --check).
@@ -17,7 +17,7 @@ for doc in Showcase Documentation; do
 done
 wolfram -script Examples.wl > $tmp/tour.log 2>&1 &
 { wolfram -script Development/check_markdown.wl README.md opening > $tmp/readme.log 2>&1 &&
-  wolfram -script Development/check_markdown.wl README.md "A first example" >> $tmp/readme.log 2>&1; echo $? > $tmp/readme.status; } &
+  wolfram -script Development/check_markdown.wl README.md Examples >> $tmp/readme.log 2>&1; echo $? > $tmp/readme.status; } &
 wait
 for doc in Showcase Documentation; do
   n=$(ls $doc/examples | wc -l)

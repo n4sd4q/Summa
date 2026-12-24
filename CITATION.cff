@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use Summa in published work, please cite it as below."
-title: "Summa: fast Einstein summation (einsum) for the Wolfram Language"
+title: "Summa: Einstein summation (einsum) for the Wolfram Language"
 authors:
   - family-names: Africani
     given-names: Nazzareno

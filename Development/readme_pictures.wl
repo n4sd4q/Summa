@@ -1,4 +1,4 @@
-(* Runs the code blocks of README.md, the opening and "A first example", in order and in one kernel with the paclet of this
+(* Runs the code blocks of README.md, the opening and the examples, in order and in one kernel with the paclet of this
    repository, and exports the result of every block followed by a picture <img src="Documentation/readme_NAME.svg" ...> as
    NAME.pdf in the folder OUT; readme_pictures.py calls it and makes the SVGs. The plots take the type and the colour of the
    pages from the options set here, so that the code of the README stays as short as one writes it. *)
@@ -16,12 +16,13 @@ Scan[Function[f, SetOptions[f, familyStyle]], {ListLinePlot, ListPlot, Plot, Lis
 
 readme = Import[FileNameJoin[{root, "README.md"}], "Text", CharacterEncoding -> "UTF8"];
 opening = First[StringSplit[readme, "\n## ", 2]];
-example = First[StringCases[readme, "\n## A first example\n" ~~ x : Shortest[___] ~~ "\n## " :> x], ""];
+example = First[StringCases[readme, "\n## Examples\n" ~~ x : Shortest[___] ~~ "\n## " :> x], ""];
 (* {code, the picture that follows it or None} for every block *)
 blocks = Function[piece, With[{parts = StringSplit[piece, "```", 2]},
      {First[parts], First[StringCases[Last[parts], StartOfString ~~ Whitespace ~~ ("" | ("<p" ~~ Shortest[___] ~~ ">")) ~~ "<img" ~~ Shortest[___] ~~
           "src=\"Documentation/readme_" ~~ name : Shortest[___] ~~ ".svg\"" :> name], None]}]] /@
-    Join[Rest[StringSplit[opening, "```mathematica\n"]], Rest[StringSplit[example, "```mathematica\n"]]];
+    (* without the blocks whose arrays are given by a comment <!-- with: ... --> (check_markdown.wl): they have no picture *)
+    Join @@ (Rest[StringSplit[StringReplace[#, RegularExpression["<!-- with: [^\n]*-->\\s*```mathematica\n"] -> "```"], "```mathematica\n"]] & /@ {opening, example});
 only = Environment["ONLY"];
 (* a pure function, so that the names of the README's code meet no variable of this script *)
 Scan[Function[{block$}, With[{result$ = ToExpression[First[block$]], name$ = Last[block$]},

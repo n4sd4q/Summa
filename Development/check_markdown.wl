@@ -3,8 +3,9 @@
    formula $$...$$ is compared with TeXForm of the result (written as GitHub needs it: \\{ for \{), a ```math block (formulas
    on several lines, matrices: GitHub leaves its backslashes alone) with TeXForm as it is, a ```text block with the result as a
    terminal prints it (ToString); a block followed by none of them shows no output (a picture, a definition). A block after
-   the line <!-- not run --> is skipped (installation lines, paths). A block that prints a message fails.
-     wolfram -script Development/check_markdown.wl README.md "A first example"   the blocks of one section (## title)
+   the line <!-- not run --> is skipped (installation lines, paths); a line <!-- with: CODE --> before a block gives the arrays
+   that the block names without defining them. A block that prints a message fails.
+     wolfram -script Development/check_markdown.wl README.md Examples            the blocks of one section (## title)
      wolfram -script Development/check_markdown.wl README.md opening              those before the first section
      wolfram -script Development/check_markdown.wl wiki/NAME.md                    the whole page
      ... --fill   writes the outputs where the page has "?" in place of the formula or of the text, then checks *)
@@ -26,6 +27,7 @@ Do[If[pieces[[k]] === "\[Bullet]BLOCK\[Bullet]",
    With[{body = pieces[[k + 1]], before = If[k > 1, pieces[[k - 1]], ""]},
     With[{code = First[StringSplit[body, "```", 2]], after = Last[StringSplit[body, "```", 2]]},
      AppendTo[blocks, <|"Code" -> code, "Skip" -> StringEndsQ[StringTrim[before], "<!-- not run -->"],
+       "With" -> First[StringCases[before, "<!-- with: " ~~ s : Shortest[__] ~~ " -->" ~~ Whitespace ~~ EndOfString :> s], None],
        "Formula" -> First[StringCases[after, StartOfString ~~ Whitespace ~~ "$$" ~~ f : Shortest[__] ~~ "$$" :> f], None],
        "Math" -> First[StringCases[after, StartOfString ~~ Whitespace ~~ "```math\n" ~~ t : Shortest[___] ~~ "```" :> t], None],
        "Text" -> First[StringCases[after, StartOfString ~~ Whitespace ~~ "```text\n" ~~ t : Shortest[___] ~~ "```" :> t], None]|>]]]],
@@ -35,6 +37,7 @@ put[code_, kind_, got_] := (filled = StringReplace[filled, code <> "```\n\n" <> 
      code <> "```\n\n" <> kind <> got <> If[kind === "$$", "$$", "\n```"], 1]);
 Do[With[{b = blocks[[n]]},
    If[b["Skip"], Continue[]];
+   If[StringQ[b["With"]], ToExpression[b["With"]]];
    Module[{res = Check[ToExpression[b["Code"]], $Failed], got},
     Which[
      res === $Failed, fail++; Print["FAIL ", FileNameTake[file], " block ", n, ": messages"],
