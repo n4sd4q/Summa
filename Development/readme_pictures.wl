@@ -16,7 +16,7 @@ Scan[Function[f, SetOptions[f, familyStyle]], {ListLinePlot, ListPlot, Plot, Lis
 
 readme = Import[FileNameJoin[{root, "README.md"}], "Text", CharacterEncoding -> "UTF8"];
 opening = First[StringSplit[readme, "\n## ", 2]];
-example = First[StringCases[readme, "\n## Examples\n" ~~ x : Shortest[___] ~~ "\n## " :> x], ""];
+example = First[StringCases[readme, "\n## A first example\n" ~~ x : Shortest[___] ~~ "\n## " :> x], ""];
 (* {code, the picture that follows it or None} for every block *)
 blocks = Function[piece, With[{parts = StringSplit[piece, "```", 2]},
      {First[parts], First[StringCases[Last[parts], StartOfString ~~ Whitespace ~~ ("" | ("<p" ~~ Shortest[___] ~~ ">")) ~~ "<img" ~~ Shortest[___] ~~

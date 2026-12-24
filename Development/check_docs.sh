@@ -17,7 +17,7 @@ for doc in Showcase Documentation; do
 done
 wolfram -script Examples.wl > $tmp/tour.log 2>&1 &
 { wolfram -script Development/check_markdown.wl README.md opening > $tmp/readme.log 2>&1 &&
-  wolfram -script Development/check_markdown.wl README.md Examples >> $tmp/readme.log 2>&1; echo $? > $tmp/readme.status; } &
+  wolfram -script Development/check_markdown.wl README.md "A first example" >> $tmp/readme.log 2>&1; echo $? > $tmp/readme.status; } &
 wait
 for doc in Showcase Documentation; do
   n=$(ls $doc/examples | wc -l)
