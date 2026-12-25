@@ -49,7 +49,7 @@ Dimensions[vb]
 
 ## The Kubo formula
 
-At zero temperature, with the lower band filled ($f_1=1$, $f_2=0$), the absorptive part of the optical conductivity is
+At zero temperature, with the lower band filled ($f_1=1$, $f_2=0$), the absorptive part of the optical conductivity is, for each spin,
 
 $$\mathrm{Re}\thinspace\sigma(\omega)=\frac{\pi}{N\omega}\sum_{k,n,m}(f_n-f_m)\thinspace v_{nm}(k)\thinspace v_{mn}(k)\thinspace\delta\big(\omega-E_m(k)+E_n(k)\big).$$
 

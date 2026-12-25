@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/n4sd4q/Summa/releases/latest"><img src="https://img.shields.io/github/v/release/n4sd4q/Summa?label=release&color=8E3032" alt="latest release"></a>
   <img src="https://img.shields.io/badge/Mathematica-12.1%2B-8E3032" alt="Mathematica 12.1 or later">
-  <a href="Tests/RunTests.txt"><img src="https://img.shields.io/badge/tests-755%20passed-2E7D32" alt="755 tests passed"></a>
+  <a href="Tests/RunTests.txt"><img src="https://img.shields.io/badge/tests-759%20passed-2E7D32" alt="759 tests passed"></a>
   <a href="https://github.com/n4sd4q/Summa/actions/workflows/consistency.yml"><img src="https://github.com/n4sd4q/Summa/actions/workflows/consistency.yml/badge.svg" alt="consistency check"></a>
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-8E3032" alt="GNU GPL v3 or later">
 </p>
@@ -41,7 +41,7 @@ with exact or symbolic entries the same line gives a closed form. The network an
 Mathematica 12.1 or later is needed, and nothing else. Install the paclet of the latest [release](https://github.com/n4sd4q/Summa/releases) once:
 
 ```mathematica
-PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.2/Summa-1.1.2.paclet"]
+PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.3/Summa-1.1.3.paclet"]
 ```
 
 and load it in every session:

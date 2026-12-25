@@ -3,6 +3,11 @@
 The versions are MAJOR.MINOR.PATCH (semantic versioning): a major version may change the results of code written for the
 previous one, a minor version only adds, a patch fixes. Changes to the documents alone need no release.
 
+## 1.1.3 (2026-12-25)
+
+- Fixed: `EinsumFunction[...]["Tree"]` and `["Diagram"]` drew the automatic order also when the function had been made with a `"Path"` of its own. They show the order that the function follows.
+- Documents: corrections from a reader (what the largest intermediate counts, the conditions of some formulas).
+
 ## 1.1.2 (2026-12-25)
 
 - The logo is the long s of a sum, with an index at each end, also in the message shown at loading and in the documents.

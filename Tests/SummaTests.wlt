@@ -728,6 +728,14 @@ With[{ef = EinsumFunction["bij,bjk->bik", {{4, 3, 2}, {4, 2, 5}}], x = RandomRea
   VerificationTest[ef[y, x], $Failed, {Einsum::mismatch}, TestID -> "einsumfunction-mismatch"];
   VerificationTest[ef["Path"], {{1, 2}}, TestID -> "einsumfunction-path"];
   VerificationTest[!FreeQ[ToBoxes[ef], s_String /; StringContainsQ[s, "Spec"]], True, TestID -> "einsumfunction-summarybox"]];
+(* the drawings of a compiled einsum show its own order, also one that was given *)
+With[{spec = "ij,jk,kl->il", dims = {{1000, 10}, {10, 1000}, {1000, 10}}},
+  With[{given = EinsumFunction[spec, dims, "Path" -> "Sequential"], chosen = EinsumFunction[spec, dims]},
+    VerificationTest[chosen["Tree"] === EinsumTree[spec, dims], True, TestID -> "einsumfunction-tree"];
+    VerificationTest[given["Tree"] === EinsumTree[spec, dims, "Path" -> "Sequential"] && given["Tree"] =!= chosen["Tree"], True, TestID -> "einsumfunction-tree of a given path"];
+    VerificationTest[given["Diagram"] === EinsumDiagram[spec, dims, "Path" -> "Sequential", "ShowPath" -> True] && given["Diagram"] =!= chosen["Diagram"], True,
+      TestID -> "einsumfunction-diagram of a given path"]]];
+VerificationTest[Head[EinsumFunction["ii", {{3, 3}}][#]] & /@ {"Tree", "Diagram"}, {Graphics, Graphics}, TestID -> "einsumfunction-drawings of one tensor"]
 VerificationTest[EinsumClearCache[]; Einsum["ij,jk->ik", {{1}}, {{2}}], {{2}}, TestID -> "clear-cache"]
 
 (* ::Section:: *)

@@ -125,7 +125,7 @@ EinsumTree["ij,jk,kl,lm->im", {{1000, 10}, {10, 1000}, {1000, 10}, {10, 1000}}]
 <p align="center"><img src="images/tree.png" width="693" alt="The contraction tree of ij,jk,kl,lm->im: B and C first (summing k), then A (summing j), then D (summing l), with 10^5, 10^5 and 10^7 flops"></p>
 
 Without dimensions, `EinsumTree[spec]` gives every index the dimension 8 (the option `"DefaultDimension"`) and shows no
-flops. `EinsumFunction[...]["Tree"]` is the tree of a compiled einsum.
+flops. `EinsumFunction[...]["Tree"]` is the tree of a compiled einsum, in the order that it follows.
 
 ## Large networks
 

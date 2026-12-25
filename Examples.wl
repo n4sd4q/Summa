@@ -25,7 +25,7 @@ With[{folder = Quiet[If[$InputFileName =!= "", DirectoryName[$InputFileName], No
 Needs["Summa`"];
 
 $SummaVersion
-(* the version of the package, e.g. "1.1.2" *)
+(* the version of the package, e.g. "1.1.3" *)
 
 (* ::Section:: *)
 (*1. The indices*)
@@ -131,7 +131,7 @@ Lookup[EinsumPath[mps, dims, "Path" -> #], "Flops"] & /@ {"Optimal", "Greedy", "
 (*6. Fast kernels*)
 
 (* ::Text:: *)
-(*Each pairwise step runs on BLAS Dot, on a batched kernel or on broadcasting, after as few transposes as possible. The reconstruction of a 40 x 40 x 40 tensor from its CP decomposition, against the same sum written out:*)
+(*Each pairwise step runs on BLAS Dot, on a batched kernel or on broadcasting, with its operands arranged to transpose as little data as possible. The reconstruction of a 40 x 40 x 40 tensor from its CP decomposition, against the same sum written out:*)
 
 SeedRandom[3]; {u, v, w} = RandomReal[1, {3, 40, 8}];
 cp = Einsum["ai,bi,ci->abc", u, v, w];

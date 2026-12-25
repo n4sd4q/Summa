@@ -2,7 +2,7 @@
 
 (* :Title: Einsum *)
 (* :Context: Summa` *)
-(* :Package Version: 1.1.2 *)
+(* :Package Version: 1.1.3 *)
 (* :Mathematica Version: 12.1 *)
 (* :Summary:
      Einstein summation (einsum) for the Wolfram Language.
@@ -71,7 +71,7 @@ Summa`EinsumClearCache::usage =
 
 Begin["`Private`"];
 
-$SummaVersion = "1.1.2";
+$SummaVersion = "1.1.3";
 
 (* ::Section:: *)
 (* Messages and error handling *)
@@ -765,13 +765,20 @@ EinsumFunction[spec : (_String | _Rule | _List), shapes_?shapeListQ, opts : Opti
   EinsumFunction[<|"Plan" -> makePlan[spec, shapes, OptionValue["Path"], OptionValue["BatchMethod"]]|>],
   $einsumTag];
 
+(* the drawings of a compiled einsum show its own plan, also when its order was given with "Path": the plan takes the place
+   of the path (planToDraw), with its value, because EinsumDiagram and EinsumTree hold their arguments *)
+drawPlan[draw_, plan_Association, opts___Rule] := With[{shapes = plan["Shapes"], own = compiledPlan[plan]},
+  draw[plan["Spec"], shapes, "Path" -> own, opts]];
+planToDraw[_, _, compiledPlan[plan_Association]] := plan;
+planToDraw[spec_, shapes_List, path_] := makePlan[spec, shapes, path, Automatic];
+
 EinsumFunction[a_Association]["Properties"] :=
   {"Spec", "Shapes", "Path", "Method", "Flops", "NaiveFlops", "Speedup", "LargestIntermediate",
    "Contractions", "Diagram", "Tree", "Plan"};
 EinsumFunction[a_Association]["Plan"] := a["Plan"];
 EinsumFunction[a_Association]["Shapes"] := a["Plan"]["Shapes"];
-EinsumFunction[a_Association]["Diagram"] := Summa`EinsumDiagram[a["Plan"]["Spec"], a["Plan"]["Shapes"], "ShowPath" -> True];
-EinsumFunction[a_Association]["Tree"] := Summa`EinsumTree[a["Plan"]["Spec"], a["Plan"]["Shapes"]];
+EinsumFunction[a_Association]["Diagram"] := drawPlan[Summa`EinsumDiagram, a["Plan"], "ShowPath" -> True];
+EinsumFunction[a_Association]["Tree"] := drawPlan[Summa`EinsumTree, a["Plan"]];
 EinsumFunction[a_Association][prop : ("Spec" | "Path" | "Method" | "Flops" | "NaiveFlops" | "Speedup" |
     "LargestIntermediate" | "Contractions")] := pathReport[a["Plan"]][prop];
 EinsumFunction[a_Association][ts___] := Catch[
@@ -1148,8 +1155,8 @@ diagramMain[spec_, vals_List, symNames_List, opts_List] := Module[
   tnames = tensorNames[o["TensorNames"], symNames, shapesMode, nop];
   tcols = nameColors[tnames];
   If[TrueQ[o["ShowPath"]] || TrueQ[o["Steps"]],
-    plan = makePlan[spec,
-      If[shapes === None, ConstantArray[o["DefaultDimension"], #] & /@ specRanks[parsed], shapes], o["Path"], Automatic];
+    plan = planToDraw[spec,
+      If[shapes === None, ConstantArray[o["DefaultDimension"], #] & /@ specRanks[parsed], shapes], o["Path"]];
     badges = Association @@ Flatten[Table[(# -> j) & /@ plan["Steps"][[j]]["Contracted"], {j, Length[plan["Steps"]]}]]];
   info = labelInfo[ids, out, Length[names]];
   {hyper, edges} = layoutGraph[info, nop];
@@ -1209,8 +1216,8 @@ treeMain[spec_, vals_List, symNames_List, opts_List] := Module[{o, parsed, nop, 
   o[name_] := OptionValue[EinsumTree, opts, name];
   parsed = parseSpec[spec]; nop = Length[parsed["Terms"]];
   {shapes, shapesMode} = argsToShapes[vals, nop];
-  plan = makePlan[spec,
-    If[shapes === None, ConstantArray[o["DefaultDimension"], #] & /@ specRanks[parsed], shapes], o["Path"], Automatic];
+  plan = planToDraw[spec,
+    If[shapes === None, ConstantArray[o["DefaultDimension"], #] & /@ specRanks[parsed], shapes], o["Path"]];
   tnames = tensorNames[o["TensorNames"], symNames, shapesMode, nop];
   treeGraphics[plan, tnames, nameColors[tnames], shapes =!= None, o[ImageSize], o[Background]]
 ];

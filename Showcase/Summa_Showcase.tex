@@ -4,7 +4,7 @@
 \familykeywords{Einsum,EinsumPath,EinsumFunction,EinsumGradient,EinsumDiagram,EinsumTree,EinsumClearCache,SummaUpdateCheck}
 
 \begin{document}
-\familytitle{Tensor contractions with the syntax of \texttt{numpy.einsum}}{Worked examples, from the syntax to tensor networks}{version 1.1.2 \textperiodcentered{} December 2026}
+\familytitle{Tensor contractions with the syntax of \texttt{numpy.einsum}}{Worked examples, from the syntax to tensor networks}{version 1.1.3 \textperiodcentered{} December 2026}
 
 \begin{familyabstract}
 Summa is a Wolfram Language package for tensor contractions, written with the syntax of \texttt{numpy.einsum}. A
@@ -122,7 +122,7 @@ dimensions). For the product of three matrices, $1000\times10$, $10\times1000$ a
 tensors in the current list; they are removed, and their result is appended at the end. Here $B$ and $C$ go first,
 then $A$ with their product. The cost of a step is the number of terms of its sum, the product of the dimensions of all its
 indices; \opt{Flops} is the total, \opt{NaiveFlops} the cost of the sum written out over all the indices at once,
-\opt{Speedup} their ratio and \opt{LargestIntermediate} the size of the largest tensor built on the way. Taking $A$ times
+\opt{Speedup} their ratio and \opt{LargestIntermediate} the size of the largest tensor built on the way, the result included. Taking $A$ times
 $B$ first costs a hundred times more, and builds a $1000\times1000$ intermediate:
 \example{chainbad}
 
@@ -260,8 +260,8 @@ its value on the infinite chain, $\frac43(-\frac13)^r$, that is $-\frac49$, $\fr
 \subsection{A Kubo formula}
 The optical conductivity of a two-band chain, the Rice--Mele model~\cite{RM82}
 $H(k)=(1+0.6\cos k)\,\sigma_x+0.6\sin k\,\sigma_y+0.4\,\sigma_z$, at half filling. With the band energies $E_n(k)$, the
-occupations $f_n(k)$ and the current $J(k)=\partial_kH(k)$ in the band basis, $J_{nm}(k)=\langle nk|J(k)|mk\rangle$, the
-Kubo formula reads
+occupations $f_n(k)$ and the current $J(k)=\partial_kH(k)$ (for two orbitals at the same point of the cell) in the band basis, $J_{nm}(k)=\langle nk|J(k)|mk\rangle$, the
+Kubo formula reads, for each spin,
 \[
 \sigma(\omega)=\frac iN\sum_k\sum_{nm}J_{nm}(k)\,J_{mn}(k)\,\frac{f_n(k)-f_m(k)}{E_m(k)-E_n(k)}\,
 \frac1{\omega-[E_m(k)-E_n(k)]+i\eta}\,,

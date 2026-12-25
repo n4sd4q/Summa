@@ -23,13 +23,13 @@
 <h1>Installation</h1>
 <h2 id="installing"><a href="#installing">Installing</a></h2>
 <p>Summa needs Mathematica 12.1 or later and nothing else. Install the paclet of the latest <a href="https://github.com/n4sd4q/Summa/releases">release</a> once:</p>
-<div class="code"><pre><code>PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.2/Summa-1.1.2.paclet"]</code></pre><button type="button" data-copy>Copy</button></div>
+<div class="code"><pre><code>PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.3/Summa-1.1.3.paclet"]</code></pre><button type="button" data-copy>Copy</button></div>
 <p>Without a connection, download the <code>.paclet</code> file from the release page and give <code>PacletInstall</code> its path.</p>
 <h2 id="loading"><a href="#loading">Loading</a></h2>
 <p>In every session:</p>
 <div class="code"><pre><code>Needs["Summa`"];
 $SummaVersion</code></pre><button type="button" data-copy>Copy</button></div>
-<pre class="out"><code>1.1.2</code></pre>
+<pre class="out"><code>1.1.3</code></pre>
 <p>In a notebook, loading prints a banner with the version, the license and the links; a script loads the package silently. <code>?Summa`*</code> lists the functions and <code>?Einsum</code> explains one.</p>
 <p>The guided tour, a notebook to run cell by cell, comes with the paclet:</p>
 <div class="code"><pre><code>NotebookOpen[PacletObject["Summa"]["AssetLocation", "Examples"]]</code></pre><button type="button" data-copy>Copy</button></div>
