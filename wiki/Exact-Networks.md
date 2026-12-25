@@ -136,6 +136,26 @@ Together[ice[weights] - determinant]
 
 $$0$$
 
+## The Yang–Baxter equation
+
+In the six-vertex model a vertex has the weight $a$ if the two spins that meet are equal, $b$ if they are opposite and go on, $c$ if they are opposite and exchanged. The transfer matrices built with two different vertices
+commute if a third vertex solves with them the Yang–Baxter equation, $R_{12}R_{13}^\prime R_{23}^{\prime\prime}=R_{23}^{\prime\prime}R_{13}^\prime R_{12}$, a relation between two networks of three tensors. With symbols for all the weights, the difference of the
+two sides gives the equations for the third vertex, linear in its weights. They have a solution when their determinant vanishes:
+
+```mathematica
+R[a_, b_, c_] := Table[Which[i == j == k == l, a, i == k && j == l, b, i == l && j == k, c, True, 0],
+   {i, 2}, {j, 2}, {k, 2}, {l, 2}];
+difference = Einsum["ijab,aklc,bcmn->ijklmn", R[a, b, c], R[a1, b1, c1], R[a2, b2, c2]] -
+   Einsum["jkbc,ican,ablm->ijklmn", R[a2, b2, c2], R[a1, b1, c1], R[a, b, c]];
+equations = DeleteDuplicates[DeleteCases[Flatten[difference], 0], Expand[#1 - #2] === 0 || Expand[#1 + #2] === 0 &];
+Factor[Det[D[equations, {{a2, b2, c2}}]]]
+```
+
+$$-c \text{c1} \left(a^2 \text{a1} \text{b1}-a \text{a1}^2 b-a b \text{b1}^2+a b \text{c1}^2+\text{a1} b^2 \text{b1}-\text{a1} \text{b1} c^2\right)$$
+
+The factor in brackets is zero when $\Delta=(a^2+b^2-c^2)/(2ab)$ is the same for the two vertices, the condition of [Baxter (1972)](https://doi.org/10.1016/0003-4916%2872%2990335-1). Δ is the anisotropy of the XXZ chain, whose
+Hamiltonian commutes with all these transfer matrices.
+
 ## The Jones polynomial of a knot
 
 A knot is a closed curve in space, and the same knot can be drawn in many ways. The polynomial of [Jones
