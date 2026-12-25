@@ -28,7 +28,7 @@ $SummaVersion
 (* the version of the package, e.g. "1.1.1" *)
 
 (* ::Section:: *)
-(*1. Indices as on paper*)
+(*1. The indices*)
 
 (* ::Text:: *)
 (*An einsum names the indices of every tensor, separated by commas, and after the arrow those of the result; an index that does not reach the result is summed. The matrix product, the trace, the diagonal and the transpose:*)

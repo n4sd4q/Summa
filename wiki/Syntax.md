@@ -5,7 +5,7 @@ rules, and a list syntax whose labels can be of any kind. Every block on this pa
 Needs["Summa`"]
 ```
 
-## Indices as on paper
+## The indices
 
 `Einsum["ij,jk->ik", a, b]` is the product $C_{ik}=\sum_j A_{ij}B_{jk}$: the indices of each tensor, separated by
 commas, then `->` and the indices of the result. An index that does not reach the result is summed:

@@ -8,7 +8,7 @@
 
 \begin{familyabstract}
 Summa is a Wolfram Language package for tensor contractions, written with the syntax of \texttt{numpy.einsum}. A
-contraction is written as on paper, by the indices of every factor: \texttt{"ij,jk->ik"} is $\sum_ja_{ij}b_{jk}$. How to
+contraction is written by the indices of every factor: \texttt{"ij,jk->ik"} is $\sum_ja_{ij}b_{jk}$. How to
 compute it is left to the package: it chooses the order of the pairwise contractions, which in a network of tensors can
 change the cost by orders of magnitude, and the kernel of each, BLAS or a vectorised one, with no transposes, reshapes or
 intermediate arrays written by hand. An index can appear any number of times, in one tensor or in many. This document goes
@@ -21,7 +21,7 @@ section uses only what the previous ones introduced.
 {\small\tableofcontents}
 
 % =====================================================================================================================
-\section{Written as on paper}
+\section{The syntax}
 
 \subsection{One string for the whole contraction}
 The package is loaded with
@@ -197,7 +197,7 @@ plan:
 \example{efdefine}
 Its properties are those of the path:
 \example{efproperties}
-Three hundred applications of the transfer operator, normalized, converge to its dominant eigenvector: the eigenvalue is
+Three hundred applications of the transfer operator, normalised, converge to its dominant eigenvector: the eigenvalue is
 that of the $64\times64$ transfer matrix, built by another einsum:
 \example{efloop}
 \fn{EinsumClearCache[]} empties the cache.

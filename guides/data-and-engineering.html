@@ -1511,7 +1511,7 @@ First[Expand[Einsum["q,qik,akbl,qjl-&gt;(ia)(jb)", w, grad, c, grad]]]</code></p
 </g>
 </svg></div>
 <p>The parentheses in <code>(ia)(jb)</code> join the node and the component into one index of an 8 × 8 matrix. Its first row contains the eight numbers in the code of <a href="https://doi.org/10.1007/s001580050176">Sigmund (2001)</a> for topology optimisation.</p>
-<p>In a mesh of distorted elements every element <i>e</i> has its own gradients, and its weights contain the determinant of the Jacobian: with these two arrays, <code>Einsum["eq,eqik,akbl,eqjl-&gt;e(ia)(jb)", w, grad, c, grad]</code> gives the matrices of all the elements.</p>
+<p>In a mesh of distorted elements every element <i>e</i> has its own gradients, and its weights contain the determinant of the Jacobian: with these two arrays, <code><a class="function" href="functions.html#Einsum">Einsum</a>["eq,eqik,akbl,eqjl-&gt;e(ia)(jb)", w, grad, c, grad]</code> gives the matrices of all the elements.</p>
 <p>A plate is made of many elements. In the array <code>place</code>, the entry <code>e</code>, <code>i</code>, <code>n</code> is 1 when the corner <code>i</code> of the element <code>e</code> is the node <code>n</code> of the plate, and 0 otherwise. The matrix of the plate is the sum over the elements, again with grouped indices; the left side is held, and a force in the plane pulls down the middle of the right side. The picture is redder where the elastic energy of the element is larger, near the support and along the two edges:</p>
 <div class="code"><pre><code>nodes = Tuples[{Range[0, 12], Range[0, 4]}];
 corners = Table[e + i, {e, Tuples[{Range[0, 11], Range[0, 3]}]}, {i, {{0, 0}, {1, 0}, {1, 1}, {0, 1}}}];
@@ -2865,7 +2865,7 @@ FixedPointList[oneMore, fare][[{1, 2, -1}, 1]]</code></pre><button type="button"
 <g fill="currentColor" fill-opacity="1">
 <use xlink:href="#md95162aa1-glyph-0-0" x="0.961" y="7.885"/>
 </g>
-</svg>:</span> <code>EinsumGradient</code> gives it for each factor, from its position in the string (the data are the first tensor). The data are synthetic, with two substances and a little noise. The factors are found up to the order of the substances and the scale of each column; the picture compares the emission spectra found, divided by their maximum (points), with those that made the data (lines):</p>
+</svg>:</span> <code><a class="function" href="functions.html#EinsumGradient">EinsumGradient</a></code> gives it for each factor, from its position in the string (the data are the first tensor). The data are synthetic, with two substances and a little noise. The factors are found up to the order of the substances and the scale of each column; the picture compares the emission spectra found, divided by their maximum (points), with those that made the data (lines):</p>
 <div class="code"><pre><code>SeedRandom[1]; line = Subdivide[0., 1., 30];
 emission = Transpose[{Exp[-40 (line - 0.35)^2], Exp[-40 (line - 0.6)^2]}];
 excitation = Transpose[{Exp[-30 (line - 0.3)^2], Exp[-60 (line - 0.5)^2]}];

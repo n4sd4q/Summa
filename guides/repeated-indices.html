@@ -742,7 +742,7 @@ Einsum["ai,bi,ci-&gt;abc", u, v, w] == Table[Sum[u[[a, i]] v[[b, i]] w[[c, i]], 
 <pre class="out"><code>True</code></pre>
 <div class="code"><pre><code>EinsumDiagram["ai,bi,ci-&gt;abc"]</code></pre><button type="button" data-copy>Copy</button></div>
 <figure class="out"><img src="images/cp_hyperedge.png" width="518" alt="The network of ai,bi,ci-&gt;abc: three tensors A, B, C, each with an open leg a, b, c, joined by the hyperedge i, drawn as a purple dot" loading="lazy"></figure>
-<p><code>EinsumPath</code> shows how it is computed, for matrices of 40×8:</p>
+<p><code><a class="function" href="functions.html#EinsumPath">EinsumPath</a></code> shows how it is computed, for matrices of 40×8:</p>
 <div class="code"><pre><code>EinsumPath["ai,bi,ci-&gt;abc", {{40, 8}, {40, 8}, {40, 8}}]["Contractions"] // Column</code></pre><button type="button" data-copy>Copy</button></div>
 <pre class="out"><code>ai,ci-&gt;iac
 iac,bi-&gt;bac</code></pre>

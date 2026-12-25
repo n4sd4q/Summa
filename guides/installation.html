@@ -39,7 +39,7 @@ $SummaVersion</code></pre><button type="button" data-copy>Copy</button></div>
 Needs["Summa`"]</code></pre><button type="button" data-copy>Copy</button></div>
 <p>The guided tour is <code>Examples.wl</code> at the top of the clone; it loads the paclet next to it, and runs as a script too: <code>wolfram -script Examples.wl</code>.</p>
 <h2 id="updating"><a href="#updating">Updating</a></h2>
-<p>In a notebook the package looks for a newer release on GitHub at most once a day, in the background, and the banner then shows the line that installs it; any failure is silent, and scripts never look. <code>SummaUpdateCheck[]</code> asks by hand:</p>
+<p>In a notebook the package looks for a newer release on GitHub at most once a day, in the background, and the banner then shows the line that installs it; any failure is silent, and scripts never look. <code><a class="function" href="functions.html#SummaUpdateCheck">SummaUpdateCheck</a>[]</code> asks by hand:</p>
 <div class="code"><pre><code>SummaUpdateCheck[]</code></pre><button type="button" data-copy>Copy</button></div>
 <p>It gives the version loaded, the latest release and the line that installs it (the keys <code>"InstalledVersion"</code>, <code>"LatestVersion"</code> and <code>"InstallLine"</code>), and prints that line when the release is newer; without an answer from GitHub it gives <code>$Failed</code> and the message <code>SummaUpdateCheck::latest</code>. To load without the check, set the variable before <code>Needs</code> (in <code>init.m</code>, to turn it off for good):</p>
 <div class="code"><pre><code>$SummaUpdateCheck = False;
