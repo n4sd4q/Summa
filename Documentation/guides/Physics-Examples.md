@@ -183,3 +183,8 @@ Abs[overlap - Conjugate[Flatten[Einsum["pa,aqb,brc,cs->pqrs", Sequence @@ phi]]]
 ```text
 True
 ```
+
+## Feynman diagrams
+
+A diagram is an Einstein sum too: its points are the indices, and its lines the tensors. [From diagrams to numbers](https://n4sd4q.github.io/FunctionalDiagrams/guides/from-diagrams-to-numbers.html) takes the diagrams of a self-energy to fourth order, derived by
+[FunctionalDiagrams](https://n4sd4q.github.io/FunctionalDiagrams/), and gives their labels to `Einsum` as they are, inside a self-consistent calculation of the Hubbard model on a ring.
