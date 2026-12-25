@@ -12,7 +12,7 @@ The Rice–Mele chain has two orbitals in each cell, and the Bloch Hamiltonian
 
 $$H(k)=(1+0.6\cos k)\thinspace\sigma_x+0.6\sin k\thinspace\sigma_y+0.4\thinspace\sigma_z,$$
 
-with the velocity $v(k)=\partial_kH(k)$; here on 400 momenta, with $e=\hbar=1$ and the lattice constant 1.
+with the velocity $v(k)=\partial_kH(k)$, as for two orbitals at the same point of the cell; here on 400 momenta, with $e=\hbar=1$ and the lattice constant 1.
 
 ```mathematica
 nk = 400; ks = 2. Pi Range[0, nk - 1]/nk;
@@ -155,7 +155,7 @@ Abs[norm - amplitudes . amplitudes] < 10^-12 norm
 True
 ```
 
-Summa closes the state and its conjugate together, from one end of the chain to the other, as one does by hand:
+Summa closes the state and its conjugate together, from one end of the chain to the other, at the same cost as the site-by-site order that one uses by hand:
 
 ```mathematica
 EinsumPath[mps, Sequence @@ psi, Sequence @@ psi]["Contractions"] // Column

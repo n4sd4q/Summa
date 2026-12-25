@@ -49,7 +49,7 @@ tensors.
 | `"Flops"` | the total cost, with the diagonals and sums taken within one tensor |
 | `"NaiveFlops"` | the cost of the naive sum |
 | `"Speedup"` | `"NaiveFlops"` divided by `"Flops"` |
-| `"LargestIntermediate"` | the number of entries of the largest intermediate tensor, a measure of the memory needed |
+| `"LargestIntermediate"` | the number of entries of the largest tensor computed at any step, the result included; a measure of the memory needed |
 
 ```mathematica
 Lookup[path, {"StepFlops", "LargestIntermediate"}]

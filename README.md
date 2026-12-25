@@ -77,7 +77,7 @@ In a notebook the package looks for a newer release on GitHub once a day; `$Summ
 - **An index in any number of tensors.** Diagonals, traces and sums, batch indices and hyperedges, in a single call.
 - **The order of the contractions.** Up to eight tensors (fourteen on request) an exact search finds the cheapest order; beyond, Summa takes the cheaper of a greedy order
   and the order in which the tensors are written. `EinsumPath` gives the order and its cost.
-- **BLAS and vectorised products**, with as few transposes as possible. Plans are cached, and `EinsumFunction` prepares an einsum for fixed shapes.
+- **BLAS and vectorised products**, with the operands of each step arranged to transpose as little data as possible. Plans are cached, and `EinsumFunction` prepares an einsum for fixed shapes.
 - **Drawings.** `EinsumDiagram` draws the tensor network, `EinsumTree` the contraction tree with the cost of every step.
 - **Entries of any kind.** Machine numbers, exact and symbolic entries, complex numbers, `SparseArray`.
 - **Gradients and other operations.** `EinsumGradient` gives the derivative with respect to a tensor; with `"Operations" -> {Min, Plus}` the same network gives
@@ -180,7 +180,7 @@ All of them are in the guide [Syntax](https://n4sd4q.github.io/Summa/guides/synt
 
 ## Checks
 
-`Einsum` is compared with `numpy.einsum` on 213 contractions in exact integer arithmetic, with every order and every method,
+`Einsum` is compared with `numpy.einsum` on 213 contractions in exact integer arithmetic, 63 of them with each of the three orders and both methods for batches,
 and on 40 networks the cost of the optimal order equals the lowest one found by an exhaustive search of all the orders
 (`wolfram -script Tests/RunTests.wls`).
 `sh Development/check_docs.sh` runs the code of the showcase, the manual, the guided tour, the README and the guides again,
