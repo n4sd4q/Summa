@@ -163,11 +163,11 @@ figcaption { padding-top: 14px; font-size: var(--small); line-height: 1.4; }
 
 /* ---------- the foot: the author, then a block for each relative, in its own colour ---------- */
 .family p { padding: 0 var(--edge) 40px; }
-.family a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; padding: 24px var(--edge) 26px; text-decoration: none; }
+.family .wrap > a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; padding: 24px var(--edge) 26px; text-decoration: none; }
 .family svg { width: 56px; height: 56px; }
 .family b { display: block; font: 800 28px/1 Titling, Georgia, serif; }
-.family a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
-.family a:focus-visible { outline-offset: -9px; }
+.family .wrap > a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+.family .wrap > a:focus-visible { outline-offset: -9px; }
 .who span { display: block; margin-top: 7px; font-size: var(--small); line-height: 1.35; }
 
 @media (min-width: 600px) { .more { display: block; } }
@@ -296,7 +296,7 @@ figcaption { padding-top: 14px; font-size: var(--small); line-height: 1.4; }
 
   .family .wrap { display: flex; flex-wrap: wrap; }
   .family p { flex: 1 0 100%; padding-bottom: 0.52rem; }
-  .family a { flex: 1 1 0; gap: 0.22rem; padding-block: 0.34rem 0.38rem; }
+  .family .wrap > a { flex: 1 1 0; gap: 0.22rem; padding-block: 0.34rem 0.38rem; }
   .family svg { width: 0.76rem; height: 0.76rem; }
   .family b { font-size: max(24px, 0.34rem); }
 }
@@ -3218,7 +3218,8 @@ Expand[Einsum["ijab,aklc,bcmn-&gt;ijklmn", R[u - v], R[u], R[v]]] ===
 <section class="note prose" id="scope-and-related-software"><div class="wrap"><header><h2>Scope and related software</h2></header><div class="body"><p>Summa is made for contractions of moderate size with numerical, exact or symbolic entries: the search for the order is exact up to eight tensors, fourteen on request; beyond, a greedy order is compared with the order as written. It does not run on graphics cards. <code>EinsumGradient</code> gives the derivative of a contraction with respect to a tensor. For simulations with tensor networks there are <a href="https://itensor.org/">ITensor</a> and <a href="https://tenpy.readthedocs.io/">TeNPy</a>, for large networks <a href="https://quimb.readthedocs.io/">quimb</a> and <a href="https://github.com/jcmgray/cotengra">cotengra</a>.</p><p><code>numpy.einsum</code> defines the syntax, and <a href="https://github.com/dgasmith/opt_einsum">opt_einsum</a> the search for the order. In Mathematica, the paclet <a href="https://resources.wolframcloud.com/PacletRepository/resources/Wolfram/TensorNetworks/">Wolfram/TensorNetworks</a> (14.3 or later) reads the same strings and searches for the order of a network; <code>TensorContract</code> sums over slots given by their positions, and <code>ResourceFunction["EinsteinSummation"]</code> takes names, for pairs of indices.</p></div></div></section>
 <section class="note prose" id="how-to-cite"><div class="wrap"><header><h2>How to cite</h2></header><div class="body"><div class="copyable"><pre><code>@software{africani_summa,
   author  = {Africani, Nazzareno},
-  title   = {{Summa}: {Einstein} summation (einsum) for the {Wolfram} {Language}},
+  title   = {{Summa}: {Einstein} summation (einsum)
+        for the {Wolfram} {Language}},
   version = {1.1.1},
   year    = {2026},
   url     = {https://github.com/n4sd4q/Summa}
