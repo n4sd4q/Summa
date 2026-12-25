@@ -166,8 +166,8 @@ shapes, the naive cost, the speed-up, the largest intermediate and the path.}
 \opt{Spec}, \opt{Path}, \opt{Method}, \opt{Flops}, \dots & \opt{NaiveFlops}, \opt{Speedup}, \opt{LargestIntermediate},
  \opt{Contractions}: as in \fn{EinsumPath} \\
 \opt{Shapes} & the dimensions of the operands \\
-\opt{Diagram} & \fn{EinsumDiagram} of the einsum, with the dimensions and \texttt{"ShowPath" -> True} \\
-\opt{Tree} & \fn{EinsumTree} of the einsum, with the dimensions \\
+\opt{Diagram} & \fn{EinsumDiagram} of the einsum, with the dimensions and the steps of its own path \\
+\opt{Tree} & \fn{EinsumTree} of its own path, with the dimensions \\
 \opt{Plan} & the plan itself, an association, for inspection (its form may change between versions) \\
 \opt{Properties} & the list of the properties \\ \bottomrule\end{tabularx}}
 \example{efproperties}
