@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Einstein summation for the Wolfram Language</b><br>
-  the syntax of numpy.einsum, an index in any number of tensors, the order of the contractions chosen for you, tensor-network diagrams
+  a Mathematica package for tensor contractions in the syntax of numpy.einsum, with numbers or symbols, and for the diagrams of tensor networks
 </p>
 
 <p align="center">
@@ -27,13 +27,14 @@
   <a href="Examples.wl"><b>Guided&nbsp;tour</b></a>
 </p>
 
-Summa is a Wolfram Language package for sums of products over repeated indices: matrix and tensor products, traces, covariances, changes of basis, tensor networks, partition
-functions. The sum is typed as it stands in the formula, by naming the indices of every factor and those of the result, in the syntax of `numpy.einsum`: `"ij,jk->ik"` is the product
-of two matrices. An index can be shared by any number of tensors, and the strings can be copied from Python.
+Summa is a Mathematica package for sums of products over indices: matrix and tensor products, traces, changes of basis, Kubo formulas, covariances, tensor networks, partition
+functions. The sum is typed as it stands in the formula, by naming the indices of every factor and those of the result, in the syntax of `numpy.einsum`; the strings can be copied
+from Python. `TensorContract` identifies an index by its position, and the resource function `EinsteinSummation` takes names, but only for pairs of indices that are summed. Here an index can
+be shared by any number of tensors, and be summed or kept in the result, as the momentum in a product of Bloch matrices.
 
-The package looks for the order of the pairwise contractions that costs least, and computes each of them with BLAS or with vectorised products, without transposes, reshapes or intermediate
-arrays by hand. The entries can be machine numbers, exact numbers or symbols, so that the same line serves for a large numerical contraction and for a closed-form result; the network
-and the order of its contractions can be drawn.
+A product of many tensors is computed two at a time, and the order decides the cost. Summa chooses it from the dimensions: up to eight tensors the cheapest one, by an exact search;
+beyond, the cheaper of a greedy order and the order as written. With machine numbers each step is a BLAS or a vectorised product, without transposes, reshapes or intermediate arrays by hand;
+with exact or symbolic entries the same line gives a closed form. The network and the order of its contractions can be drawn.
 
 ## Installation
 
@@ -150,7 +151,7 @@ EinsumDiagram["awc,asb,wstv,bvd->ctd", "TensorNames" -> {"L", "A", "W", "R"},
 and R in a row, joined to A by the bonds a and b and the physical index s, with the open legs c, t and d">
 
 **The order.** The order of the contractions does not change the result, only the cost. For this network Summa finds that
-of the textbooks, whichever way the string is written: first $L$ and $A$, then $W$, then $R$.
+of the textbooks: first $L$ and $A$, then $W$, then $R$, or its mirror image from $R$, which costs the same.
 
 ```mathematica
 EinsumTree["awc,asb,wstv,bvd->ctd", {{64, 5, 64}, {64, 2, 64}, {5, 2, 2, 5}, {64, 5, 64}},
@@ -160,23 +161,22 @@ EinsumTree["awc,asb,wstv,bvd->ctd", {{64, 5, 64}, {64, 2, 64}, {5, 2, 2, 5}, {64
 <img src="Documentation/readme_tree.svg" width="600" alt="The contraction tree of the effective Hamiltonian: L with A, then W, then R,
 with the cost of each step">
 
-The norm of a matrix-product state of forty spins (a tensor train, in numerical analysis) is written here in the simplest
-way, first all the tensors of the state and then those of its conjugate. Contracted in this order it would go through the
-$2^{40}$ amplitudes of the state; in the order that Summa finds, close in cost to the usual one, site by
-site along the chain, the cost grows only linearly with the length:
+How the order is found, and how to impose one, is in the guide [Orders and costs](https://n4sd4q.github.io/Summa/guides/orders-and-costs.html).
 
-```mathematica
-n = 40; dim[k_] := Min[2^Min[k, n - k], 64];     (* the bonds, of dimension 64 at most *)
-row[l_] := Table[{l[k - 1], p[k], l[k]}, {k, n}];
-norm = Join[row[a], row[b]] -> {};
-shapes = Join[#, #] &[Table[{dim[k - 1], 2, dim[k]}, {k, n}]];
-EinsumPath[norm, shapes, "Path" -> #]["Flops"] & /@ {"Sequential", Automatic}
-```
-
-$$\\{5.58552\times 10^{14},3.24076\times 10^7\\}$$
-
-**More examples**, with their complete inputs, are on the website: [the optical conductivity of graphene](https://n4sd4q.github.io/Summa/#the-optical-conductivity-of-graphene), [Old Faithful: a mixture of two Gaussians](https://n4sd4q.github.io/Summa/#old-faithful-a-mixture-of-two-gaussians), [rotation of an elastic tensor](https://n4sd4q.github.io/Summa/#rotation-of-an-elastic-tensor), [the four-index transformation](https://n4sd4q.github.io/Summa/#the-four-index-transformation), [the chest clinic: inference in a Bayesian network](https://n4sd4q.github.io/Summa/#the-chest-clinic-inference-in-a-bayesian-network), [the Ising model by tensor renormalisation](https://n4sd4q.github.io/Summa/#the-ising-model-by-tensor-renormalisation), [the Kretschmann scalar of a static metric](https://n4sd4q.github.io/Summa/#the-kretschmann-scalar-of-a-static-metric) and [the Kekulé structures of C₆₀](https://n4sd4q.github.io/Summa/#the-kekule-structures-of-c60). A Kubo formula is worked out in the guide with the
+**More examples**, with their complete inputs, are on the website: [the critical Ising chain by DMRG](https://n4sd4q.github.io/Summa/#the-critical-ising-chain-by-dmrg), [the optical conductivity of graphene](https://n4sd4q.github.io/Summa/#the-optical-conductivity-of-graphene), [Old Faithful: a mixture of two Gaussians](https://n4sd4q.github.io/Summa/#old-faithful-a-mixture-of-two-gaussians), [rotation of an elastic tensor](https://n4sd4q.github.io/Summa/#rotation-of-an-elastic-tensor), [the four-index transformation](https://n4sd4q.github.io/Summa/#the-four-index-transformation), [the chest clinic: inference in a Bayesian network](https://n4sd4q.github.io/Summa/#the-chest-clinic-inference-in-a-bayesian-network), [the Ising model by tensor renormalisation](https://n4sd4q.github.io/Summa/#the-ising-model-by-tensor-renormalisation), [the Kretschmann scalar of a static metric](https://n4sd4q.github.io/Summa/#the-kretschmann-scalar-of-a-static-metric) and [the Kekulé structures of C₆₀](https://n4sd4q.github.io/Summa/#the-kekule-structures-of-c60). A Kubo formula is worked out in the guide with the
 [examples from physics](https://n4sd4q.github.io/Summa/guides/physics-examples.html).
+
+<details>
+<summary>Conventions in brief</summary>
+
+All of them are in the guide [Syntax](https://n4sd4q.github.io/Summa/guides/syntax.html).
+
+* `"ij,jk->ik"`: the indices of each tensor, separated by commas, then `->` and the indices of the result. An index that is not in the result is summed.
+* Without the arrow the result has the indices that appear exactly once, in alphabetical order: `"ij,jk"` is the matrix product, `"ii"` the trace.
+* `...` stands for any number of indices, broadcast as in numpy.
+* `Einsum[{{i, j}, {j, k}} -> {i, k}, a, b]` is the same with lists: a label can be any expression.
+
+</details>
 
 ## Checks
 

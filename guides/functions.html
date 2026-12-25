@@ -15,13 +15,13 @@
 </head>
 <body>
 <a class="skip" href="#text">Skip to the text</a>
-<div class="bar"><nav aria-label="Main"><a class="name" href="../index.html"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="16" fill="#8E3032"/><path d="M 87 37 C 83 21, 67 22, 65.5 41 L 62.5 87 C 61 106, 45 107, 41 91" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/><circle cx="87" cy="38" r="10.5" fill="#FFCBA4"/><circle cx="41" cy="90" r="10.5" fill="#FFCBA4"/></svg><span>Summa</span></a><a href="../guides/index.html">Guides</a><a href="../manual/index.html">Manual</a><a href="../guides/functions.html" aria-current="page">Functions</a><a href="https://github.com/n4sd4q/Summa">GitHub</a></nav></div>
+<div class="bar"><nav aria-label="Main"><a class="name" href="../index.html"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="16" fill="#8E3032"/><path d="M 87 37 C 83 21, 67 22, 65.5 41 L 62.5 87 C 61 106, 45 107, 41 91" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/><circle cx="87" cy="38" r="10.5" fill="#FFCBA4"/><circle cx="41" cy="90" r="10.5" fill="#FFCBA4"/></svg><span>Summa</span></a><a href="../guides/index.html">Guides</a><a href="../manual/index.html">Manual</a><a href="../guides/functions.html" aria-current="page">Functions</a><a href="https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf">Showcase</a><a href="https://github.com/n4sd4q/Summa">GitHub</a></nav></div>
 <div class="frame">
 <aside><div class="search" hidden><input type="search" id="query" placeholder="Search" aria-label="Search the guides, the manual and the functions" autocomplete="off" spellcheck="false"><ul id="results" aria-live="polite"></ul></div>
 <nav class="names" aria-label="Functions"><h2><a href="#contractions">Contractions</a></h2><ul><li><a href="#Einsum">Einsum</a></li><li><a href="#EinsumGradient">EinsumGradient</a></li><li><a href="#EinsumPath">EinsumPath</a></li><li><a href="#EinsumFunction">EinsumFunction</a></li></ul><h2><a href="#pictures">Pictures</a></h2><ul><li><a href="#EinsumDiagram">EinsumDiagram</a></li><li><a href="#EinsumTree">EinsumTree</a></li></ul><h2><a href="#the-cache">The cache</a></h2><ul><li><a href="#EinsumClearCache">EinsumClearCache</a></li></ul><h2><a href="#the-package">The package</a></h2><ul><li><a href="#$SummaVersion">$SummaVersion</a></li><li><a href="#SummaUpdateCheck">SummaUpdateCheck</a></li><li><a href="#$SummaUpdateCheck">$SummaUpdateCheck</a></li></ul></nav><nav class="pdfs" aria-label="PDF"><h2>PDF</h2><ul><li><a href="https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf">Showcase</a>, 17 pages</li><li><a href="https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf">Manual</a>, 16 pages</li></ul></nav></aside>
 <main id="text">
 <h1>Functions</h1>
-<p>The 10 functions and variables of Summa: the text that <code>?</code> prints in Mathematica, as in <code>?Einsum</code>. The options and the details are in the <a href="../manual/index.html">manual</a>. The examples run after <code>Needs["Summa`"]</code>.</p>
+<p>What each of the 10 functions and variables of Summa does, by task and by name, with an example. The text is the one that <code>?</code> prints in Mathematica, as in <code>?Einsum</code>. The options and the details are in the <a href="../manual/index.html">manual</a>. The examples run after <code>Needs["Summa`"]</code>.</p>
 <h2 id="by-task">By task</h2>
 <div class="scroll"><table><thead><tr><th>To...</th><th>use</th></tr></thead><tbody><tr><td>contract tensors</td><td><code><a href="#Einsum">Einsum</a></code></td></tr><tr><td>see the order of the contractions and its cost, before computing</td><td><code><a href="#EinsumPath">EinsumPath</a></code></td></tr><tr><td>contract many times with the same shapes</td><td><code><a href="#EinsumFunction">EinsumFunction</a></code></td></tr><tr><td>differentiate with respect to a tensor</td><td><code><a href="#EinsumGradient">EinsumGradient</a></code></td></tr><tr><td>shortest paths, ground-state energies of classical models</td><td><code><a href="#Einsum">Einsum</a></code> with <code>"Operations" -&gt; {Min, Plus}</code></td></tr><tr><td>draw the network</td><td><code><a href="#EinsumDiagram">EinsumDiagram</a></code></td></tr><tr><td>draw the order, with the cost of every step</td><td><code><a href="#EinsumTree">EinsumTree</a></code></td></tr><tr><td>free the memory of the plans</td><td><code><a href="#EinsumClearCache">EinsumClearCache</a></code></td></tr></tbody></table></div>
 <section><h2 id="contractions">Contractions</h2>
@@ -69,7 +69,8 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
     var whole = fold(field.value.trim()), words = whole.split(/\s+/).filter(Boolean);
     list.textContent = '';
     if (!words.length) return;
-    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0; }); });
+    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0
+      || (/^[a-z]{3,}(-[a-z]{3,})+$/.test(w) && w.split('-').every(function (p) { return e.words.indexOf(p) >= 0; })); }); });     // third-order: third, order
     // the title that is what was typed comes first, then those that have its first word
     var rank = function (e) { return e.title === whole ? 2 : +(e.title.indexOf(words[0]) >= 0); };
     found.sort(function (a, b) { return rank(b) - rank(a); });
@@ -81,6 +82,9 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
     if (!found.length) list.appendChild(document.createElement('li')).textContent = 'Nothing found';
     if (found.length > 12) list.appendChild(document.createElement('li')).textContent = 'and ' + (found.length - 12) + ' more';
   }
+  // the index on the side shows the page that is open
+  var here = document.querySelector('aside nav [aria-current]'), aside = document.querySelector('aside');
+  if (here && here.offsetTop > aside.clientHeight / 2) aside.scrollTop = here.offsetTop - 120;
   field.addEventListener('input', show);
   document.addEventListener('keydown', function (e) {
     if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); field.focus(); }
