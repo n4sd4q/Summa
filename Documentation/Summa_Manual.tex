@@ -81,7 +81,7 @@ Broadcasting of an axis of size 1, and the dimensions of a diagonal, which are n
 Scalars, and a sum over all the entries:
 \example{scalar}
 
-\section{Einsum}
+\section{Einsum}\label{sec:einsum}
 \fnentry{Einsum}{\fn{Einsum["spec", t1, t2, \dots]} evaluates the einsum of the string \texttt{spec}, as
 \texttt{"ij,jk->ik"}. \fn{Einsum[\{sub1, sub2, \dots\} -> out, t1, t2, \dots]} takes the subscripts as lists of indices
 (or as strings), \fn{Einsum[\{sub1, sub2, \dots\}, \dots]} has the implicit output and \fn{Einsum["in" -> "out", \dots]} is the
@@ -151,7 +151,7 @@ With one or two tensors there is nothing to choose; an operand with a diagonal o
 and the speed-up can then be below 1:
 \example{pathtrivial}
 
-\section{EinsumFunction}
+\section{EinsumFunction}\label{sec:function}
 \keepfor[10]{efsummary}\fnentry{EinsumFunction}{\fn{EinsumFunction[spec, \{dims1, dims2, \dots\}]} makes the plan of an einsum once, for tensors of
 the given dimensions (\texttt{\{\}} for a scalar), and gives a function: \fn{ef[t1, t2, \dots]} runs the plan. Tensors of other
 dimensions give \texttt{Einsum::mismatch} and \texttt{\$Failed}. Options \opt{Path} and \opt{BatchMethod}, as \fn{Einsum}. In
@@ -192,7 +192,7 @@ three legs or more & a hyperedge: a purple dot joined to the tensors (and an ope
 \smallskip
 Bonds get thicker as their dimension grows (on a logarithmic scale); tensors with the same name have the same colour;
 in a notebook, a tooltip on each element tells its indices, dimensions and role. The automatic layout is classical
-multidimensional scaling of the distances in the graph, refined by stress majorization, with the dangling legs in the free
+multidimensional scaling of the distances in the graph, refined by stress majorisation, with the dangling legs in the free
 angular gaps. Options:
 
 {\small\begin{tabularx}{\linewidth}{llX}\toprule option & default & \\ \midrule
@@ -258,9 +258,9 @@ computation goes on.
 \texttt{Einsum::outnf} & an index of the output is in no operand \\
 \texttt{Einsum::path} & the path is not one of the strategies or a complete list of pairs \\
 \texttt{Einsum::array} & an operand is a list that is not a rectangular array \\
-\texttt{Einsum::mismatch} & an \fn{EinsumFunction} gets tensors of other dimensions (section~5) \\
+\texttt{Einsum::mismatch} & an \fn{EinsumFunction} gets tensors of other dimensions (section~\ref{sec:function}) \\
 \texttt{Einsum::optbig} & \opt{Optimal} is asked for more than 14 tensors: \opt{Greedy} is used \\
-\texttt{Einsum::optx} & an unknown option (section~3) \\
+\texttt{Einsum::optx} & an unknown option (section~\ref{sec:einsum}) \\
 \texttt{SummaUpdateCheck::latest} & the latest release cannot be read from GitHub \\ \bottomrule\end{tabularx}}
 
 \smallskip

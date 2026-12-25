@@ -1,4 +1,4 @@
-The cost of an einsum depends on the order of the contractions ([Orders and costs](Orders-and-Costs)) and on the kernel of
+The cost of an einsum depends on the order of the contractions ([Orders and costs](Orders-and-Costs.md)) and on the kernel of
 each of them. Times depend on the machine, so this page shows flops and speed-ups, which do not;
 [`Examples/Benchmarks.wl`](#benchmarks) measures your machine. Every block on this page runs after
 
@@ -33,7 +33,7 @@ Each pairwise step runs on one kernel, chosen by what the step does with the ind
 | one tensor is a scalar | a multiplication |
 
 The order of the two tensors, of their batch indices and of their summed indices is chosen to transpose as little data
-as possible, the transpose of the result included. [How it works](How-It-Works#lowering) has the details.
+as possible, the transpose of the result included. [How it works](How-It-Works.md#lowering) has the details.
 
 ## The batch method
 

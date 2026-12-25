@@ -131,7 +131,7 @@ flops. `EinsumFunction[...]["Tree"]` is the tree of a compiled einsum.
 
 The exact search grows as $3^n$ with the number $n$ of tensors, which is why beyond eight `Automatic`
 compares only two orders, the greedy one and the one in which the tensors are written, and takes the cheaper. `"Optimal"` pays when the contraction takes much longer than the search, or is done many times
-(`EinsumFunction` plans once: [Speed](Speed#einsumfunction-in-loops)). The norm of a matrix-product state of six sites,
+(`EinsumFunction` plans once: [Speed](Speed.md#einsumfunction-in-loops)). The norm of a matrix-product state of six sites,
 twelve tensors, with labels made by code:
 
 ```mathematica

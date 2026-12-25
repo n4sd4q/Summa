@@ -169,7 +169,7 @@ the bonds $j$ and $k$, the hyperedge $h$ shared by $B$, $C$ and $D$, and the ope
 \example{diagramkinds}
 Tensors with the same name have the same colour, and tensors passed as symbols are named after them. The layout is
 computed by classical multidimensional scaling of the distances in the graph, refined by stress
-majorization~\cite{GKN04}: chains come out straight, rings round and grids square.
+majorisation~\cite{GKN04}: chains come out straight, rings round and grids square.
 
 \keepfor[10]{diagrampath}\subsection{Dimensions and the path}
 Given the dimensions, the diagram writes them next to the indices and draws thicker bonds for larger dimensions (on a
@@ -314,21 +314,6 @@ The flops count the arithmetic; the kernels decide how fast it goes. A \texttt{D
 $2\cdot10^4$ products of $4\times4$ matrices runs as a few operations on packed arrays, not as $2\cdot10^4$ calls.
 Intermediates are freed as soon as they are used. \texttt{Examples/Benchmarks.wl} measures the timings on your computer,
 against \texttt{Dot}, \texttt{MapThread}, \texttt{TensorContract} and \texttt{Total}.
-
-% =====================================================================================================================
-\section{How it is checked}
-The test suite (\texttt{wolfram -script Tests/RunTests.wls}) checks 213 einsums against \texttt{numpy.einsum},
-computed in exact integer arithmetic: 63 chosen to cover every kernel, repeated with every path strategy and both batch
-methods, and 150 random ones. On 40 networks it checks that the cost of the \opt{Optimal} path equals that of an exhaustive
-search over all the orders, and that \opt{Greedy} is never cheaper. It compares results in machine precision, real and
-complex, with sums written out, and checks symbolic and sparse inputs, the syntaxes, the messages, \fn{EinsumFunction},
-the diagrams and the update check.
-
-The exhaustive search is easy to repeat: the five tensors of section~\ref{sec:order} can be contracted in
-$10\cdot6\cdot3=180$ orders, and the cheapest one costs as much as the one the package finds:
-\example{exhaustive}
-\keeplines{16}And a ring of three tensors, in integers, against its sum written out:
-\example{explicitsum}
 
 \begin{thebibliography}{9}\small
 \bibitem{SG18} D.~G.~A. Smith and J.~Gray, J.\ Open Source Softw.\ {\bf 3}, 753 (2018).

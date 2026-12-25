@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summa manual</title>
+<meta name="description" content="Every function, option and message of Summa, with the conventions and the limits. The examples were computed by the package: under a line of code is what it gives. The same text in one file, to print or to keep: [PDF](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf).">
+<meta property="og:title" content="Summa manual">
+<meta property="og:description" content="Every function, option and message of Summa, with the conventions and the limits. The examples were computed by the package: under a line of code is what it gives. The same text in one file, to print or to keep: [PDF](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf).">
+<meta property="og:url" content="https://n4sd4q.github.io/Summa/manual/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://n4sd4q.github.io/Summa/Logo/social_preview.png">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjE2IiBmaWxsPSIjOEUzMDMyIi8+PHBhdGggZD0iTSA4NyAzNyBDIDgzIDIxLCA2NyAyMiwgNjUuNSA0MSBMIDYyLjUgODcgQyA2MSAxMDYsIDQ1IDEwNywgNDEgOTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4NyIgY3k9IjM4IiByPSIxMC41IiBmaWxsPSIjRkZDQkE0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSI5MCIgcj0iMTAuNSIgZmlsbD0iI0ZGQ0JBNCIvPjwvc3ZnPg==">
+<link rel="stylesheet" href="../guides/docs.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<div class="bar"><nav aria-label="Main"><a class="name" href="../index.html"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="16" fill="#8E3032"/><path d="M 87 37 C 83 21, 67 22, 65.5 41 L 62.5 87 C 61 106, 45 107, 41 91" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/><circle cx="87" cy="38" r="10.5" fill="#FFCBA4"/><circle cx="41" cy="90" r="10.5" fill="#FFCBA4"/></svg><span>Summa</span></a><a href="../guides/index.html">Guides</a><a href="../manual/index.html" aria-current="page">Manual</a><a href="../guides/functions.html">Functions</a><a href="https://github.com/n4sd4q/Summa">GitHub</a></nav></div>
+<div class="frame">
+<aside><div class="search" hidden><input type="search" id="query" placeholder="Search" aria-label="Search the guides, the manual and the functions" autocomplete="off" spellcheck="false"><ul id="results" aria-live="polite"></ul></div>
+<nav aria-label="Manual"><ul><li><a href="#installation-and-loading">Installation and loading</a><ul class="calls"><li><a href="#$SummaVersion">$Summa<wbr>Version</a></li><li><a href="#SummaUpdateCheck">Summa<wbr>Update<wbr>Check</a></li><li><a href="#$SummaUpdateCheck">$Summa<wbr>Update<wbr>Check</a></li></ul></li><li><a href="#conventions">Conventions</a></li><li><a href="#Einsum">Einsum</a></li><li><a href="#EinsumGradient">EinsumGradient</a></li><li><a href="#EinsumPath">EinsumPath</a></li><li><a href="#EinsumFunction">EinsumFunction</a></li><li><a href="#EinsumDiagram">EinsumDiagram</a></li><li><a href="#EinsumTree">EinsumTree</a></li><li><a href="#the-plan-cache">The plan cache</a><ul class="calls"><li><a href="#EinsumClearCache">Einsum<wbr>Clear<wbr>Cache</a></li></ul></li><li><a href="#messages">Messages</a></li><li><a href="#performance">Performance</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#citing-summa">Citing Summa</a></li><li><a href="#license">License</a></li></ul></nav><nav class="pdfs" aria-label="PDF"><h2>PDF</h2><ul><li><a href="https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf">Showcase</a>, 17 pages</li><li><a href="https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf">Manual</a>, 16 pages</li></ul></nav></aside>
+<main id="text">
+<svg class="letters" aria-hidden="true"><defs><path id="g-5434740f" d="M8.66-2.39C8.08-1.95 7.8-1.53 7.72-1.39C7.25-.67 7.17-.02 7.17-.02C7.17 .11 7.3 .11 7.38 .11C7.55 .11 7.56 .09 7.61-.09C7.84-1.11 8.45-1.98 9.62-2.45C9.75-2.5 9.78-2.52 9.78-2.59C9.78-2.67 9.72-2.7 9.7-2.7C9.25-2.89 7.98-3.41 7.59-5.14C7.56-5.27 7.55-5.3 7.38-5.3C7.3-5.3 7.17-5.3 7.17-5.17C7.17-5.16 7.27-4.5 7.7-3.81C7.91-3.5 8.2-3.14 8.66-2.8L.94-2.8C.75-2.8 .58-2.8 .58-2.59C.58-2.39 .75-2.39 .94-2.39ZM8.66-2.39"/><path id="g-c66307d3" d="M2.33-7.2L2.22-7.31C1.69-7.05 1.33-6.95 .62-6.89L.58-6.67L1.06-6.67C1.3-6.67 1.39-6.61 1.39-6.44C1.39-6.36 1.39-6.27 1.38-6.2L.89-3.53C.75-2.78 .59-2.09 .08-.02L.17 .09L.84-.08L1.06-1.31C1.16-1.8 1.39-2.25 1.73-2.58C2.42-.59 2.73 .09 2.98 .09C3.12 .09 3.36-.05 3.8-.34L4.25-.67L4.17-.86L3.75-.62C3.61-.53 3.53-.52 3.45-.52C3.36-.52 3.3-.58 3.2-.75C2.84-1.39 2.62-1.92 2.25-3.16L2.38-3.3C2.98-3.89 3.45-4.14 3.95-4.14C4.03-4.14 4.14-4.12 4.31-4.09L4.47-4.72C4.3-4.78 4.11-4.81 4-4.81C3.34-4.81 2.52-4.03 1.27-2.3ZM2.33-7.2"/><path id="g-2ef31019" d="M4.61-7.03L.89-1.11C.53-.56 .34-.41 .02-.31L-.19-.27L-.19 .03C.73 0 .73 0 .92 0C1.11 0 1.14 0 2 .03L2-.25L1.47-.28C1.31-.3 1.17-.38 1.17-.47C1.17-.55 1.23-.69 1.42-1.02L2.44-2.77L4.89-2.77L5.14-.89L5.14-.86C5.14-.84 5.16-.81 5.16-.77C5.17-.69 5.19-.59 5.19-.55C5.19-.39 5.03-.3 4.75-.28L4.31-.25L4.31 .03C5.33 0 5.33 0 5.53 0C5.73 0 5.73 0 6.75 .03L6.75-.25L6.48-.28C6.02-.34 6.02-.34 5.94-.8L5.06-7.03ZM4.47-5.98L4.84-3.12L2.69-3.12ZM4.47-5.98"/><path id="g-e65db2c8" d="M.97-6.62L1.5-6.59C1.73-6.59 1.84-6.52 1.84-6.33C1.84-6.19 1.8-5.88 1.75-5.58L.89-.55C.84-.38 .73-.3 .31-.23L.27 .03L.62 .02C.89 0 1.05 0 1.17 0C1.28 0 1.53 .02 1.8 .02L2.16 .03L2.36 .05C2.55 .05 2.69 .06 2.77 .06C3.23 .06 3.72-.08 4.19-.36C4.97-.83 5.41-1.5 5.41-2.27C5.41-2.69 5.28-3.02 5-3.23C4.75-3.45 4.45-3.53 3.77-3.64C4.33-3.84 4.58-3.95 4.89-4.23C5.34-4.62 5.58-5.09 5.58-5.61C5.58-6.42 5-6.89 4-6.89C3.98-6.89 3.88-6.89 3.73-6.89L3.09-6.88C2.98-6.88 2.62-6.88 2.5-6.88C2.31-6.88 2-6.88 1.52-6.89L1-6.89ZM2.16-3.39L3.02-3.39C4.03-3.39 4.53-2.97 4.53-2.11C4.53-1.08 3.81-.34 2.81-.34C2.61-.34 2.33-.34 2-.38C1.94-.39 1.81-.41 1.66-.41ZM2.72-6.48C2.83-6.48 2.84-6.48 3.05-6.5C3.27-6.52 3.39-6.53 3.52-6.53C4.31-6.53 4.72-6.17 4.72-5.42C4.72-4.38 3.98-3.75 2.73-3.75L2.22-3.75ZM2.72-6.48"/><path id="g-3db0b64c" d="M5.95-5.17L6.22-5.17C6.27-5.73 6.34-6.17 6.48-6.62C5.73-6.92 5.16-7.03 4.55-7.03C3.73-7.03 2.91-6.78 2.22-6.31C1.05-5.53 .45-4.36 .45-2.83C.45-.89 1.52 .17 3.42 .17C4.38 .17 5.08-.05 5.98-.67L6.08-1.03L5.98-1.09C5.05-.53 4.53-.34 3.75-.34C2.19-.34 1.33-1.31 1.33-3.08C1.33-4.19 1.67-5.17 2.27-5.8C2.73-6.27 3.38-6.52 4.17-6.52C4.88-6.52 5.39-6.38 5.95-6.02ZM5.95-5.17"/></defs></svg>
+<h1>Manual</h1>
+<p>Every function, option and message of Summa, with the conventions and the limits. The examples were computed by the package: under a line of code is what it gives. The same text in one file, to print or to keep: <a href="https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf">PDF</a>.</p>
+<h2 id="installation-and-loading"><a href="#installation-and-loading"><span class="number">1</span>Installation and loading</a></h2>
+<p>Summa is a paclet. Install the paclet of the latest <a href="https://github.com/n4sd4q/Summa/releases">release</a> once, then load it in every session; the guided tour comes with the paclet:</p>
+<div class="code"><pre><code>PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.2/Summa-1.1.2.paclet"]
+Needs["Summa`"]
+NotebookOpen[PacletObject["Summa"]["AssetLocation", "Examples"]]</code></pre><button type="button" data-copy>Copy</button></div>
+<p>To use a clone of the repository without installing, load its folder before <code>Needs</code>:</p>
+<div class="code"><pre><code>PacletDirectoryLoad["/path/to/Summa/Summa"]</code></pre><button type="button" data-copy>Copy</button></div>
+<p>Summa has no dependencies. It needs Mathematica 12.1 or later and is tested with 15.0. In the examples of this manual it is loaded by</p>
+<div class="code"><pre><code>Needs["Summa`"]</code></pre><button type="button" data-copy>Copy</button></div>
+<h3 class="call" id="$SummaVersion"><a href="#$SummaVersion"><b>$SummaVersion</b></a></h3>
+<p>The version of the package, a string.</p>
+<div class="code"><pre><code>{$SummaVersion, $SummaUpdateCheck}</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{"1.1.2", True}</code></pre>
+<p>Loaded in a notebook, the package prints a banner: its logo, the attribution “Summa, by Nazzareno Africani”, the version, the license, how to cite it, and links to the repository and the website. A script prints nothing and never checks for updates.</p>
+<h3 class="call" id="SummaUpdateCheck"><span id="$SummaUpdateCheck"></span><a href="#SummaUpdateCheck"><b>SummaUpdateCheck</b>, <b>$SummaUpdateCheck</b></a></h3>
+<p>At most once a day, in the background, loading the package in a notebook asks GitHub (<code>api.github.com</code>) for the latest release and, if it is newer than <code><a class="function" href="#$SummaVersion">$SummaVersion</a></code>, adds to the banner the <code>PacletInstall</code> line of that release; any failure is silent, and a session without access to the Internet never asks. <code>$SummaUpdateCheck = False</code> before <code>Needs["Summa`"]</code> (in <code>init.m</code> for good) turns the check off; the setting is kept when the package is loaded again. <code>SummaUpdateCheck[]</code> asks by hand and waits for the answer: it gives <code>&lt;|"InstalledVersion" -&gt; …, "LatestVersion" -&gt; …, "InstallLine" -&gt; …|&gt;</code>, and prints the <code>PacletInstall</code> line when the latest release is newer; when the release cannot be read it gives <code>$Failed</code> with the message <code>SummaUpdateCheck::latest</code>. This is the only access of the package to the network.</p>
+<p>The test suite runs with <code>wolfram -script Tests/RunTests.wls</code>.</p>
+<h2 id="conventions"><a href="#conventions"><span class="number">2</span>Conventions</a></h2>
+<ul><li><b>Subscripts.</b> In a string specification each index is one character: letters, digits or any Unicode letter, case-sensitive (<code>i</code> and <code>I</code> are different indices). Subscripts are separated by commas; spaces, tabs and new lines are ignored. The arrow is <code>-&gt;</code>, <code>→</code> (<code>\[RightArrow]</code>), <code>\[LongRightArrow]</code> or <code>\[Rule]</code>. In the list syntax a subscript is a list, and an index is any expression.</li><li><b>Summation.</b> An index that appears in the operands and not in the output is summed over; an index of the output is kept. An index can appear any number of times, within one operand (diagonals and traces) and across operands (batch indices and hyperedges). An index written twice in the output puts the result on a diagonal (in numpy it is an error).</li><li><b>Implicit output.</b> Without the arrow, the output has the indices that appear exactly once, sorted: by character code in a string specification (upper case before lower case), in canonical order (<code>Sort</code>) in the list syntax; the indices of the ellipsis come first.</li><li><b>Ellipsis.</b> <code>...</code> (or <code>…</code>) stands for the leading axes that a subscript does not name, at most once per subscript. The ellipses of the operands are aligned from the right and broadcast as in numpy; when the operands have such axes, an explicit output must contain <code>...</code>.</li><li><b>Dimensions.</b> An index has one dimension in all its places; an axis of size 1 is broadcast against a larger one. The places of an index repeated within one operand must have the same dimension.</li><li><b>Operands.</b> A tensor is a rectangular list (packed or not), a <code>SparseArray</code>, a <code>NumericArray</code>, a <code>SymmetrizedArray</code> or a <code>QuantityArray</code>; any other argument, <code>Sqrt[2]</code> or <code>a + b</code> included, is a scalar, with the empty subscript. Entries can be numbers of any kind or symbolic expressions. A result with no index is a scalar.</li><li><b>Paths.</b> A contraction path is a list of pairs in the linear format of numpy and opt_einsum, 1-based: each pair gives the positions of two tensors in the current list, which are removed; their result is appended at the end.</li><li><b>Costs.</b> The cost of a pairwise contraction is the number of terms of its sum, the product of the dimensions of all its indices; the cost of a path (<code>"Flops"</code>) is the sum over its steps, plus the size of each operand with a diagonal or an index summed alone. The naive cost (<code>"NaiveFlops"</code>) is the product of the dimensions of all the indices times the number of operands minus one (at least one).</li></ul>
+<p>Spaces, Unicode letters and the arrow <span class="keep"><svg class="f" role="img" aria-label="\to" style="width:1.267em;height:0.581em;vertical-align:-0.100em;margin:0 -0.10em" viewBox="0 0 12.62 5.79"><use href="#g-5434740f" x="1.12" y="4.79"/></svg>;</span> and the case of the indices:</p>
+<div class="code"><pre><code>m = {{1, 2}, {3, 4}}; n = {{0, 1}, {1, 1}};
+{Einsum["ij,jk-&gt;ik", m, n], Einsum[" i j , j k -&gt; i k ", m, n],
+ Einsum["αβ,βγ→αγ", m, n]}</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{{{2, 3}, {4, 7}}, {{2, 3}, {4, 7}}, {{2, 3}, {4, 7}}}</code></pre>
+<div class="code"><pre><code>Einsum["iI,iI-&gt;", m, n] == Total[m n, 2]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>True</code></pre>
+<p>The implicit output, in a string and in the list syntax (<code>"Spec"</code> of <code><a class="function" href="#EinsumPath">EinsumPath</a></code> writes it out):</p>
+<div class="code"><pre><code>{EinsumPath["iB,ia", {{2, 3}, {2, 4}}]["Spec"],
+ EinsumPath[{{x, 2}, {2, "y"}}, {{2, 3}, {3, 4}}]["Spec"]}</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{"iB,ia-&gt;Ba", "{x,2},{2,y}-&gt;{y,x}"}</code></pre>
+<p>The ellipsis comes first in the implicit output; it can also stand for trailing axes:</p>
+<div class="code"><pre><code>SeedRandom[1];
+s1 = RandomInteger[9, {6, 5, 2, 3}]; s2 = RandomInteger[9, {5, 3, 4}];
+{Dimensions[Einsum["...ij,...jk", s1, s2]],
+ Dimensions[Einsum["i...,i...-&gt;...", m, n]]}</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{{6, 5, 2, 4}, {2}}</code></pre>
+<p>Broadcasting of an axis of size 1, and the dimensions of a diagonal, which are not broadcast:</p>
+<div class="code"><pre><code>Einsum["ij,ij-&gt;ij", {{1, 2}, {3, 4}, {5, 6}}, {{10, 100}}]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{{10, 200}, {30, 400}, {50, 600}}</code></pre>
+<div class="code"><pre><code>Einsum["ii-&gt;i", {{1, 2, 3}}]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::dim: Index i has incompatible dimensions {1, 3}.
+$Failed</code></pre>
+<p>Scalars, and a sum over all the entries:</p>
+<div class="code"><pre><code>{Einsum[",-&gt;", 2, 3], Einsum["ij,-&gt;ij", m, x], Einsum["i-&gt;", {a, b, c}]}</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{6, {{x, 2*x}, {3*x, 4*x}}, a + b + c}</code></pre>
+<h2 id="Einsum"><a href="#Einsum"><span class="number">3</span>Einsum</a></h2>
+
+<p><code>Einsum["spec", t1, t2, …]</code> evaluates the einsum of the string <code>spec</code>, as <code>"ij,jk-&gt;ik"</code>. <code>Einsum[{sub1, sub2, …} -&gt; out, t1, t2, …]</code> takes the subscripts as lists of indices (or as strings), <code>Einsum[{sub1, sub2, …}, …]</code> has the implicit output and <code>Einsum["in" -&gt; "out", …]</code> is the string form written as a rule. The order of the contractions is chosen, each pairwise contraction runs on a kernel (BLAS <code>Dot</code>, a batched or a broadcasting product), and the plan is cached.</p>
+<div class="code"><pre><code>{Einsum[{"ij", "jk"} -&gt; "ki", m, n], Einsum["ij" -&gt; "ji", m],
+ Einsum[{{1, 2}, {2, 3}} -&gt; {3, 1}, m, n], Einsum[{{"row", "col"}}, m]}</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{{{2, 4}, {3, 7}}, {{1, 3}, {2, 4}}, {{2, 4}, {3, 7}}, {{1, 3}, {2, 4}}}</code></pre>
+
+<p>Options:</p>
+<div class="scroll"><table><thead><tr><th>option</th><th>default</th><th>values</th></tr></thead><tbody><tr><td><code>"Path"</code></td><td><code>Automatic</code></td><td><code>Automatic</code>: <code>"Optimal"</code> up to 8 tensors, beyond the cheaper of <code>"Greedy"</code> and <code>"Sequential"</code>; <code>"Optimal"</code>: the cheapest path, by dynamic programming over the subsets of the tensors (up to 14 tensors); <code>"Greedy"</code>: at each step the pair that least increases the size (opt_einsum); <code>"Sequential"</code>: from left to right; <code>{{i, j}, …}</code>: a complete path of your own (linear format, 1-based)</td></tr><tr><td><code>"BatchMethod"</code></td><td><code>Automatic</code></td><td>the kernel of a batched contraction: <code>Automatic</code> (a cost model), <code>"Dot"</code> (a loop of <code>Dot</code>) or <code>"Vectorized"</code> (products of vectors as long as the batch)</td></tr><tr><td><code>"Cache"</code></td><td><code>True</code></td><td><code>False</code>: the plan is made again and not kept</td></tr><tr><td><code>"Operations"</code></td><td><code>{Plus, Times}</code></td><td>the sum and the product (see <i>Other operations</i>)</td></tr></tbody></table></div>
+<p>The result does not depend on the first three options, only the time to get it:</p>
+<div class="code"><pre><code>SeedRandom[2]; {ma, mb, mc} = RandomInteger[{-9, 9}, {3, 4, 4}];
+Table[Einsum["ij,jk,kl-&gt;il", ma, mb, mc, "Path" -&gt; p] == ma . mb . mc,
+ {p, {Automatic, "Optimal", "Greedy", "Sequential", {{2, 3}, {1, 2}}}}]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{True, True, True, True, True}</code></pre>
+<div class="code"><pre><code>SeedRandom[3];
+xs = RandomInteger[{-9, 9}, {50, 3, 4}]; ys = RandomInteger[{-9, 9}, {50, 4, 2}];
+Table[Einsum["bij,bjk-&gt;bik", xs, ys, "BatchMethod" -&gt; b] ==
+  MapThread[Dot, {xs, ys}], {b, {Automatic, "Dot", "Vectorized"}}]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{True, True, True}</code></pre>
+<div class="code"><pre><code>Einsum["ij,jk-&gt;ik", m, n, "Cache" -&gt; False]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{{2, 3}, {4, 7}}</code></pre>
+<p>An unknown option gives a message and is ignored:</p>
+<div class="code"><pre><code>Einsum["ij-&gt;ji", m, "Foo" -&gt; 1]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::optx: Unknown option Foo in Einsum.
+{{1, 3}, {2, 4}}</code></pre>
+<h3 id="the-output"><a href="#the-output">The output</a></h3>
+<p>An index written twice puts the result on a diagonal, and parentheses join indices into one:</p>
+<div class="code"><pre><code>{Einsum["i-&gt;ii", {a, b}],
+ Einsum["ij,kl-&gt;(ik)(jl)", {{a, b}, {c, d}}, {{0, 1}, {1, 0}}]}</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{{{a, 0}, {0, b}}, {{0, a, 0, b}, {a, 0, b, 0}, {0, c, 0, d}, {c, 0, d, 0}}}</code></pre>
+<h3 id="other-operations"><a href="#other-operations">Other operations</a></h3>
+<p><code>"Operations"</code> <code>-&gt; {sum, product}</code> replaces the sum and the product, <code>{Plus, Times}</code> by default, with the same order of the contractions. With <code>{Min, Plus}</code> a product of matrices of distances gives the lengths of the shortest paths, and the network of a partition function gives the energy of the ground state; with <code>{Max, Times}</code> the network of a probability gives the probability of the most probable configuration. The calculation is element by element, without BLAS, and needs the memory of all the indices of a step.</p>
+<div class="code"><pre><code>distances = {{0, 3, 8}, {3, 0, 2}, {8, 2, 0}};
+Einsum["ij,jk-&gt;ik", distances, distances, "Operations" -&gt; {Min, Plus}]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{{0, 3, 5}, {3, 0, 2}, {5, 2, 0}}</code></pre>
+<h2 id="EinsumGradient"><a href="#EinsumGradient"><span class="number">4</span>EinsumGradient</a></h2>
+<p><code>EinsumGradient[spec, k, t1, t2, …]</code> is the derivative of the result with respect to the elements of the <span class="keep"><svg class="f" role="img" aria-label="k" style="width:0.674em;height:0.937em;vertical-align:-0.109em;margin:0 -0.10em" viewBox="0 0 6.71 9.34"><use href="#g-c66307d3" x="1.12" y="8.25"/></svg></span>-th tensor, with the others fixed: the network with that tensor taken away. Its indices are those of the output followed by those of the tensor. When the same array is given in more than one place, its derivative is the sum of the gradients of the places. The sweeps of a variational or of an alternating-least-squares algorithm, the environment of a tensor in a network and the sensitivities of an energy are gradients of this kind. The derivative of a bilinear form with respect to its matrix, and that of the sum of the squares of a matrix with respect to the first of its two places, half of the total:</p>
+<div class="code"><pre><code>{EinsumGradient["i,ij,j-&gt;", 2, {x, y}, {{a, b}, {c, d}}, {u, v}],
+ EinsumGradient["ij,ij-&gt;", 1, {{a, b}, {c, d}}, {{a, b}, {c, d}}]}</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{{{u*x, v*x}, {u*y, v*y}}, {{a, b}, {c, d}}}</code></pre>
+<h2 id="EinsumPath"><a href="#EinsumPath"><span class="number">5</span>EinsumPath</a></h2>
+<p><code>EinsumPath[spec, t1, t2, …]</code> or <code>EinsumPath[spec, {dims1, dims2, …}]</code> describes the contraction path of an einsum and its cost, from the shapes alone: an association with</p>
+<div class="scroll"><table><thead><tr><th>key</th><th></th></tr></thead><tbody><tr><td><code>"Spec"</code></td><td>the specification, written out (with the implicit output)</td></tr><tr><td><code>"Path"</code></td><td>the path, in the linear format of numpy, 1-based</td></tr><tr><td><code>"Method"</code></td><td><code>"Optimal"</code>, <code>"Greedy"</code>, <code>"Sequential"</code>, <code>"User"</code>, or <code>"Trivial"</code> (one or two tensors)</td></tr><tr><td><code>"Contractions"</code></td><td>the specification of each pairwise contraction</td></tr><tr><td><code>"StepFlops"</code></td><td>the cost of each pairwise contraction</td></tr><tr><td><code>"Flops"</code></td><td>the cost of the path</td></tr><tr><td><code>"NaiveFlops"</code></td><td>the cost of the sum written out over all the indices at once</td></tr><tr><td><code>"Speedup"</code></td><td><code>"NaiveFlops"</code>/<code>"Flops"</code></td></tr><tr><td><code>"LargestIntermediate"</code></td><td>the size of the largest tensor built on the way</td></tr></tbody></table></div>
+<p>Option <code>"Path"</code>, with the values of <code><a class="function" href="#Einsum">Einsum</a></code>. The product of three matrices: <span class="keep"><svg class="f" role="img" aria-label="A" style="width:0.997em;height:0.909em;vertical-align:-0.104em;margin:0 -0.10em" viewBox="0 0 9.93 9.06"><use href="#g-2ef31019" x="1.62" y="8.02"/></svg></span> times <span class="keep"><svg class="f" role="img" aria-label="B" style="width:0.856em;height:0.896em;vertical-align:-0.104em;margin:0 -0.10em" viewBox="0 0 8.53 8.93"><use href="#g-e65db2c8" x="1.32" y="7.89"/></svg></span> first, which is cheaper than <span class="keep"><svg class="f" role="img" aria-label="B" style="width:0.856em;height:0.896em;vertical-align:-0.104em;margin:0 -0.10em" viewBox="0 0 8.53 8.93"><use href="#g-e65db2c8" x="1.32" y="7.89"/></svg></span> times <span class="keep"><svg class="f" role="img" aria-label="C" style="width:0.898em;height:0.923em;vertical-align:-0.119em;margin:0 -0.10em" viewBox="0 0 8.95 9.2"><use href="#g-3db0b64c" x="1.08" y="8.01"/></svg></span> first:</p>
+<div class="code"><pre><code>EinsumPath["ij,jk,kl-&gt;il", {{2, 30}, {30, 40}, {40, 3}}]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>&lt;|"Spec" -&gt; "ij,jk,kl-&gt;il", "Path" -&gt; {{1, 2}, {1, 2}}, "Method" -&gt; "Optimal", 
+ "Contractions" -&gt; {"ij,jk-&gt;ik", "ik,kl-&gt;il"}, "StepFlops" -&gt; {2400., 240.}, 
+ "Flops" -&gt; 2640., "NaiveFlops" -&gt; 14400., "Speedup" -&gt; 5.45455, 
+ "LargestIntermediate" -&gt; 80.|&gt;</code></pre>
+<div class="code"><pre><code>userPath = EinsumPath["ij,jk,kl-&gt;il", {{2, 30}, {30, 40}, {40, 3}},
+   "Path" -&gt; {{2, 3}, {1, 2}}];
+userPath[[{"Path", "Method", "Contractions", "StepFlops", "Flops"}]]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>&lt;|"Path" -&gt; {{2, 3}, {1, 2}}, "Method" -&gt; "User", 
+ "Contractions" -&gt; {"jk,kl-&gt;jl", "ij,jl-&gt;il"}, "StepFlops" -&gt; {3600., 180.}, 
+ "Flops" -&gt; 3780.|&gt;</code></pre>
+<p>The tensors or their dimensions give the same description:</p>
+<div class="code"><pre><code>EinsumPath["ij,jk,kl-&gt;il", RandomReal[1, {2, 30}], RandomReal[1, {30, 40}],
+   RandomReal[1, {40, 3}]] ===
+ EinsumPath["ij,jk,kl-&gt;il", {{2, 30}, {30, 40}, {40, 3}}]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>True</code></pre>
+<p>With one or two tensors there is nothing to choose; an operand with a diagonal or an index summed alone costs its size, and the speed-up can then be below 1:</p>
+<div class="code"><pre><code>{EinsumPath["ij,jk-&gt;ik", {{2, 3}, {3, 4}}]["Method"],
+ EinsumPath["iij-&gt;j", {{3, 3, 4}}][[{"Flops", "NaiveFlops"}]]}</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{"Trivial", &lt;|"Flops" -&gt; 36., "NaiveFlops" -&gt; 12.|&gt;}</code></pre>
+<h2 id="EinsumFunction"><a href="#EinsumFunction"><span class="number">6</span>EinsumFunction</a></h2>
+
+
+<p><code>EinsumFunction[spec, {dims1, dims2, …}]</code> makes the plan of an einsum once, for tensors of the given dimensions (<code>{}</code> for a scalar), and gives a function: <code>ef[t1, t2, …]</code> runs the plan. Tensors of other dimensions give <code>Einsum::mismatch</code> and <code>$Failed</code>. Options <code>"Path"</code> and <code>"BatchMethod"</code>, as <code><a class="function" href="#Einsum">Einsum</a></code>. In a notebook it shows a summary box with the icon of the network, the specification and the cost; opened, it shows the shapes, the naive cost, the speed-up, the largest intermediate and the path.</p>
+<div class="code"><pre><code>ef = EinsumFunction["bij,bjk-&gt;bik", {{4, 3, 2}, {4, 2, 5}}]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><img src="pictures/efsummary.svg" width="235" alt="What the example gives" loading="lazy"></figure>
+<div class="code"><pre><code>SeedRandom[4]; bx = RandomInteger[9, {4, 3, 2}]; by = RandomInteger[9, {4, 2, 5}];
+ef[bx, by] == Table[bx[[b]] . by[[b]], {b, 4}]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>True</code></pre>
+<div class="code"><pre><code>EinsumFunction[",ij-&gt;ij", {{}, {2, 2}}][Sin[x], m]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{{Sin[x], 2*Sin[x]}, {3*Sin[x], 4*Sin[x]}}</code></pre>
+
+<p>Its properties:</p>
+<div class="scroll"><table><thead><tr><th>property</th><th></th></tr></thead><tbody><tr><td><code>"Spec"</code>, <code>"Path"</code>, <code>"Method"</code>, <code>"Flops"</code>, …</td><td><code>"NaiveFlops"</code>, <code>"Speedup"</code>, <code>"LargestIntermediate"</code>, <code>"Contractions"</code>: as in <code><a class="function" href="#EinsumPath">EinsumPath</a></code></td></tr><tr><td><code>"Shapes"</code></td><td>the dimensions of the operands</td></tr><tr><td><code>"Diagram"</code></td><td><code><a class="function" href="#EinsumDiagram">EinsumDiagram</a></code> of the einsum, with the dimensions and <code>"ShowPath" -&gt; True</code></td></tr><tr><td><code>"Tree"</code></td><td><code><a class="function" href="#EinsumTree">EinsumTree</a></code> of the einsum, with the dimensions</td></tr><tr><td><code>"Plan"</code></td><td>the plan itself, an association, for inspection (its form may change between versions)</td></tr><tr><td><code>"Properties"</code></td><td>the list of the properties</td></tr></tbody></table></div>
+<div class="code"><pre><code>ef["Properties"]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{"Spec", "Shapes", "Path", "Method", "Flops", "NaiveFlops", "Speedup", 
+ "LargestIntermediate", "Contractions", "Diagram", "Tree", "Plan"}</code></pre>
+<div class="code"><pre><code>AssociationMap[ef, {"Spec", "Shapes", "Path", "Method", "Flops", "NaiveFlops",
+  "Speedup", "LargestIntermediate", "Contractions"}]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>&lt;|"Spec" -&gt; "bij,bjk-&gt;bik", "Shapes" -&gt; {{4, 3, 2}, {4, 2, 5}}, 
+ "Path" -&gt; {{1, 2}}, "Method" -&gt; "Trivial", "Flops" -&gt; 120., 
+ "NaiveFlops" -&gt; 120., "Speedup" -&gt; 1., "LargestIntermediate" -&gt; 60., 
+ "Contractions" -&gt; {"bij,bjk-&gt;bik"}|&gt;</code></pre>
+<div class="code"><pre><code>Keys[ef["Plan"]]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{"Spec", "Shapes", "Names", "Inputs", "Output", "Spread", "Groups", "Dims", 
+ "Type", "Pre", "Sets", "SSA", "Method", "Steps", "Final", "FinalPerm", 
+ "Flops", "NaiveFlops", "LargestIntermediate"}</code></pre>
+<div class="code"><pre><code>ef["Diagram"]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><img src="pictures/efdiagram.svg" width="280" alt="What the example gives" loading="lazy"></figure>
+<div class="code"><pre><code>ef[by, bx]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::mismatch: The tensors have dimensions {{4, 2, 5}, {4, 3, 2}}, but the EinsumFunction was compiled for {{4, 3, 2}, {4, 2, 5}}.
+$Failed</code></pre>
+<h2 id="EinsumDiagram"><a href="#EinsumDiagram"><span class="number">7</span>EinsumDiagram</a></h2>
+<p><code>EinsumDiagram[spec]</code> draws the tensor network of an einsum; <code>EinsumDiagram[spec, t1, t2, …]</code> or <code>EinsumDiagram[spec, {dims1, dims2, …}]</code> also writes the dimensions. Every index is a COPY tensor with one leg for each time it appears, plus one if it is in the output, and is drawn by the number of its legs:</p>
+<div class="scroll"><table><thead><tr><th>index</th><th>drawn as</th></tr></thead><tbody><tr><td>two legs, in two tensors</td><td>a bond, with the name of the index in the middle</td></tr><tr><td>two legs, in one tensor and the output</td><td>an open leg, in blue</td></tr><tr><td>two legs, in one tensor</td><td>a loop: a trace</td></tr><tr><td>one leg (summed in one tensor alone)</td><td>a dashed leg ending in a small circle: a contraction with the vector of ones</td></tr><tr><td>three legs or more</td><td>a hyperedge: a purple dot joined to the tensors (and an open leg if it is in the output)</td></tr></tbody></table></div>
+<p>Bonds get thicker as their dimension grows (on a logarithmic scale); tensors with the same name have the same colour; in a notebook, a tooltip on each element tells its indices, dimensions and role. The automatic layout is classical multidimensional scaling of the distances in the graph, refined by stress majorisation, with the dangling legs in the free angular gaps. Options:</p>
+<div class="scroll"><table><thead><tr><th>option</th><th>default</th><th></th></tr></thead><tbody><tr><td><code>"TensorNames"</code></td><td><code>Automatic</code></td><td>the names of the symbols passed as tensors, otherwise A, B, C, …; or a list</td></tr><tr><td><code>"ShowDimensions"</code></td><td><code>Automatic</code></td><td>the dimensions next to the indices, when they are known; <code>False</code></td></tr><tr><td><code>"ShowPath"</code></td><td><code>False</code></td><td><code>True</code>: each bond marked with the step at which it is contracted</td></tr><tr><td><code>"Path"</code></td><td><code>Automatic</code></td><td>the path drawn by <code>"ShowPath"</code> and <code>"Steps"</code>, as in <code><a class="function" href="#Einsum">Einsum</a></code></td></tr><tr><td><code>"Layout"</code></td><td><code>Automatic</code></td><td><code>"Circle"</code>, <code>"Line"</code>, or the coordinates of the tensors, <code>{{x1, y1}, …}</code></td></tr><tr><td><code>"Colors"</code></td><td><code>"Tensors"</code></td><td><code>"Indices"</code>: every index in its own colour, wire and label, and the tensors white</td></tr><tr><td><code>"Highlight"</code></td><td><code>{}</code></td><td>the positions of the tensors drawn with a thick border</td></tr><tr><td><code>"Steps"</code></td><td><code>False</code></td><td><code>True</code>: a list of pictures, one per step and one of the result</td></tr><tr><td><code>"DefaultDimension"</code></td><td>8</td><td>the dimension of every index for the path, when no dimensions are given</td></tr><tr><td><code>ImageSize</code>, <code>Background</code></td><td><code>Automatic</code>, <code>White</code></td><td>as in <code>Graphics</code></td></tr></tbody></table></div>
+
+<p>A hyperedge kept in the output:</p>
+<div class="code"><pre><code>EinsumDiagram["ai,bi,ci-&gt;abci", ImageSize -&gt; 260]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><img src="pictures/diagramplain.svg" width="226" alt="What the example gives" loading="lazy"></figure>
+
+<p>The layouts <code>"Circle"</code>, <code>"Line"</code> and coordinates of your own, with names and highlighted tensors:</p>
+<div class="code"><pre><code>EinsumDiagram["ab,bc,ca-&gt;", "Layout" -&gt; "Circle", "TensorNames" -&gt; {"X", "Y", "Z"}]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><img src="pictures/diagramcircle.svg" width="191" alt="What the example gives" loading="lazy"></figure>
+<div class="code"><pre><code>EinsumDiagram["ij,jk,kl-&gt;il", "Layout" -&gt; "Line"]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><img src="pictures/diagramline.svg" width="436" alt="What the example gives" loading="lazy"></figure>
+<div class="code"><pre><code>EinsumDiagram["ab,bc,cd,da-&gt;", "Layout" -&gt; {{0, 0}, {1.4, 0}, {1.4, 1.4}, {0, 1.4}},
+ "Highlight" -&gt; {1, 3}]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><img src="pictures/diagramcoordinates.svg" width="199" alt="What the example gives" loading="lazy"></figure>
+
+<p>Tensors passed as symbols are named after them, and the dimensions are written:</p>
+<div class="code"><pre><code>SeedRandom[5]; psi = RandomReal[1, {2, 30}];
+EinsumDiagram["ai,bi-&gt;ab", psi, psi]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><img src="pictures/diagramsymbols.svg" width="298" alt="What the example gives" loading="lazy"></figure>
+
+<p>The path, with the dimensions given but not written, and with the default dimension of every index:</p>
+<div class="code"><pre><code>EinsumDiagram["ij,jk,kl-&gt;il", {{2, 300}, {300, 40}, {40, 3}}, "ShowPath" -&gt; True,
+ "ShowDimensions" -&gt; False]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><img src="pictures/diagramdimensions.svg" width="384" alt="What the example gives" loading="lazy"></figure>
+<div class="code"><pre><code>EinsumDiagram["ij,jk,kl-&gt;il", "ShowPath" -&gt; True, "DefaultDimension" -&gt; 2]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><img src="pictures/diagramdefault.svg" width="384" alt="What the example gives" loading="lazy"></figure>
+<p><code>"Steps" -&gt; True</code> gives a list of pictures with the same plot range, to be shown by <code>ListAnimate</code>:</p>
+<div class="code"><pre><code>frames = EinsumDiagram["ij,jk,kl-&gt;il", {{2, 30}, {30, 40}, {40, 3}},
+   "Steps" -&gt; True];
+{Length[frames], Head /@ frames}</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{3, {Graphics, Graphics, Graphics}}</code></pre>
+<h2 id="EinsumTree"><a href="#EinsumTree"><span class="number">8</span>EinsumTree</a></h2>
+
+<p><code>EinsumTree[spec, t1, t2, …]</code> or <code>EinsumTree[spec, {dims1, dims2, …}]</code> draws the contraction tree of the path: the leaves are the tensors, with their subscripts; each box is an intermediate, with its indices, the indices summed at that step (or “batch” and “outer” when none is summed) and its cost; the box of the result has an orange border. The title gives the specification, the cost of the path, the naive cost, the speed-up and the largest intermediate. Without dimensions (<code>EinsumTree[spec]</code>) the path is the one for <code>"DefaultDimension"</code> and the costs are not written. Options <code>"TensorNames"</code>, <code>"Path"</code>, <code>"DefaultDimension"</code>, <code>ImageSize</code> and <code>Background</code>, as in <code><a class="function" href="#EinsumDiagram">EinsumDiagram</a></code>.</p>
+<div class="code"><pre><code>EinsumTree["ai,bi,ci-&gt;abc", {{30, 4}, {50, 4}, {60, 4}}, ImageSize -&gt; 320]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><img src="pictures/tree.svg" width="277" alt="What the example gives" loading="lazy"></figure>
+<div class="code"><pre><code>EinsumTree["ab,bc,cd,de-&gt;ae", "TensorNames" -&gt; {"P", "Q", "R", "S"},
+ ImageSize -&gt; 360]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><img src="pictures/treenodims.svg" width="312" alt="What the example gives" loading="lazy"></figure>
+<h2 id="the-plan-cache"><a href="#the-plan-cache"><span class="number">9</span>The plan cache</a></h2>
+<h3 class="call" id="EinsumClearCache"><a href="#EinsumClearCache"><b>EinsumClearCache</b></a></h3>
+<p><code><a class="function" href="#Einsum">Einsum</a></code> keeps the plan of each call, keyed by the specification, the shapes and the options <code>"Path"</code> and <code>"BatchMethod"</code>; a second call with the same key goes straight to the kernels. The cache holds up to 2000 plans and is emptied when full; <code>EinsumClearCache[]</code> empties it.</p>
+<div class="code"><pre><code>EinsumClearCache[]</code></pre><button type="button" data-copy>Copy</button></div>
+<h2 id="messages"><a href="#messages"><span class="number">10</span>Messages</a></h2>
+<p><code><a class="function" href="#Einsum">Einsum</a></code>, <code><a class="function" href="#EinsumPath">EinsumPath</a></code>, <code><a class="function" href="#EinsumFunction">EinsumFunction</a></code>, <code><a class="function" href="#EinsumDiagram">EinsumDiagram</a></code> and <code><a class="function" href="#EinsumTree">EinsumTree</a></code> give a message and <code>$Failed</code> for an invalid input; <code>Einsum::optbig</code> and the message of an unknown option are warnings, and the computation goes on.</p>
+<div class="scroll"><table><thead><tr><th>message</th><th>when</th></tr></thead><tbody><tr><td><code>Einsum::spec</code></td><td>the specification cannot be read</td></tr><tr><td><code>Einsum::nargs</code></td><td>the number of tensors is not that of the subscripts</td></tr><tr><td><code>Einsum::rank</code></td><td>a tensor has not as many axes as its subscript has indices</td></tr><tr><td><code>Einsum::ellrank</code></td><td>a tensor has fewer axes than the indices named next to its ellipsis</td></tr><tr><td><code>Einsum::ell</code></td><td>a subscript has more than one ellipsis</td></tr><tr><td><code>Einsum::ellout</code></td><td>the operands have ellipsis axes, and the explicit output has no ellipsis</td></tr><tr><td><code>Einsum::dim</code></td><td>an index has different dimensions (other than 1)</td></tr><tr><td><code>Einsum::group</code></td><td>the parentheses of the output enclose the ellipsis, or are in a subscript</td></tr><tr><td><code>Einsum::operations</code></td><td>the option <code>"Operations"</code> is not a pair</td></tr><tr><td><code>EinsumGradient::position</code></td><td>there is no tensor in the position given</td></tr><tr><td><code>Einsum::outnf</code></td><td>an index of the output is in no operand</td></tr><tr><td><code>Einsum::path</code></td><td>the path is not one of the strategies or a complete list of pairs</td></tr><tr><td><code>Einsum::array</code></td><td>an operand is a list that is not a rectangular array</td></tr><tr><td><code>Einsum::mismatch</code></td><td>an <code>EinsumFunction</code> gets tensors of other dimensions (<a href="#EinsumFunction" title="EinsumFunction">section 6</a>)</td></tr><tr><td><code>Einsum::optbig</code></td><td><code>"Optimal"</code> is asked for more than 14 tensors: <code>"Greedy"</code> is used</td></tr><tr><td><code>Einsum::optx</code></td><td>an unknown option (<a href="#Einsum" title="Einsum">section 3</a>)</td></tr><tr><td><code>SummaUpdateCheck::latest</code></td><td>the latest release cannot be read from GitHub</td></tr></tbody></table></div>
+<div class="code"><pre><code>Einsum["ij,jk-&gt;&gt;ik", m, n]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::spec: Invalid einsum specification ij,jk-&gt;&gt;ik.
+$Failed</code></pre>
+<div class="code"><pre><code>Einsum["ij,jk-&gt;ik", m]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::nargs: The specification has 2 operand(s) but 1 tensor(s) were given.
+$Failed</code></pre>
+<div class="code"><pre><code>Einsum["ijk,jk-&gt;ik", m, n]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::rank: Operand 1 has rank 2 but its subscript has 3 indices.
+$Failed</code></pre>
+<div class="code"><pre><code>Einsum["...ijk-&gt;k", m]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::ellrank: Operand 1 has rank 2, smaller than the 3 explicit indices of its subscript.
+$Failed</code></pre>
+<div class="code"><pre><code>Einsum["...i...-&gt;i", m]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::ell: The ellipsis can appear at most once in each subscript.
+$Failed</code></pre>
+<div class="code"><pre><code>Einsum["...i-&gt;i", m]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::ellout: The inputs have broadcast (ellipsis) dimensions, so the output subscript must contain "...".
+$Failed</code></pre>
+<div class="code"><pre><code>Einsum["ij,jk-&gt;ik", m, IdentityMatrix[3]]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::dim: Index j has incompatible dimensions {2, 3}.
+$Failed</code></pre>
+<div class="code"><pre><code>Einsum["...ij-&gt;(...i)j", m]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::group: In ...ij-&gt;(...i)j the parentheses must enclose indices of the output, not the ellipsis.
+$Failed</code></pre>
+<div class="code"><pre><code>Einsum["ij-&gt;iz", m]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::outnf: Output index z does not appear in any input.
+$Failed</code></pre>
+<div class="code"><pre><code>Einsum["ij,jk,kl-&gt;il", m, n, m, "Path" -&gt; {{1, 2}}]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::path: Invalid contraction path {{1, 2}}. Use Automatic, "Optimal", "Greedy", "Sequential" or a complete list of position pairs {{i, j}, …}.
+$Failed</code></pre>
+<div class="code"><pre><code>Einsum["ij,jk-&gt;ik", {{1, 2}, {3}}, n]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::array: Operand 1 is not a rectangular array.
+$Failed</code></pre>
+<div class="code"><pre><code>chain = StringRiffle[Table[FromCharacterCode[{96 + k, 97 + k}], {k, 15}], ","] &lt;&gt;
+   "-&gt;ap";
+EinsumPath[chain, ConstantArray[{2, 2}, 15], "Path" -&gt; "Optimal"]["Method"]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>Einsum::optbig: The exact path search is exponential and 15 tensors exceed the limit of 14; using "Greedy" instead.
+Greedy</code></pre>
+<h2 id="performance"><a href="#performance"><span class="number">11</span>Performance</a></h2>
+<ul><li><b>Packed arrays.</b> <code>Developer`ToPackedArray</code>, <code>RandomReal</code> and <code>N</code> give packed arrays of machine numbers, on which every kernel is fast; <code><a class="function" href="#Einsum">Einsum</a></code> packs its operands when it can, and its results on machine numbers come out packed:</li></ul>
+<div class="code"><pre><code>Developer`PackedArrayQ /@
+ {Einsum["ij,jk-&gt;ik", RandomReal[1, {3, 3}], RandomReal[1, {3, 3}]],
+  Einsum["i,j-&gt;ij", Range[3], Range[4]]}</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out line"><code>{True, True}</code></pre>
+<ul><li><b>Loops.</b> In a loop, use <code><a class="function" href="#EinsumFunction">EinsumFunction</a></code>, or call <code>Einsum</code> always with the same shapes, so that the plan comes from the cache.</li><li><b>Large networks.</b> Beyond 8 tensors the default path is the cheaper of <code>"Greedy"</code> and <code>"Sequential"</code>, not always the best one. When the planning time is negligible against the contraction, try <code>"Path" -&gt; "Optimal"</code> (up to 14 tensors), and compare the two with <code><a class="function" href="#EinsumPath">EinsumPath</a></code>.</li><li><b>Batched contractions.</b> The cost model of <code>"BatchMethod"</code> uses estimates, not timings of your machine; a kernel can be forced with <code>"BatchMethod" -&gt; "Dot"</code> or <code>"Vectorized"</code>.</li><li><b>Sparse arrays.</b> A <code>SparseArray</code> stays sparse in the steps that are matrix products (<code>Dot</code>); the other kernels make it dense.</li><li><b>Timings.</b> <code>Examples/Benchmarks.wl</code> measures <code>Einsum</code> and <code>EinsumFunction</code> on your machine against <code>Dot</code>, <code>MapThread</code>, <code>TensorContract</code> and <code>Total</code>.</li></ul>
+<h2 id="limitations"><a href="#limitations"><span class="number">12</span>Limitations</a></h2>
+<ul><li>The exact search of the path is exponential in the number of tensors: beyond 8 tensors the default is the cheaper of <code>"Greedy"</code> and <code>"Sequential"</code>, and <code>"Optimal"</code> is accepted up to 14.</li><li>A <code>SparseArray</code> stays sparse only in the steps that are matrix products.</li><li>The constants of the cost model of the batched contractions are estimates, not calibrated on your machine.</li></ul>
+<h2 id="citing-summa"><a href="#citing-summa"><span class="number">13</span>Citing Summa</a></h2>
+<p>If you use Summa in published work, please cite it as described in <code>CITATION.cff</code>:</p>
+<div class="code"><pre><code>@software{Summa,
+  author  = {Africani, Nazzareno},
+  title   = {Summa: Einstein summation (einsum) for the Wolfram Language},
+  version = {1.1.2},
+  year    = {2026},
+  url     = {https://github.com/n4sd4q/Summa}
+}</code></pre><button type="button" data-copy>Copy</button></div>
+<h2 id="license"><a href="#license"><span class="number">14</span>License</a></h2>
+<p>Summa is free software, released under the GNU General Public License, version 3 or later (<a href="https://github.com/n4sd4q/Summa/blob/main/LICENSE"><code>LICENSE</code></a>), with two additional terms under its section 7 (<a href="https://github.com/n4sd4q/Summa/blob/main/NOTICE"><code>NOTICE</code></a>): the attribution “Summa, by Nazzareno Africani” and the contents of <code>NOTICE</code> must be kept in all copies and modified versions, in their documentation and in the message printed when the program is loaded in a notebook; and a modified version must be marked as different from the original: it must not be distributed under the name “Summa” alone, and its documentation and its loading message must say that it is a modified version of Summa by Nazzareno Africani, by whom and when it was modified. Copyright © 2026 Nazzareno Africani (SISSA, Trieste).</p>
+
+</main>
+</div>
+<script src="../guides/search.js"></script>
+<script>
+// a button copies the code beside it; where the clipboard is not allowed (a page opened from a file) it selects the code
+document.querySelectorAll('[data-copy]').forEach(function (button) {
+  var word = button.textContent, code = button.parentElement.querySelector('code');
+  button.addEventListener('click', function () {
+    var say = function (t) { button.textContent = t; setTimeout(function () { button.textContent = word; }, 2000); };
+    var select = function () { getSelection().selectAllChildren(code); say(document.execCommand('copy') ? 'Copied' : 'Selected'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { say('Copied'); }, select); else select();
+  });
+});
+// the search: every section of the guides and of the manual and every function is an entry of PAGES (search.js); an entry must have all the words.
+// A dash is a hyphen, and the British and the American spelling of the words that occur here are the same
+(function () {
+  var field = document.getElementById('query'), list = document.getElementById('results');
+  if (!field || !window.PAGES) return;
+  field.parentNode.hidden = false;
+  var fold = function (t) { return t.toLowerCase().replace(/[\u2010-\u2013]/g, '-').replace(/\u2019/g, "'").replace(/iz/g, 'is').replace(/(col|neighb|behavi)our/g, '$1or'); };
+  PAGES.forEach(function (e) { e.title = fold(e.t); e.words = fold(e.k); });
+  function show() {
+    var whole = fold(field.value.trim()), words = whole.split(/\s+/).filter(Boolean);
+    list.textContent = '';
+    if (!words.length) return;
+    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0; }); });
+    // the title that is what was typed comes first, then those that have its first word
+    var rank = function (e) { return e.title === whole ? 2 : +(e.title.indexOf(words[0]) >= 0); };
+    found.sort(function (a, b) { return rank(b) - rank(a); });
+    found.slice(0, 12).forEach(function (e) {
+      var item = list.appendChild(document.createElement('li')), link = item.appendChild(document.createElement('a'));
+      link.href = '../' + e.u; link.textContent = e.t;
+      item.appendChild(document.createElement('span')).textContent = e.p;
+    });
+    if (!found.length) list.appendChild(document.createElement('li')).textContent = 'Nothing found';
+    if (found.length > 12) list.appendChild(document.createElement('li')).textContent = 'and ' + (found.length - 12) + ' more';
+  }
+  field.addEventListener('input', show);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); field.focus(); }
+    if (e.key === 'Escape' && document.activeElement === field) { field.value = ''; show(); }
+  });
+  show();
+})();
+</script>
+</body>
+</html>

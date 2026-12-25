@@ -131,5 +131,5 @@ GraphicsColumn[frames]
 <p align="center"><img src="images/steps.png" width="484" alt="Three frames: step 1/2 contracts B and C into BC (10^5 flops), step 2/2 contracts A and BC into ABC (10^5 flops), and the result ABC with 2·10^5 flops in all"></p>
 
 The option `"Path"` draws another order. The contraction tree of the order, with the cost of every step, is drawn by
-`EinsumTree` ([Orders and costs](Orders-and-Costs#the-contraction-tree)); `EinsumFunction[...]["Diagram"]` and
+`EinsumTree` ([Orders and costs](Orders-and-Costs.md#the-contraction-tree)); `EinsumFunction[...]["Diagram"]` and
 `["Tree"]` draw those of a compiled einsum.

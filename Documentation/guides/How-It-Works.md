@@ -21,7 +21,7 @@ ba,cb->ac
 ```
 
 Every index must have one dimension in all the tensors that have it, or the dimension 1, which is broadcast. A wrong
-einsum stops here, with one message ([FAQ](FAQ#what-do-the-error-messages-mean)).
+einsum stops here, with one message ([FAQ](FAQ.md#what-do-the-error-messages-mean)).
 
 ## The preprocessing of each tensor
 

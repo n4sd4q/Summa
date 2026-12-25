@@ -9,7 +9,7 @@ contract[network_, kept_: {}] := Einsum[Keys[network] -> kept, Sequence @@ Value
 ```
 
 The function `contract` takes a network as a list of rules `labels -> tensor`, where the labels can be [any
-expressions](Syntax#labels-of-any-kind), and the list of the indices kept in the result, by default none.
+expressions](Syntax.md#labels-of-any-kind), and the list of the indices kept in the result, by default none.
 
 ## Coverings of a lattice with dimers
 

@@ -91,7 +91,7 @@ Einsum["i,i,i->i", {a, b}, {c, d}, {e, f}]
 $$\\{a c e,b d f\\}$$
 
 In a drawing of the network such an index is a hyperedge, a dot joined to all the tensors that share it
-([Diagrams](Diagrams#how-indices-are-drawn)).
+([Diagrams](Diagrams.md#how-indices-are-drawn)).
 
 ## Batch indices
 

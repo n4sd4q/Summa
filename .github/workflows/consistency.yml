@@ -1,0 +1,12 @@
+# Checks, without Mathematica, that the version, the PDFs, the badge of the tests and the links are up to date.
+name: consistency
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python3 Development/check_consistency.py

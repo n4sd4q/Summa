@@ -260,16 +260,3 @@ TableForm[kernels @@@ {{"ij,jk->ik", {{300, 300}, {300, 300}}},
     {"kh,kh->h", {{100, 100}, {100, 100}}}, {"ij,j->ij", {{100, 100}, {100}}},
     {"ijk,ijk,ijk->", {{10, 10, 10}, {10, 10, 10}, {10, 10, 10}}}},
  TableHeadings -> {None, {"spec", "dimensions", "kernels"}}]
-
-(* ::Example:: exhaustive *)
-allPaths[1] = {{}};
-allPaths[k_] := Join @@ Table[Prepend[#, p] & /@ allPaths[k - 1],
-   {p, Subsets[Range[k], {2}]}];
-costs = EinsumPath[spec5, dims5, "Path" -> #]["Flops"] & /@ allPaths[5];
-{Length[costs], Min[costs], EinsumPath[spec5, dims5]["Flops"]}
-
-(* ::Example:: explicitsum *)
-SeedRandom[5]; {ta, tb, tc} = RandomInteger[{-5, 5}, {3, 3, 4, 3}];
-Einsum["iaj,jbk,kci->abc", ta, tb, tc] ==
- Table[Sum[ta[[i, a, j]] tb[[j, b, k]] tc[[k, c, i]], {i, 3}, {j, 3}, {k, 3}],
-  {a, 4}, {b, 4}, {c, 4}]

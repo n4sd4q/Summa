@@ -73,7 +73,7 @@ A wrong einsum prints one message, and gives `$Failed`; two messages are only wa
 
 ## Can the entries be exact, symbolic, complex or sparse?
 
-Yes. Exact and symbolic entries give exact results ([The syntax](Syntax)). Complex numbers are multiplied as they are,
+Yes. Exact and symbolic entries give exact results ([The syntax](Syntax.md)). Complex numbers are multiplied as they are,
 with no conjugation: write `Conjugate` where the formula has it.
 
 ```mathematica
@@ -102,7 +102,7 @@ Without the arrow, the result has its indices in alphabetical order, `"ab"`, as 
 When the same einsum is computed many times with the same shapes, in a loop over small tensors, where the time spent
 outside the arithmetic matters: `Einsum` already keeps its plans in a cache, and `EinsumFunction` also skips the lookup
 and the options. It also keeps the order, its cost and its drawings at hand (`ef["Properties"]`). See
-[Speed](Speed#einsumfunction-in-loops).
+[Speed](Speed.md#einsumfunction-in-loops).
 
 ## Why not TensorContract or EinsteinSummation?
 
@@ -114,13 +114,13 @@ tensors is another matter: `TensorContract` can sum over three slots and more
 product first: for `"ai,bi,ci->abc"` with three 40×8 matrices, 262 MB for a result of half a megabyte.
 And it cannot keep a shared index in the result, as a batch index. The resource function `EinsteinSummation` refuses an index
 that appears three times (`{{i}, {i}, {i}} -> {}`) and a batch index kept in the result
-(`{{k, a, b}, {k, b, c}} -> {k, a, c}`). See [Repeated indices](Repeated-Indices#without-summa).
+(`{{k, a, b}, {k, b, c}} -> {k, a, c}`). See [Repeated indices](Repeated-Indices.md#without-summa).
 
 ## How large can a network be?
 
 Any number of tensors: the exact search of the order goes up to eight tensors by default and fourteen on request;
 beyond, the order is the cheaper of a greedy one and of the one in which the tensors are written. The limit is the memory of the largest intermediate tensor, which `EinsumPath` gives before
-computing (`"LargestIntermediate"`, in entries). See [Orders and costs](Orders-and-Costs#large-networks).
+computing (`"LargestIntermediate"`, in entries). See [Orders and costs](Orders-and-Costs.md#large-networks).
 
 ## How do I cite Summa?
 

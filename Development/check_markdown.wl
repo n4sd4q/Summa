@@ -1,13 +1,13 @@
-(* Checks the code of a Markdown page (README.md, wiki/NAME.md): its ```mathematica blocks run in order, in one fresh kernel
+(* Checks the code of a Markdown page (README.md, Documentation/guides/NAME.md): its ```mathematica blocks run in order, in one fresh kernel
    with the paclet of this repository, and each must give what the page shows after it, before the next block: a display
    formula $$...$$ is compared with TeXForm of the result (written as GitHub needs it: \\{ for \{), a ```math block (formulas
    on several lines, matrices: GitHub leaves its backslashes alone) with TeXForm as it is, a ```text block with the result as a
    terminal prints it (ToString); a block followed by none of them shows no output (a picture, a definition). A block after
    the line <!-- not run --> is skipped (installation lines, paths); a line <!-- with: CODE --> before a block gives the arrays
    that the block names without defining them. A block that prints a message fails.
-     wolfram -script Development/check_markdown.wl README.md Examples            the blocks of one section (## title)
+     wolfram -script Development/check_markdown.wl README.md "A first example"   the blocks of one section (## title)
      wolfram -script Development/check_markdown.wl README.md opening              those before the first section
-     wolfram -script Development/check_markdown.wl wiki/NAME.md                    the whole page
+     wolfram -script Development/check_markdown.wl Documentation/guides/NAME.md    the whole page
      ... --fill   writes the outputs where the page has "?" in place of the formula or of the text, then checks *)
 root = ParentDirectory[DirectoryName[$InputFileName]];
 PacletDirectoryLoad[FileNameJoin[{root, "Summa"}]]; Needs["Summa`"];

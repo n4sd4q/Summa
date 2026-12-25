@@ -1,5 +1,5 @@
 Seven calculations from statistics, engineering and chemistry, each with its formula and the einsum that computes it. The string of an einsum gives the indices of every
-tensor, separated by commas, and after the arrow those of the result; an index that is not in the result is summed ([the syntax](Syntax)). Every block on this page runs after
+tensor, separated by commas, and after the arrow those of the result; an index that is not in the result is summed ([the syntax](Syntax.md)). Every block on this page runs after
 
 ```mathematica
 Needs["Summa`"]

@@ -13,6 +13,7 @@
   <a href="https://github.com/n4sd4q/Summa/releases/latest"><img src="https://img.shields.io/github/v/release/n4sd4q/Summa?label=release&color=8E3032" alt="latest release"></a>
   <img src="https://img.shields.io/badge/Mathematica-12.1%2B-8E3032" alt="Mathematica 12.1 or later">
   <a href="Tests/RunTests.txt"><img src="https://img.shields.io/badge/tests-755%20passed-2E7D32" alt="755 tests passed"></a>
+  <a href="https://github.com/n4sd4q/Summa/actions/workflows/consistency.yml"><img src="https://github.com/n4sd4q/Summa/actions/workflows/consistency.yml/badge.svg" alt="consistency check"></a>
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-8E3032" alt="GNU GPL v3 or later">
 </p>
 
@@ -20,27 +21,19 @@
   <a href="#installation"><b>Installation</b></a>&nbsp;·
   <a href="https://n4sd4q.github.io/Summa/"><b>Website</b></a>&nbsp;·
   <a href="https://n4sd4q.github.io/Summa/guides/"><b>Guides</b></a>&nbsp;·
+  <a href="https://n4sd4q.github.io/Summa/manual/"><b>Manual</b></a>&nbsp;·
   <a href="https://n4sd4q.github.io/Summa/guides/functions.html"><b>Functions</b></a>&nbsp;·
-  <a href="https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf"><b>Manual</b></a>&nbsp;·
   <a href="https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf"><b>Showcase</b></a>&nbsp;·
   <a href="Examples.wl"><b>Guided&nbsp;tour</b></a>
 </p>
 
-Summa contracts tensors with the syntax of `numpy.einsum`: the indices of every factor and those of the result, `"ij,jk->ik"`. It chooses the order of the
-pairwise contractions and computes each of them with BLAS or with vectorised products, without transposes, reshapes or intermediate arrays by hand. The entries can be
-machine numbers, exact numbers or symbols, an index may appear in any number of tensors, and the network can be drawn.
+Summa is a Wolfram Language package for sums of products over repeated indices: matrix and tensor products, traces, covariances, changes of basis, tensor networks, partition
+functions. The sum is typed as it stands in the formula, by naming the indices of every factor and those of the result, in the syntax of `numpy.einsum`: `"ij,jk->ik"` is the product
+of two matrices. An index can be shared by any number of tensors, and the strings can be copied from Python.
 
-<!-- with: {A, B, R, c, r, d} = RandomReal[1, #] & /@ {{2, 3}, {3, 4}, {3, 3}, {3, 3, 3, 3}, {9, 2}, {9, 2, 3}}; -->
-```mathematica
-Einsum["ij,jk->ik", A, B]                         (* a product of matrices *)
-Einsum["ia,jb,kc,ld,abcd->ijkl", R, R, R, R, c]   (* a tensor in rotated axes *)
-Einsum["nk,nki,nkj->kij", r, d, d]                (* a covariance for each k *)
-```
-
-Here `A`, `B`, `R`, `c`, `r`, `d` are arrays that you already have; a session that runs from its first line is in [A first example](#a-first-example). The strings are
-those of Python, and can be copied from there. The three sums are
-
-$$\sum_{j}A_{ij}B_{jk}\thinspace,\qquad\sum_{abcd}R_{ia}R_{jb}R_{kc}R_{ld}\thinspace c_{abcd}\thinspace,\qquad\sum_{n}r_{nk}\thinspace d_{nki}\thinspace d_{nkj}\thinspace.$$
+The package looks for the order of the pairwise contractions that costs least, and computes each of them with BLAS or with vectorised products, without transposes, reshapes or intermediate
+arrays by hand. The entries can be machine numbers, exact numbers or symbols, so that the same line serves for a large numerical contraction and for a closed-form result; the network
+and the order of its contractions can be drawn.
 
 ## Installation
 
@@ -70,10 +63,10 @@ In a notebook the package looks for a newer release on GitHub once a day; `$Summ
 | Document | Contents |
 |---|---|
 | [Guided tour](Examples.wl) | where to start: a notebook to run cell by cell, in the paclet or [to download](https://n4sd4q.github.io/Summa/Summa/Examples.nb) |
-| [Guides](https://n4sd4q.github.io/Summa/guides/) | one subject each: the syntax, repeated indices, orders and costs, speed, the diagrams, examples from physics, exact networks, data and engineering; a FAQ (also as a [wiki](https://github.com/n4sd4q/Summa/wiki)) |
-| [Manual](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf) (PDF) | every function, option and message, the conventions and the limits |
+| [Guides](https://n4sd4q.github.io/Summa/guides/) | one subject each: the syntax, repeated indices, orders and costs, speed, the diagrams, examples from physics, exact networks, data and engineering; a FAQ |
+| [Manual](https://n4sd4q.github.io/Summa/manual/) | every function, option and message, the conventions and the limits; also in one file, a [PDF](https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf) |
 | [Functions](https://n4sd4q.github.io/Summa/guides/functions.html) | the list of the functions, by task, with a search |
-| [Showcase](https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf) (PDF) | the package step by step, from the syntax to tensor networks |
+| [Showcase](https://n4sd4q.github.io/Summa/Showcase/Summa_Showcase.pdf) | a PDF: the package step by step, from the syntax to tensor networks |
 | [Website](https://n4sd4q.github.io/Summa/) | the package on one page, with more examples |
 | [Changelog](CHANGELOG.md) | what changed in each version |
 
@@ -89,25 +82,7 @@ In a notebook the package looks for a newer release on GitHub once a day; `$Summ
 - **Gradients and other operations.** `EinsumGradient` gives the derivative with respect to a tensor; with `"Operations" -> {Min, Plus}` the same network gives
   the lengths of shortest paths and the ground-state energies of classical models.
 
-<details>
-<summary>The functions, with their arguments and options</summary>
-
-- `Einsum[spec, t1, t2, ...]`, with `spec` a numpy string (`"ij,jk->ik"`, `"...ij,...jk->...ik"`) or a rule of lists of
-  labels (`{{i, j}, {j, k}} -> {i, k}`); options `"Path"` (`Automatic`, `"Optimal"`, `"Greedy"`, `"Sequential"` or a list of
-  pairs), `"BatchMethod"` (`Automatic`, `"Dot"`, `"Vectorized"`), `"Cache"`, `"Operations"` (`{Plus, Times}`; `{Min, Plus}` for shortest paths and ground states)
-- `EinsumPath[spec, t1, ...]` or `EinsumPath[spec, {dims1, ...}]`: the order of the contractions, its flops, the naive flops,
-  the speed-up and the largest intermediate
-- `EinsumFunction[spec, {dims1, ...}]`: a precompiled einsum for fixed shapes, with the properties `"Path"`, `"Flops"`,
-  `"Speedup"`, `"Diagram"`, `"Tree"`, ...
-- `EinsumGradient[spec, k, t1, ...]`: the derivative of an einsum with respect to its `k`-th tensor
-- `EinsumDiagram[spec]`, `EinsumDiagram[spec, t1, ...]`: the tensor network; options `"ShowPath"`, `"Steps"`, `"Layout"`,
-  `"TensorNames"`, `"Highlight"`, `"ShowDimensions"`
-- `EinsumTree[spec, t1, ...]`: the contraction tree, with the indices and the flops of every intermediate
-- `EinsumClearCache[]`; `$SummaVersion`, `SummaUpdateCheck[]`, `$SummaUpdateCheck`
-
-</details>
-
-Summa is made for contractions of moderate size. It does not run on graphics cards; for
+**Scope.** Summa is made for contractions of moderate size. It does not run on graphics cards; for
 simulations with tensor networks there are [ITensor](https://itensor.org/) and [TeNPy](https://tenpy.readthedocs.io/), for large
 networks [quimb](https://quimb.readthedocs.io/) and [cotengra](https://github.com/jcmgray/cotengra).
 
