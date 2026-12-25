@@ -139,8 +139,9 @@ $$0$$
 ## The Yang–Baxter equation
 
 In the six-vertex model a vertex has the weight $a$ if the two spins that meet are equal, $b$ if they are opposite and go on, $c$ if they are opposite and exchanged. The transfer matrices built with two different vertices
-commute if a third vertex solves with them the Yang–Baxter equation, $R_{12}R_{13}^\prime R_{23}^{\prime\prime}=R_{23}^{\prime\prime}R_{13}^\prime R_{12}$, a relation between two networks of three tensors. With symbols for all the weights, the difference of the
-two sides gives the equations for the third vertex, linear in its weights. They have a solution when their determinant vanishes:
+commute if a third vertex solves with them the Yang–Baxter equation, $R_{12}R_{13}^\prime R_{23}^{\prime\prime}=R_{23}^{\prime\prime}R_{13}^\prime R_{12}$, a relation between two networks of three tensors. With symbols for all the weights,
+`a1, b1, c1` for $R^\prime$ and `a2, b2, c2` for $R^{\prime\prime}$, the difference of the two sides gives the equations for the third vertex, $R^{\prime\prime}$, linear and homogeneous in its weights. They have a non-zero solution when
+their determinant vanishes:
 
 ```mathematica
 R[a_, b_, c_] := Table[Which[i == j == k == l, a, i == k && j == l, b, i == l && j == k, c, True, 0],

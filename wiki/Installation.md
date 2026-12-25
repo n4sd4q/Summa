@@ -5,7 +5,7 @@ Summa needs Mathematica 12.1 or later and nothing else. Install the paclet of th
 
 <!-- not run -->
 ```mathematica
-PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.1/Summa-1.1.1.paclet"]
+PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.2/Summa-1.1.2.paclet"]
 ```
 
 Without a connection, download the `.paclet` file from the release page and give `PacletInstall` its path.
@@ -20,7 +20,7 @@ $SummaVersion
 ```
 
 ```text
-1.1.1
+1.1.2
 ```
 
 In a notebook, loading prints a banner with the version, the license and the links; a script loads the package

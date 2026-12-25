@@ -47,7 +47,7 @@ $$\sum_{j}A_{ij}B_{jk}\thinspace,\qquad\sum_{abcd}R_{ia}R_{jb}R_{kc}R_{ld}\thins
 Mathematica 12.1 or later is needed, and nothing else. Install the paclet of the latest [release](https://github.com/n4sd4q/Summa/releases) once:
 
 ```mathematica
-PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.1/Summa-1.1.1.paclet"]
+PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.2/Summa-1.1.2.paclet"]
 ```
 
 and load it in every session:
@@ -87,7 +87,7 @@ In a notebook the package looks for a newer release on GitHub once a day; `$Summ
 - **Drawings.** `EinsumDiagram` draws the tensor network, `EinsumTree` the contraction tree with the cost of every step.
 - **Entries of any kind.** Machine numbers, exact and symbolic entries, complex numbers, `SparseArray`.
 - **Gradients and other operations.** `EinsumGradient` gives the derivative with respect to a tensor; with `"Operations" -> {Min, Plus}` the same network gives
-  the lengths of shortest paths and ground-state energies.
+  the lengths of shortest paths and the ground-state energies of classical models.
 
 <details>
 <summary>The functions, with their arguments and options</summary>
@@ -208,7 +208,7 @@ $$\\{5.58552\times 10^{14},3.24076\times 10^7\\}$$
 `Einsum` is compared with `numpy.einsum` on 213 contractions in exact integer arithmetic, with every order and every method,
 and on 40 networks the cost of the optimal order equals the lowest one found by an exhaustive search of all the orders
 (`wolfram -script Tests/RunTests.wls`).
-`sh Development/check_docs.sh` runs the code of the showcase, the manual, the guided tour, the README and the wiki again,
+`sh Development/check_docs.sh` runs the code of the showcase, the manual, the guided tour, the README and the guides again,
 in fresh kernels, and compares it with what they print.
 
 ## Related software

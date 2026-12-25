@@ -9,7 +9,7 @@
 <meta property="og:description" content="Installing, loading, updating, and what to do when loading fails">
 <meta property="og:url" content="https://n4sd4q.github.io/Summa/guides/installation.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://n4sd4q.github.io/Summa/Media/demo_poster.png">
+<meta property="og:image" content="https://n4sd4q.github.io/Summa/Logo/social_preview.png">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjE2IiBmaWxsPSIjOEUzMDMyIi8+PHBhdGggZD0iTSA4NyAzNyBDIDgzIDIxLCA2NyAyMiwgNjUuNSA0MSBMIDYyLjUgODcgQyA2MSAxMDYsIDQ1IDEwNywgNDEgOTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4NyIgY3k9IjM4IiByPSIxMC41IiBmaWxsPSIjRkZDQkE0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSI5MCIgcj0iMTAuNSIgZmlsbD0iI0ZGQ0JBNCIvPjwvc3ZnPg==">
 <link rel="stylesheet" href="docs.css">
 </head>
@@ -23,13 +23,13 @@
 <h1>Installation</h1>
 <h2 id="installing"><a href="#installing">Installing</a></h2>
 <p>Summa needs Mathematica 12.1 or later and nothing else. Install the paclet of the latest <a href="https://github.com/n4sd4q/Summa/releases">release</a> once:</p>
-<div class="code"><pre><code>PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.1/Summa-1.1.1.paclet"]</code></pre><button type="button" data-copy>Copy</button></div>
+<div class="code"><pre><code>PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.2/Summa-1.1.2.paclet"]</code></pre><button type="button" data-copy>Copy</button></div>
 <p>Without a connection, download the <code>.paclet</code> file from the release page and give <code>PacletInstall</code> its path.</p>
 <h2 id="loading"><a href="#loading">Loading</a></h2>
 <p>In every session:</p>
 <div class="code"><pre><code>Needs["Summa`"];
 $SummaVersion</code></pre><button type="button" data-copy>Copy</button></div>
-<pre class="out"><code>1.1.1</code></pre>
+<pre class="out"><code>1.1.2</code></pre>
 <p>In a notebook, loading prints a banner with the version, the license and the links; a script loads the package silently. <code>?Summa`*</code> lists the functions and <code>?Einsum</code> explains one.</p>
 <p>The guided tour, a notebook to run cell by cell, comes with the paclet:</p>
 <div class="code"><pre><code>NotebookOpen[PacletObject["Summa"]["AssetLocation", "Examples"]]</code></pre><button type="button" data-copy>Copy</button></div>

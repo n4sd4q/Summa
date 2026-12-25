@@ -2,10 +2,10 @@
 
 (* :Title: Einsum *)
 (* :Context: Summa` *)
-(* :Package Version: 1.1.1 *)
+(* :Package Version: 1.1.2 *)
 (* :Mathematica Version: 12.1 *)
 (* :Summary:
-     Fast Einstein summation (einsum) for the Wolfram Language.
+     Einstein summation (einsum) for the Wolfram Language.
      - numpy-compatible string syntax ("ij,jk->ik", implicit output, "...", Unicode labels)
        plus a list syntax with arbitrary expressions as labels;
      - indices may be repeated ANY number of times: inside one tensor (diagonals, traces)
@@ -71,7 +71,7 @@ Summa`EinsumClearCache::usage =
 
 Begin["`Private`"];
 
-$SummaVersion = "1.1.1";
+$SummaVersion = "1.1.2";
 
 (* ::Section:: *)
 (* Messages and error handling *)
@@ -1308,12 +1308,12 @@ EinsumFunction /: MakeBoxes[ef : EinsumFunction[a_Association], fmt_] /; KeyExis
 $suAccent = RGBColor[142/255, 48/255, 50/255]; $suTint = RGBColor[255/255, 203/255, 164/255];
 (* a colour for light notebooks and one for dark notebooks (LightDarkSwitched, Mathematica 14.3 or later) *)
 lightDarkColor[light_, dark_] := If[Names["System`LightDarkSwitched"] =!= {}, Symbol["LightDarkSwitched"][light, dark], light];
-(* a matrix and its diagonal, the repeated index of a trace, in the tint *)
+(* the long s of a sum, with an index at each end, in the tint *)
 packageLogo[size_: 30] := Graphics[{
     $suAccent, Rectangle[{0, 0}, {128, 128}, RoundingRadius -> 16],
-    White, CapForm["Round"], Thickness[10/128],
-    BezierCurve[{{38, 108}, {14, 82}, {14, 46}, {38, 20}}], BezierCurve[{{90, 108}, {114, 82}, {114, 46}, {90, 20}}],
-    $suTint, Disk[{46, 82}, 9.5], Disk[{64, 64}, 9.5], Disk[{82, 46}, 9.5]},
+    White, CapForm["Round"], Thickness[12/128],
+    BezierCurve[{{87, 91}, {83, 107}, {67, 106}, {65.5, 87}}], Line[{{65.5, 87}, {62.5, 41}}], BezierCurve[{{62.5, 41}, {61, 22}, {45, 21}, {41, 37}}],
+    $suTint, Disk[{87, 90}, 14], Disk[{41, 38}, 14]},
    PlotRange -> {{0, 128}, {0, 128}}, PlotRangePadding -> None, ImagePadding -> None, ImageSize -> size,
    BaselinePosition -> Scaled[0.2]];
 $repositoryURL = "https://github.com/n4sd4q/Summa";

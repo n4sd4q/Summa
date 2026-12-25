@@ -3,6 +3,11 @@
 The versions are MAJOR.MINOR.PATCH (semantic versioning): a major version may change the results of code written for the
 previous one, a minor version only adds, a patch fixes. Changes to the documents alone need no release.
 
+## 1.1.2 (2026-12-25)
+
+- The logo is the long s of a sum, with an index at each end, also in the message shown at loading and in the documents.
+- Documents: new examples on the website and new guides (the Yang–Baxter equation); the list of messages in the FAQ is complete.
+
 ## 1.1.1 (2026-12-24)
 
 - The manual said that `"i->ii"` is not allowed, that only lists and `SparseArray` objects are tensors, and left out the option `"Operations"`; it now describes what the package has done since 1.1.0. The usage message

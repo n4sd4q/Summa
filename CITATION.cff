@@ -5,8 +5,8 @@ authors:
   - family-names: Africani
     given-names: Nazzareno
     affiliation: "International School for Advanced Studies (SISSA), Trieste"
-version: 1.1.1
-date-released: 2026-12-24
+version: 1.1.2
+date-released: 2026-12-25
 license: GPL-3.0-or-later
 repository-code: "https://github.com/n4sd4q/Summa"
 keywords:

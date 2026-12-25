@@ -10,6 +10,7 @@
 # Run from anywhere:  sh Development/check_docs.sh      (exit status 0 when everything passes)
 cd "$(dirname "$0")/.." || exit 1
 status=0
+rm -rf build/check_docs                      # what an earlier run left there would look like a difference
 tmp=build/check_docs   # the outputs of this run (build/ is not versioned), overwritten by the next one
 mkdir -p "$tmp"
 for doc in Showcase Documentation; do

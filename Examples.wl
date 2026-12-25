@@ -25,7 +25,7 @@ With[{folder = Quiet[If[$InputFileName =!= "", DirectoryName[$InputFileName], No
 Needs["Summa`"];
 
 $SummaVersion
-(* the version of the package, e.g. "1.1.1" *)
+(* the version of the package, e.g. "1.1.2" *)
 
 (* ::Section:: *)
 (*1. The indices*)

@@ -12,7 +12,7 @@ Needs["Summa`"]
 | see the order of the contractions and its cost, before computing | `EinsumPath` |
 | contract many times with the same shapes | `EinsumFunction` |
 | differentiate with respect to a tensor | `EinsumGradient` |
-| shortest paths, ground-state energies | `Einsum` with `"Operations" -> {Min, Plus}` |
+| shortest paths, ground-state energies of classical models | `Einsum` with `"Operations" -> {Min, Plus}` |
 | draw the network | `EinsumDiagram` |
 | draw the order, with the cost of every step | `EinsumTree` |
 | free the memory of the plans | `EinsumClearCache` |
@@ -68,6 +68,8 @@ A wrong einsum prints one message, and gives `$Failed`; two messages are only wa
 | `Einsum::mismatch` | an `EinsumFunction` made for 2×2 matrices, given 2×3 ones | the tensors do not have the shapes it was made for |
 | `Einsum::optbig` | `"Path" -> "Optimal"` for fifteen tensors | the exact search stops at fourteen tensors: the greedy one is used, and the result computed |
 | `Einsum::optx` | the option `"Foo" -> 1` | an unknown option: it is dropped, and the result computed |
+| `EinsumGradient::position` | `EinsumGradient["ij,jk->ik", 3, a, b]` | there is no tensor in the position given |
+| `SummaUpdateCheck::latest` | `SummaUpdateCheck[]` without a connection | the latest release cannot be read from GitHub |
 
 ## Can the entries be exact, symbolic, complex or sparse?
 
