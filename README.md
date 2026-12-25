@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Logo/Summa_logo.svg" width="120" alt="Summa logo: a matrix and its diagonal, the repeated index of a trace, in the tint">
+  <img src="Logo/Summa_logo.svg" width="120" alt="Summa logo: the long s of a sum, with an index at each end">
 </p>
 
 <h1 align="center">Summa</h1>
