@@ -830,6 +830,7 @@ VerificationTest[{gradientTest["ij,jk->ik", 1, Array[a, {2, 3}], Array[b, {3, 2}
    gradientTest["ai,bi,ci,abc->", 2, Array[a, {2, 2}], Array[b, {2, 2}], Array[c, {2, 2}], Array[x, {2, 2, 2}]], gradientTest["i,i,i->i", 3, Array[a, 2], Array[b, 2], Array[c, 2]], gradientTest["qh,hij,kj,qi->", 2, Array[a, {2, 2}], Array[b, {2, 2, 2}], Array[c, {2, 2}], Array[d, {2, 2}]],
    gradientTest["bij,bjk->bik", 1, Array[a, {1, 2, 2}], Array[b, {3, 2, 2}]]}, ConstantArray[{0}, 8], TestID -> "gradient"]
 VerificationTest[EinsumGradient["ij,jk->ik", 3, {{1}}, {{1}}], $Failed, {EinsumGradient::position}, TestID -> "gradient: a wrong position"]
+VerificationTest[{Einsum[{} -> {}], Einsum[{{}} -> {}, 3]}, {1, 3}, TestID -> "no tensors: the empty product"]
 (* ---------------------------------------------------------------- another sum and another product *)
 VerificationTest[Module[{w = {{0, 3, 8, Infinity}, {3, 0, 2, 5}, {8, 2, 0, 1}, {Infinity, 5, 1, 0}}}, Einsum["ab,bc,cd->ad", w, w, w, "Operations" -> {Min, Plus}]], {{0, 3, 5, 6}, {3, 0, 2, 3}, {5, 2, 0, 1}, {6, 3, 1, 0}}, TestID -> "min-plus: the shortest paths"]
 (* a spin glass on a square of 3 x 3 sites: the energy of the ground state is the minimum over the configurations *)

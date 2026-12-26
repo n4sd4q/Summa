@@ -3,6 +3,10 @@
 The versions are MAJOR.MINOR.PATCH (semantic versioning): a major version may change the results of code written for the
 previous one, a minor version only adds, a patch fixes. Changes to the documents alone need no release.
 
+## Unreleased
+
+- Fixed: `Einsum[{} -> {}]`, with no tensors, gives 1, the product of none, and no longer an internal expression.
+
 ## 1.1.3 (2026-12-25)
 
 - Fixed: `EinsumFunction[...]["Tree"]` and `["Diagram"]` drew the automatic order also when the function had been made with a `"Path"` of its own. They show the order that the function follows.

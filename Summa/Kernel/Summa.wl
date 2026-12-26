@@ -691,6 +691,8 @@ splitOptions[all_List] := Module[{k = Length[all]},
 checkOptions[f_Symbol, opts_List] := Select[opts,
   If[MemberQ[ToString /@ First /@ Options[f], ToString[First[#]]], True, Message[f::optx, First[#], HoldForm[f]]; False] &];
 
+(* no tensor at all: the product of none, as in a term of a sum that is only a number *)
+Einsum[{} -> {}] := 1;
 Einsum[spec_, args___] := Catch[
   Module[{tensors, opts, key, plan},
     {tensors, opts} = splitOptions[{args}];
