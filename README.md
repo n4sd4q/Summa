@@ -41,7 +41,7 @@ with exact or symbolic entries the same line gives a closed form. The network an
 Mathematica 12.1 or later is needed, and nothing else. Install the paclet of the latest [release](https://github.com/n4sd4q/Summa/releases) once:
 
 ```mathematica
-PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.3/Summa-1.1.3.paclet"]
+PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.4/Summa-1.1.4.paclet"]
 ```
 
 and load it in every session:

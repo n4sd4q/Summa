@@ -3,7 +3,7 @@
 The versions are MAJOR.MINOR.PATCH (semantic versioning): a major version may change the results of code written for the
 previous one, a minor version only adds, a patch fixes. Changes to the documents alone need no release.
 
-## Unreleased
+## 1.1.4 (2026-12-26)
 
 - Fixed: `Einsum[{} -> {}]`, with no tensors, gives 1, the product of none, and no longer an internal expression.
 

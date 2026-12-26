@@ -25,7 +25,7 @@
 <p>Every function, option and message of Summa, with the conventions and the limits; the <a href="../guides/functions.html">list of the functions</a> has them by task and by name. The same text in one file, to print or to keep: <a href="https://n4sd4q.github.io/Summa/Documentation/Summa_Manual.pdf">PDF</a>. Under each input is the output of the package.</p>
 <h2 id="installation-and-loading"><a href="#installation-and-loading"><span class="number">1</span>Installation and loading</a></h2>
 <p>Summa is a paclet. Install the paclet of the latest <a href="https://github.com/n4sd4q/Summa/releases">release</a> once, then load it in every session; the guided tour comes with the paclet:</p>
-<div class="code"><pre><code>PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.3/Summa-1.1.3.paclet"]
+<div class="code"><pre><code>PacletInstall["https://github.com/n4sd4q/Summa/releases/download/v1.1.4/Summa-1.1.4.paclet"]
 Needs["Summa`"]
 NotebookOpen[PacletObject["Summa"]["AssetLocation", "Examples"]]</code></pre><button type="button" data-copy>Copy</button></div>
 <p>To use a clone of the repository without installing, load its folder before <code>Needs</code>:</p>
@@ -35,7 +35,7 @@ NotebookOpen[PacletObject["Summa"]["AssetLocation", "Examples"]]</code></pre><bu
 <h3 class="call" id="$SummaVersion"><a href="#$SummaVersion"><b>$SummaVersion</b></a></h3>
 <p>The version of the package, a string.</p>
 <div class="code"><pre><code>{$SummaVersion, $SummaUpdateCheck}</code></pre><button type="button" data-copy>Copy</button></div>
-<pre class="out line"><code>{"1.1.3", True}</code></pre>
+<pre class="out line"><code>{"1.1.4", True}</code></pre>
 <p>Loaded in a notebook, the package prints a banner: its logo, the attribution “Summa, by Nazzareno Africani”, the version, the license, how to cite it, and links to the repository and the website. A script prints nothing and never checks for updates.</p>
 <h3 class="call" id="SummaUpdateCheck"><span id="$SummaUpdateCheck"></span><a href="#SummaUpdateCheck"><b>SummaUpdateCheck</b>, <b>$SummaUpdateCheck</b></a></h3>
 <p>At most once a day, in the background, loading the package in a notebook asks GitHub (<code>api.github.com</code>) for the latest release and, if it is newer than <code><a class="function" href="#$SummaVersion">$SummaVersion</a></code>, adds to the banner the <code>PacletInstall</code> line of that release; any failure is silent, and a session without access to the Internet never asks. <code>$SummaUpdateCheck = False</code> before <code>Needs["Summa`"]</code> (in <code>init.m</code> for good) turns the check off; the setting is kept when the package is loaded again. <code>SummaUpdateCheck[]</code> asks by hand and waits for the answer: it gives <code>&lt;|"InstalledVersion" -&gt; …, "LatestVersion" -&gt; …, "InstallLine" -&gt; …|&gt;</code>, and prints the <code>PacletInstall</code> line when the latest release is newer; when the release cannot be read it gives <code>$Failed</code> with the message <code>SummaUpdateCheck::latest</code>. This is the only access of the package to the network.</p>
@@ -266,7 +266,7 @@ Greedy</code></pre>
 <div class="code"><pre><code>@software{Summa,
   author  = {Africani, Nazzareno},
   title   = {Summa: Einstein summation (einsum) for the Wolfram Language},
-  version = {1.1.3},
+  version = {1.1.4},
   year    = {2026},
   url     = {https://github.com/n4sd4q/Summa}
 }</code></pre><button type="button" data-copy>Copy</button></div>
